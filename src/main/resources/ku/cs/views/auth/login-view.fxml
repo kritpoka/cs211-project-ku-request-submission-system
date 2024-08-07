@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="768.0" prefWidth="1240.0" styleClass="bg-white" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.auth.LoginController">
+   <children>
+      <VBox alignment="CENTER" layoutX="749.0" layoutY="76.0" prefHeight="605.0" prefWidth="386.0">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../../../../images/brand-logo.png" />
+               </image>
+               <VBox.margin>
+                  <Insets bottom="15.0" />
+               </VBox.margin>
+            </ImageView>
+            <Label styleClass="font-bold" text="WELCOME BACK">
+               <font>
+                  <Font size="36.0" />
+               </font>
+            </Label>
+            <GridPane>
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+               </columnConstraints>
+               <rowConstraints>
+                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+               </rowConstraints>
+               <children>
+                  <Line endX="-47.01959228515625" endY="1.52587890625E-5" startX="-131.3536376953125" startY="1.52587890625E-5" stroke="#e3e8f1" />
+                  <Label alignment="CENTER" graphicTextGap="10.0" prefHeight="29.0" prefWidth="212.0" styleClass="font-regular" text="เข้าสู่ระบบเพื่อเริ่มใช้งานทันที" textFill="#667085" GridPane.columnIndex="1">
+                     <font>
+                        <Font size="18.0" />
+                     </font>
+                  </Label>
+                  <Line endX="-47.01959228515625" endY="1.52587890625E-5" startX="-131.3536376953125" startY="1.52587890625E-5" stroke="#e3e8f1" GridPane.columnIndex="2" />
+               </children>
+               <padding>
+                  <Insets bottom="20.0" />
+               </padding>
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+            </GridPane>
+            <VBox prefHeight="178.0" prefWidth="386.0">
+               <children>
+                  <BorderPane prefHeight="80.0" prefWidth="200.0">
+                     <VBox.margin>
+                        <Insets bottom="20.0" />
+                     </VBox.margin>
+                     <top>
+                        <HBox alignment="CENTER_LEFT" prefHeight="19.0" prefWidth="386.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <Label styleClass="font-semibold" text="Username">
+                                 <font>
+                                    <Font size="17.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="usernameErrorLabel" styleClass="font-regular" text="usernameErrorLabel" textFill="#f13e3e">
+                                 <opaqueInsets>
+                                    <Insets />
+                                 </opaqueInsets>
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <padding>
+                              <Insets bottom="5.0" />
+                           </padding>
+                        </HBox>
+                     </top>
+                     <center>
+                        <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <TextField fx:id="usernameTextField" prefHeight="45.0" prefWidth="385.0" promptText="บัญชีผู้ใช้งาน" styleClass="text-field">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </TextField>
+                              <ImageView fitHeight="18.0" fitWidth="18.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../../../images/icons/user-icon.png" />
+                                 </image>
+                              </ImageView>
+                           </children>
+                        </Pane>
+                     </center>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </BorderPane>
+                  <BorderPane prefHeight="80.0" prefWidth="200.0">
+                     <top>
+                        <HBox alignment="CENTER_LEFT" prefHeight="19.0" prefWidth="386.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <Label styleClass="font-semibold" text="Password">
+                                 <font>
+                                    <Font size="17.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="passwordErrorLabel" styleClass="font-regular" text="passwordErrorLabel" textFill="#f13e3e">
+                                 <opaqueInsets>
+                                    <Insets />
+                                 </opaqueInsets>
+                                 <padding>
+                                    <Insets left="10.0" />
+                                 </padding>
+                              </Label>
+                           </children>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <padding>
+                              <Insets bottom="5.0" />
+                           </padding>
+                        </HBox>
+                     </top>
+                     <center>
+                        <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+                           <children>
+                              <ImageView fitHeight="18.0" fitWidth="18.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../../../../images/icons/password.png" />
+                                 </image>
+                              </ImageView>
+                              <PasswordField fx:id="passwordTextField" prefHeight="45.0" prefWidth="385.0" promptText="รหัสผ่าน" styleClass="text-field">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </PasswordField>
+                           </children>
+                        </Pane>
+                     </center>
+                  </BorderPane>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </VBox>
+            <Button mnemonicParsing="false" onAction="#onClickLogin" prefHeight="52.0" prefWidth="385.0" text="เข้าสู่ระบบ" textFill="WHITE">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+               <styleClass>
+                  <String fx:value="font-semibold" />
+                  <String fx:value="bg-primary" />
+               </styleClass>
+            </Button>
+            <Label styleClass="font-regular" text="คุณยังไม่มีบัญใช้ผู้ใช้งานใช่หรือไม่ ? สมัครสมาชิก" textFill="#475467">
+               <VBox.margin>
+                  <Insets top="30.0" />
+               </VBox.margin>
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+      <ImageView fitHeight="618.0" fitWidth="501.0" layoutX="115.0" layoutY="75.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../../../../images/login-page/login-banner.png" />
+         </image>
+      </ImageView>
+   </children>
+   <stylesheets>
+      <URL value="@../../styles/root.css" />
+      <URL value="@../../styles/login.css" />
+   </stylesheets>
+</AnchorPane>
