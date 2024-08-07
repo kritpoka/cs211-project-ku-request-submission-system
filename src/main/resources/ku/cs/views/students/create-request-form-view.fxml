@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1240.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.student.CreateRequestFormController">
+<AnchorPane prefHeight="768.0" prefWidth="1240.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.students.CreateRequestFormController">
    <children>
       <BorderPane prefHeight="768.0" prefWidth="1240.0">
          <left>
@@ -15,9 +15,9 @@
          <center>
             <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="386.0" layoutY="368.0" styleClass="font-semibold" text="สร้างใบคำร้อง">
+                  <Label layoutX="415.0" layoutY="364.0" styleClass="font-semibold" text="สร้างใบคำร้อง">
                      <font>
-                        <Font size="36.0" />
+                        <Font size="30.0" />
                      </font>
                   </Label>
                </children>

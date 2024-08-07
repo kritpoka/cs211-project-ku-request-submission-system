@@ -1,4 +1,4 @@
-package ku.cs.controllers.student;
+package ku.cs.controllers.students;
 
 public class CreateRequestFormController {
 }

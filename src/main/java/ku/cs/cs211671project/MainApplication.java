@@ -18,11 +18,10 @@ public class MainApplication extends Application {
     private void configRoutes() {
         String viewPath = "ku/cs/views/";
         FXRouter.when("login", viewPath + "auth/login-view.fxml");
-        FXRouter.when("account-setting", viewPath + "account/setting-view.fxml");
+        FXRouter.when("account-setting", viewPath + "accounts/setting-view.fxml");
 
-
-        FXRouter.when("student-create-request-form", viewPath + "student/create-request-form.fxml");
-        FXRouter.when("student-request-list", viewPath + "student/request-list.fxml");
+        FXRouter.when("student-create-request-form", viewPath + "students/create-request-form-view.fxml");
+        FXRouter.when("student-request-list", viewPath + "students/request-list-view.fxml");
 
     }
 
