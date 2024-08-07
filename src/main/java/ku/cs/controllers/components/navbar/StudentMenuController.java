@@ -13,6 +13,6 @@ public class StudentMenuController {
 
     @FXML
     private void onClickRequestFormList() throws  IOException {
-        FXRouter.goTo("student-request-form-list");
+        FXRouter.goTo("student-request-list");
     }
 }
