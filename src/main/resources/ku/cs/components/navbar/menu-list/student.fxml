@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="220.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.StudentMenuController">
+   <children>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="220.0">
+         <children>
+            <BorderPane onMouseClicked="#onClickCreateRequestForm" prefHeight="40.0" prefWidth="150.0">
+               <left>
+                  <Label graphicTextGap="8.0" text="สร้างใบคำร้อง" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="17.0" />
+                     </font>
+                     <graphic>
+                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../images/icons/write-docs-icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <styleClass>
+                        <String fx:value="font-regular" />
+                        <String fx:value="item-menu" />
+                     </styleClass>
+                  </Label>
+               </left>
+            </BorderPane>
+            <BorderPane onMouseClicked="#onClickRequestFormList" prefHeight="40.0" prefWidth="150.0">
+               <left>
+                  <Label graphicTextGap="8.0" text="ติดตามคำร้อง" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="17.0" />
+                     </font>
+                     <graphic>
+                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../../../../../images/icons/docs-icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                     <styleClass>
+                        <String fx:value="font-regular" />
+                        <String fx:value="item-menu" />
+                     </styleClass>
+                  </Label>
+               </left>
+            </BorderPane>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
