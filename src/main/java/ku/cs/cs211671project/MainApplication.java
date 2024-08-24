@@ -23,6 +23,11 @@ public class MainApplication extends Application {
         FXRouter.when("student-create-request-form", viewPath + "students/create-request-form-view.fxml");
         FXRouter.when("student-request-list", viewPath + "students/request-list-view.fxml");
 
+        FXRouter.when("department-request-list", viewPath + "departments/request-list-view.fxml");
+        FXRouter.when("department-student-list", viewPath + "departments/student-list-view.fxml");
+        FXRouter.when("department-request-detail", viewPath + "departments/request-detail-view.fxml");
+        FXRouter.when("department-student-detail", viewPath + "departments/student-detail-view.fxml");
+        FXRouter.when("department-student-add", viewPath + "departments/student-add-view.fxml");
     }
 
     public static void main(String[] args) {
