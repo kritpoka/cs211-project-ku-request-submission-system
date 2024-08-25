@@ -1,58 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.lang.String?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-
-<AnchorPane prefHeight="450.0" prefWidth="220.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.DepartmentStaffMenuController">
+<AnchorPane prefHeight="450.0" prefWidth="230.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.DepartmentStaffMenuController">
    <children>
-      <VBox layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="220.0">
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0">
          <children>
             <BorderPane onMouseClicked="#onClickRequestFormList" prefHeight="40.0" prefWidth="150.0">
                <left>
-                  <Label graphicTextGap="8.0" text="รายการคำร้อง" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" text="รายการคำร้อง" BorderPane.alignment="CENTER">
                      <font>
                         <Font size="17.0" />
                      </font>
-                     <graphic>
-                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../images/icons/note.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
                      <styleClass>
                         <String fx:value="font-regular" />
                         <String fx:value="item-menu" />
                      </styleClass>
+                     <graphic>
+                        <FontIcon iconLiteral="remixal-list-check" iconSize="18" />
+                     </graphic>
                   </Label>
                </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
             </BorderPane>
             <BorderPane onMouseClicked="#onClickManageStudentData" prefHeight="40.0" prefWidth="150.0">
                <left>
-                  <Label graphicTextGap="8.0" text="จัดการข้อมูลนิสิต" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" text="จัดการข้อมูลนิสิต" BorderPane.alignment="CENTER">
                      <font>
                         <Font size="17.0" />
                      </font>
-                     <graphic>
-                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../images/icons/user-edit.png" />
-                           </image>
-                        </ImageView>
-                     </graphic>
                      <styleClass>
                         <String fx:value="font-regular" />
                         <String fx:value="item-menu" />
                      </styleClass>
+                     <graphic>
+                        <FontIcon iconLiteral="remixmz-user-settings-line" iconSize="18" />
+                     </graphic>
                   </Label>
                </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
             </BorderPane>
          </children>
       </VBox>
