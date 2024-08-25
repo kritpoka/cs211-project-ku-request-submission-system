@@ -5,7 +5,7 @@ import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
-public class StaffDepartmentMunuController {
+public class DepartmentStaffMenuController {
     @FXML
     private void onClickRequestFormList() throws IOException {
         FXRouter.goTo("");

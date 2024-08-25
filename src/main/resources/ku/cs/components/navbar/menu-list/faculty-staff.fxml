@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<AnchorPane prefHeight="450.0" prefWidth="220.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.StaffDepartmentMunuController">
+<AnchorPane prefHeight="450.0" prefWidth="220.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.FacultyStaffMenuController">
    <children>
       <VBox layoutX="10.0" layoutY="10.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="220.0">
          <children>
@@ -34,9 +34,9 @@
                   </Label>
                </left>
             </BorderPane>
-            <BorderPane onMouseClicked="#onClickManageStudentData" prefHeight="40.0" prefWidth="150.0">
+            <BorderPane onMouseClicked="#onClickManageFormList" prefHeight="40.0" prefWidth="150.0">
                <left>
-                  <Label graphicTextGap="8.0" text="จัดการข้อมูลนิสิต" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="8.0" text="จัดการคำร้อง" textFill="#5d5d5d" BorderPane.alignment="CENTER">
                      <font>
                         <Font size="17.0" />
                      </font>

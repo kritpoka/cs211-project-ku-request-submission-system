@@ -65,3 +65,7 @@
     -fx-background-radius: 10px;
     -fx-font-size: 18px;
 }
+
+.button:disabled {
+    -fx-opacity: 0.9;
+}

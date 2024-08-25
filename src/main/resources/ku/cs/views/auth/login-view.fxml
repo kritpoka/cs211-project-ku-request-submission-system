@@ -160,7 +160,7 @@
                   <Insets bottom="20.0" />
                </VBox.margin>
             </VBox>
-            <Button mnemonicParsing="false" onAction="#onClickLogin" prefHeight="52.0" prefWidth="385.0" text="เข้าสู่ระบบ" textFill="WHITE">
+            <Button fx:id="loginButton" mnemonicParsing="false" onAction="#onClickLogin" prefHeight="52.0" prefWidth="385.0" text="เข้าสู่ระบบ" textFill="WHITE">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>

@@ -1,16 +1,22 @@
 package ku.cs.controllers.auth;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.util.Duration;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.*;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
-
-import java.io.IOException;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 
 public class LoginController {
     @FXML private TextField usernameTextField;
     @FXML private PasswordField passwordTextField;
+    @FXML private Button loginButton;
 
     @FXML private Label usernameErrorLabel;
     @FXML private Label passwordErrorLabel;
@@ -20,14 +26,14 @@ public class LoginController {
         clearErrorsLabel();
     }
 
-    @FXML
-    private void onClickLogin() throws IOException {
-        clearErrorsLabel();
+    private void onStartQuerying() {
+        loginButton.setDisable(true);
+        loginButton.setText("กำลังดำเนินการ...");
+    }
 
-        if (isErrorInputs())
-            return;
-
-        FXRouter.goTo("student-create-request-form");
+    private void onStopQuerying() {
+        loginButton.setDisable(false);
+        loginButton.setText("เข้าสู่ระบบ");
     }
 
     private void clearErrorsLabel() {
@@ -35,19 +41,80 @@ public class LoginController {
         passwordErrorLabel.setText("");
     }
 
-    private boolean isErrorInputs() {
-        boolean isError = false;
+    private boolean validateInputs() {
+        boolean valid = true;
 
-        if (usernameTextField.getText().isEmpty()) {
-            isError = true;
-            usernameErrorLabel.setText("ข้อมูลไม่ครบถ้วน");
+        String username = usernameTextField.getText().trim().toLowerCase();
+        String password = passwordTextField.getText().trim();
+
+        if (username.isEmpty()) {
+            valid = false;
+            usernameErrorLabel.setText("— โปรดกรอกบัญชีผู้ใช้");
         }
 
-        if(passwordTextField.getText().isEmpty()) {
-            isError = true;
-            passwordErrorLabel.setText("ข้อมูลไม่ครบถ้วน");
+        if (password.isEmpty()) {
+            valid = false;
+            passwordErrorLabel.setText("— โปรดกรอกรหัสผ่าน");
         }
 
-        return isError;
+        return valid;
+    }
+
+    @FXML
+    private void onClickLogin() throws InterruptedException {
+        new Timeline(
+                new KeyFrame(Duration.ZERO, e -> {
+                    onStartQuerying();
+                    clearErrorsLabel();
+                }),
+                new KeyFrame(Duration.seconds(0.5), ignored -> {
+                    if (!validateInputs())
+                        return;
+
+                    String username = usernameTextField.getText().trim().toLowerCase();
+                    String password = passwordTextField.getText().trim();
+
+                    Object user = new UserList().login(username, password);
+
+                    if (user == null) {
+                        usernameErrorLabel.setText("บัญชีผู้ใช้ไม่ถูกต้อง");
+                        passwordErrorLabel.setText("รหัสผ่านไม่ถูกต้อง");
+                        return;
+                    }
+
+                    Credential.set(username);
+
+                    try {
+                        switch (user) {
+                            case Student ignore:
+                                FXRouter.goTo("student/request-list");
+                                break;
+
+                            case Advisor ignore:
+                                // todos
+                                break;
+
+                            case DepartmentStaff ignore:
+                                // todos
+                                break;
+
+                            case FacultyStaff ignore:
+                                // todos
+                                break;
+
+                            case Admin ignore:
+                                FXRouter.goTo("admin/dashboard");
+                                break;
+
+                            default:
+                                Credential.clear();
+                                throw new RuntimeException("Not found the role");
+                        }
+                    } catch (Exception e) {
+                        throw new RuntimeException("Page not found");
+                    }
+                }),
+                new KeyFrame(Duration.seconds(0.5), ignored -> onStopQuerying())
+        ).playFromStart();
     }
 }

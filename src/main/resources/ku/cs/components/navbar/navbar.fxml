@@ -12,15 +12,15 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="260.0" styleClass="bg-white" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.NavbarController">
    <children>
-      <Label fx:id="roleLabel" layoutX="76.0" layoutY="44.0" styleClass="font-regular" text="ผู้ดูแลระบบ" textFill="#767272">
+      <Label fx:id="roleLabel" layoutX="76.0" layoutY="46.0" styleClass="font-regular" text="ผู้ดูแลระบบ" textFill="#767272">
          <font>
             <Font size="14.0" />
          </font>
       </Label>
       <ImageView fitHeight="36.0" fitWidth="36.0" layoutX="22.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true" />
-      <Label fx:id="nameLabel" layoutX="76.0" layoutY="20.0" styleClass="font-semibold" text="KRIT POKA">
+      <Label fx:id="nameLabel" layoutX="76.0" layoutY="22.0" styleClass="font-semibold" text="KRIT POKA">
          <font>
-            <Font size="20.0" />
+            <Font size="18.0" />
          </font></Label>
       <ImageView fx:id="userProfileImage" fitHeight="40.0" fitWidth="40.0" layoutX="23.0" layoutY="27.0" pickOnBounds="true" preserveRatio="true" />
       <Label layoutX="23.0" layoutY="620.0" styleClass="font-semibold" text="การตั้งค่า">
@@ -73,6 +73,5 @@
    </children>
    <stylesheets>
       <URL value="@../../styles/root.css" />
-      <URL value="@../../styles/navbar.css" />
    </stylesheets>
 </AnchorPane>
