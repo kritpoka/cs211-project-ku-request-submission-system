@@ -10,6 +10,7 @@ module ku.cs {
     exports ku.cs.controllers.students;
     exports ku.cs.controllers.accounts;
     exports ku.cs.controllers.admins;
+    exports ku.cs.controllers.departments;
 
     opens ku.cs.cs211671project to javafx.fxml;
     opens ku.cs.controllers.auth to javafx.fxml;
