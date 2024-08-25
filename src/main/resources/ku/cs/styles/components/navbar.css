@@ -1,0 +1,21 @@
+.nav-item Label {
+    -fx-text-fill: #5d5d5d;
+}
+
+.nav-item FontIcon {
+    -fx-fill: #5d5d5d;
+}
+
+.nav-item:hover {
+    -fx-font-size: 16px;
+    -fx-background-color: rgba(215, 215, 215, 0.2);
+    -fx-background-radius: 5px;
+}
+
+.nav-item:hover Label {
+    -fx-text-fill: #181818;
+}
+
+.nav-item:hover FontIcon {
+    -fx-fill: #181818;
+}
