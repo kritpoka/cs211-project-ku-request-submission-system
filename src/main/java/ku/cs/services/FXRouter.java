@@ -26,6 +26,7 @@ public final class FXRouter {
     private static Double animationDuration;
     private static AbstractMap<String, RouteScene> routes = new HashMap();
     private static RouteScene currentRoute;
+    private static String currentRouteLabel;
 
     private FXRouter() {
     }
@@ -64,7 +65,6 @@ public final class FXRouter {
         if (window == null) {
             window = win;
         }
-
     }
 
     public static void when(String routeLabel, String scenePath) {
@@ -89,12 +89,16 @@ public final class FXRouter {
 
     public static void goTo(String routeLabel) throws IOException {
         RouteScene route = (RouteScene)routes.get(routeLabel);
+
+        currentRouteLabel = routeLabel;
         loadNewRoute(route);
     }
 
     public static void goTo(String routeLabel, Object data) throws IOException {
         RouteScene route = (RouteScene)routes.get(routeLabel);
+
         route.data = data;
+        currentRouteLabel = routeLabel;
         loadNewRoute(route);
     }
 
@@ -149,6 +153,10 @@ public final class FXRouter {
 
     public static Object getData() {
         return currentRoute.data;
+    }
+
+    public static String getCurrentRouteLabel() {
+        return currentRouteLabel;
     }
 
     private static class RouteScene {

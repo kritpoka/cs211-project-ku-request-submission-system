@@ -2,9 +2,12 @@ package ku.cs.controllers.components.navbar;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import ku.cs.models.users.*;
@@ -12,17 +15,15 @@ import ku.cs.models.users.roles.*;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 
-import javax.management.RuntimeErrorException;
 import java.io.IOException;
 
 public class NavbarController {
-    @FXML
-    private ImageView userProfileImage;
-
+    @FXML private AnchorPane navbarAnchorPane;
+    @FXML private ImageView userProfileImage;
     @FXML private Label nameLabel;
     @FXML private Label roleLabel;
-
     @FXML private Pane menuItemPane;
+    @FXML private BorderPane accountSettingMenu;
 
     Object user;
 
@@ -31,6 +32,7 @@ public class NavbarController {
 
         setAccountInfo();
         setMenuList();
+        setNavbarActive();
     }
 
     @FXML
@@ -118,5 +120,20 @@ public class NavbarController {
         menuItemPane.getChildren().add(
                 FXMLLoader.load(getClass().getResource(path))
         );
+    }
+
+    private void setNavbarActive() {
+        String routeLabel = FXRouter.getCurrentRouteLabel();
+
+        if (routeLabel.equals("account-setting")) {
+            accountSettingMenu.getStyleClass().add("active");
+        } else {
+            Node navbarItem = menuItemPane.lookup("#" + routeLabel);
+
+            if (navbarItem == null)
+                return;
+
+            navbarItem.getStyleClass().add("active");
+        }
     }
 }

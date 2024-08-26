@@ -18,6 +18,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <AnchorPane prefHeight="768.0" prefWidth="1240.0" styleClass="bg-white" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.auth.LoginController">
    <children>
@@ -95,16 +96,12 @@
                      <center>
                         <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                            <children>
+                              <FontIcon iconLiteral="remixmz-user-3-line" iconSize="20" layoutX="15.0" layoutY="32.0" />
                               <TextField fx:id="usernameTextField" prefHeight="45.0" prefWidth="385.0" promptText="บัญชีผู้ใช้งาน" styleClass="text-field">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
                               </TextField>
-                              <ImageView fitHeight="18.0" fitWidth="18.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../images/icons/user-icon.png" />
-                                 </image>
-                              </ImageView>
                            </children>
                         </Pane>
                      </center>
@@ -141,11 +138,7 @@
                      <center>
                         <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                            <children>
-                              <ImageView fitHeight="18.0" fitWidth="18.0" layoutX="15.0" layoutY="15.0" pickOnBounds="true" preserveRatio="true">
-                                 <image>
-                                    <Image url="@../../../../images/icons/password.png" />
-                                 </image>
-                              </ImageView>
+                              <FontIcon iconLiteral="remixal-lock-password-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
                               <PasswordField fx:id="passwordTextField" prefHeight="45.0" prefWidth="385.0" promptText="รหัสผ่าน" styleClass="text-field">
                                  <font>
                                     <Font size="16.0" />

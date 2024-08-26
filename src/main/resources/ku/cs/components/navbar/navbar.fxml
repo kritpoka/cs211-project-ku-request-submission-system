@@ -11,7 +11,7 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="260.0" styleClass="bg-white" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.NavbarController">
+<AnchorPane id="navbar" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="270.0" styleClass="navbar" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.NavbarController">
    <children>
       <Label fx:id="roleLabel" layoutX="76.0" layoutY="46.0" styleClass="font-regular" text="ผู้ดูแลระบบ" textFill="#767272">
          <font>
@@ -34,11 +34,11 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <VBox layoutX="15.0" layoutY="663.0" prefHeight="87.0" prefWidth="230.0">
+      <VBox layoutX="15.0" layoutY="663.0" prefHeight="87.0" prefWidth="230.0" spacing="5.0">
          <children>
-            <BorderPane prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="account-setting" fx:id="accountSettingMenu" onMouseClicked="#onClickAccountSetting" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
-                  <Label graphicTextGap="6.0" onMouseClicked="#onClickAccountSetting" styleClass="font-medium" text="ตั้งค่าบัญชี" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="ตั้งค่าบัญชี" textFill="#5d5d5d" BorderPane.alignment="CENTER">
                      <font>
                         <Font size="16.0" />
                      </font>
@@ -68,7 +68,7 @@
             </BorderPane>
          </children>
       </VBox>
-      <Pane fx:id="menuItemPane" layoutX="15.0" layoutY="130.0" prefHeight="450.0" prefWidth="230.0" />
+      <Pane fx:id="menuItemPane" layoutX="20.0" layoutY="130.0" prefHeight="450.0" prefWidth="230.0" />
    </children>
    <stylesheets>
       <URL value="@../../styles/root.css" />

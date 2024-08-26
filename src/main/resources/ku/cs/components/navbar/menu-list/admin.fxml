@@ -8,11 +8,11 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.AdminMenuController">
    <children>
-      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0">
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0" spacing="5.0">
          <children>
-            <BorderPane prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/dashboard" onMouseClicked="#onClickDashboard" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="แดชบอร์ด" BorderPane.alignment="CENTER">
                      <font>
@@ -33,7 +33,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/users-management" onMouseClicked="#onClickUsersManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการบัญชีผู้ใช้" BorderPane.alignment="CENTER">
                      <font>
@@ -48,7 +48,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/faculties-management" onMouseClicked="#onClickFacultiesManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการข้อมูลคณะ" BorderPane.alignment="CENTER">
                      <font>
@@ -63,7 +63,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/departments-management" onMouseClicked="#onClickDepartmentsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการข้อมูลภาควิชา" BorderPane.alignment="CENTER">
                      <font>
@@ -78,7 +78,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/staffs-management" onMouseClicked="#onClickStaffsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการเจ้าหน้าที่และอาจารย์" BorderPane.alignment="CENTER">
                      <font>

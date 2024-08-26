@@ -1,3 +1,5 @@
+@import url("./components/table.css");
+
 @font-face{
     -fx-font-family: "Noto Sans Thai";
     src: url("../fonts/NotoSansThai-Regular.ttf");
@@ -20,6 +22,10 @@
 
 * {
     -font-family: "Noto Sans Thai" !important;
+}
+
+AnchorPane {
+    -fx-background-color: #fff;
 }
 
 .font-regular {
