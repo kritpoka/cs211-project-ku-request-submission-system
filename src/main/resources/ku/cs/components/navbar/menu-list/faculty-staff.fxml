@@ -16,10 +16,10 @@
                <left>
                   <Label graphicTextGap="6.0" text="รายการคำร้อง" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <styleClass>
-                        <String fx:value="font-regular" />
+                        <String fx:value="font-medium" />
                         <String fx:value="item-menu" />
                      </styleClass>
                      <graphic>
@@ -32,10 +32,10 @@
                <left>
                   <Label graphicTextGap="6.0" text="จัดการคำร้อง" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <styleClass>
-                        <String fx:value="font-regular" />
+                        <String fx:value="font-medium" />
                         <String fx:value="item-menu" />
                      </styleClass>
                      <graphic>

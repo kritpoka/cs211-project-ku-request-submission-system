@@ -11,16 +11,16 @@
 
 <AnchorPane prefHeight="450.0" prefWidth="230.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.DepartmentStaffMenuController">
    <children>
-      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0" spacing="5.0" styleClass="nav-item">
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0" spacing="5.0">
          <children>
-            <BorderPane onMouseClicked="#onClickRequestFormList" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="department/request-list" onMouseClicked="#onClickRequestFormList" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" text="รายการคำร้อง" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <styleClass>
-                        <String fx:value="font-regular" />
+                        <String fx:value="font-medium" />
                         <String fx:value="item-menu" />
                      </styleClass>
                      <graphic>
@@ -32,14 +32,14 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane onMouseClicked="#onClickManageStudentData" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="department/student-list" onMouseClicked="#onClickManageStudentData" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" text="จัดการข้อมูลนิสิต" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <styleClass>
-                        <String fx:value="font-regular" />
+                        <String fx:value="font-medium" />
                         <String fx:value="item-menu" />
                      </styleClass>
                      <graphic>

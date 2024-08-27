@@ -8,11 +8,11 @@ import java.io.IOException;
 public class DepartmentStaffMenuController {
     @FXML
     private void onClickRequestFormList() throws IOException {
-        FXRouter.goTo("");
+        FXRouter.goTo("department/request-list");
     }
 
     @FXML
     private void onClickManageStudentData() throws IOException {
-        FXRouter.goTo("");
+        FXRouter.goTo("department/student-list");
     }
 }

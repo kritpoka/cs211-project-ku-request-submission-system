@@ -95,7 +95,7 @@ public class LoginController {
                                 break;
 
                             case DepartmentStaff ignore:
-                                // todos
+                                FXRouter.goTo("department/request-list");
                                 break;
 
                             case FacultyStaff ignore:
