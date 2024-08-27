@@ -1,4 +1,8 @@
+@import url("./components/text-field.css");
+@import url("./components/button.css");
 @import url("./components/table.css");
+@import url("./components/card.css");
+@import url("./components/menu-button.css");
 
 @font-face{
     -fx-font-family: "Noto Sans Thai";
@@ -20,8 +24,10 @@
     src: url("../fonts/NotoSansThai-Bold.ttf");
 }
 
-* {
-    -font-family: "Noto Sans Thai" !important;
+.root {
+    -fx-font-family: "Noto Sans Thai";
+    -fx-primary-color: #343434;
+    -fx-primary-border-color: #d9dadb;
 }
 
 AnchorPane {
@@ -49,29 +55,5 @@ AnchorPane {
 }
 
 .bg-primary {
-    -fx-background-color: #343434;
-}
-
-.text-field {
-    -fx-font-family: "Noto Sans Thai Regular";
-    -fx-background-color: transparent;
-    -fx-border-color: #d9dadb;
-    -fx-border-width: 1px;
-    -fx-border-radius: 8px;
-    -fx-font-size: 16px;
-    -fx-padding: 0 0 0 45px;
-}
-
-.text-field:focused {
-    -fx-border-color: #cfd0d1;
-}
-
-.button {
-    -fx-font-family: "Noto Sans Thai SemiBold" !important;
-    -fx-background-radius: 10px;
-    -fx-font-size: 18px;
-}
-
-.button:disabled {
-    -fx-opacity: 0.9;
+    -fx-background-color: -fx-primary-color;
 }

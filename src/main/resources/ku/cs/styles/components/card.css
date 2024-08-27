@@ -1,0 +1,9 @@
+.card {
+    -fx-border-color: -fx-primary-border-color;
+    -fx-border-radius: 10px;
+}
+
+.card-header {
+    -fx-border-color: -fx-primary-border-color;
+    -fx-border-width: 0 0 1px 0;
+}
