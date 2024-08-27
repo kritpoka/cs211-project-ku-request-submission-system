@@ -7,9 +7,9 @@
 <?import javafx.scene.text.Font?>
 
 
-<AnchorPane prefHeight="768.0" prefWidth="1240.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.StudentListController">
+<AnchorPane prefHeight="768.0" prefWidth="1366.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.StudentListController">
    <children>
-      <BorderPane prefHeight="768.0" prefWidth="1240.0">
+      <BorderPane prefHeight="768.0" prefWidth="1366.0">
          <left>
             <fx:include source="../../components/navbar/navbar.fxml" />
          </left>
