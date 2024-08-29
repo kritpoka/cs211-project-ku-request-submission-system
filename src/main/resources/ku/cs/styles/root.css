@@ -3,6 +3,7 @@
 @import url("./components/table.css");
 @import url("./components/card.css");
 @import url("./components/menu-button.css");
+@import url("./components/combo-box.css");
 
 @font-face{
     -fx-font-family: "Noto Sans Thai";

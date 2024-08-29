@@ -20,9 +20,9 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1240.0" styleClass="bg-white" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.auth.LoginController">
+<AnchorPane prefHeight="768.0" prefWidth="1366.0" styleClass="bg-white" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.auth.LoginController">
    <children>
-      <VBox alignment="CENTER" layoutX="749.0" layoutY="76.0" prefHeight="605.0" prefWidth="386.0">
+      <VBox alignment="CENTER" layoutX="880.0" layoutY="76.0" prefHeight="605.0" prefWidth="386.0">
          <children>
             <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -172,9 +172,9 @@
             </Label>
          </children>
       </VBox>
-      <ImageView fitHeight="618.0" fitWidth="501.0" layoutX="115.0" layoutY="75.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="627.0" fitWidth="700.0" layoutX="79.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../images/login-page/login-banner.png" />
+            <Image url="@../../../../images/login-page/banner.png" />
          </image>
       </ImageView>
    </children>
