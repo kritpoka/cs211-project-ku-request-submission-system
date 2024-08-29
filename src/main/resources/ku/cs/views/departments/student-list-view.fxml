@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-
-<AnchorPane prefHeight="768.0" prefWidth="1366.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.StudentListController">
+<AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.StudentListController">
    <children>
       <BorderPane prefHeight="768.0" prefWidth="1366.0">
          <left>
@@ -16,11 +23,89 @@
          <center>
             <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="332.0" layoutY="364.0" styleClass="font-regular" text="จัดการข้อมูลนิสิต(department)">
+                  <Label layoutX="35.0" layoutY="42.0" styleClass="font-regular" text="จัดการข้อมูลนิสิต">
                      <font>
                         <Font size="30.0" />
                      </font>
                   </Label>
+                  <TableView layoutX="35.0" layoutY="148.0" prefHeight="550.0" prefWidth="904.0">
+                    <columns>
+                      <TableColumn prefWidth="150.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="รูปภาพ">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-image-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                      <TableColumn prefWidth="150.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="รหัสนิสิต">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn prefWidth="150.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="ชื่อจริง-นามสกุล">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn prefWidth="150.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="อีเมล">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn prefWidth="150.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="ภาควิชาที่สังกัด">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixmz-map-pin-2-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn prefWidth="150.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="อาจารย์ที่ปรึกษา">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixmz-user-star-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                    </columns>
+                  </TableView>
+                  <Button layoutX="828.0" layoutY="96.0" mnemonicParsing="false" onMouseClicked="#onClickAddStudent" prefHeight="40.0" styleClass="bg-primary" text="เพิ่มบัญชี" textFill="WHITE">
+                     <graphic>
+                        <FontIcon iconColor="WHITE" iconLiteral="remixal-add-line" />
+                     </graphic>
+                  </Button>
+                  <Pane layoutX="35.0" layoutY="96.0">
+                     <children>
+                        <FontIcon iconLiteral="remixmz-search-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                        <TextField prefHeight="40.0" promptText="ค้นหารหัสนิสิต...." styleClass="font-medium" />
+                     </children>
+                  </Pane>
+                  <MenuButton layoutX="682.0" layoutY="96.0" mnemonicParsing="false" prefHeight="40.0" text="ทั้งหมด" textFill="WHITE">
+                    <items>
+                      <MenuItem mnemonicParsing="false" text="Action 1" />
+                      <MenuItem mnemonicParsing="false" text="Action 2" />
+                    </items>
+                  </MenuButton>
+                  <Line endX="-100.0" endY="40.0" layoutX="910.0" layoutY="96.0" startX="-100.0" stroke="#ababab" />
+                  <Label layoutX="617.0" layoutY="104.0" styleClass="font-medium" text="ฟิลเตอร์:" />
+                  <Button layoutX="751.0" layoutY="37.0" mnemonicParsing="false" onMouseClicked="#onClickStudentDetail" styleClass="bg-primary" text="student detail  test" textFill="WHITE" />
                </children>
             </Pane>
          </center>

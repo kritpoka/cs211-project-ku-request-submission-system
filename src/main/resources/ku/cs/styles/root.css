@@ -28,6 +28,8 @@
     -fx-font-family: "Noto Sans Thai";
     -fx-primary-color: #343434;
     -fx-primary-border-color: #d9dadb;
+    -fx-danger-color: #F13E3E;
+    -fx-secondary-color: #3F3F3F;
 }
 
 AnchorPane {

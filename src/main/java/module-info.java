@@ -5,6 +5,7 @@ module ku.cs {
     requires bcrypt;
     requires java.management;
 
+    //controller
     exports ku.cs.cs211671project;
     exports ku.cs.controllers.auth;
     exports ku.cs.controllers.students;
@@ -12,10 +13,12 @@ module ku.cs {
     exports ku.cs.controllers.admins;
     exports ku.cs.controllers.departments;
 
+    //FXML
     opens ku.cs.cs211671project to javafx.fxml;
     opens ku.cs.controllers.auth to javafx.fxml;
     opens ku.cs.controllers.students to javafx.fxml;
     opens ku.cs.controllers.accounts to javafx.fxml;
     opens ku.cs.controllers.admins to javafx.fxml;
     opens ku.cs.controllers.components.navbar to javafx.fxml;
+    opens ku.cs.controllers.departments to javafx.fxml;
 }
