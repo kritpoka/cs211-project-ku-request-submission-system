@@ -4,6 +4,9 @@ module ku.cs {
     requires java.desktop;
     requires bcrypt;
     requires java.management;
+    requires org.kordamp.ikonli.core;
+    requires org.kordamp.ikonli.javafx;
+    requires org.kordamp.ikonli.remixicon;
 
     //controller
     exports ku.cs.cs211671project;
