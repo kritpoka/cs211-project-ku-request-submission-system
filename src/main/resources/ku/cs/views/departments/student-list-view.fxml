@@ -23,12 +23,12 @@
          <center>
             <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="35.0" layoutY="42.0" styleClass="font-regular" text="จัดการข้อมูลนิสิต">
+                  <Label layoutX="100.0" layoutY="42.0" styleClass="font-regular" text="จัดการข้อมูลนิสิต">
                      <font>
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <TableView layoutX="35.0" layoutY="148.0" prefHeight="550.0" prefWidth="904.0">
+                  <TableView layoutX="100.0" layoutY="148.0" prefHeight="550.0" prefWidth="904.0">
                     <columns>
                       <TableColumn prefWidth="150.0">
                            <graphic>
@@ -86,26 +86,26 @@
                         </TableColumn>
                     </columns>
                   </TableView>
-                  <Button layoutX="828.0" layoutY="96.0" mnemonicParsing="false" onMouseClicked="#onClickAddStudent" prefHeight="40.0" styleClass="bg-primary" text="เพิ่มบัญชี" textFill="WHITE">
+                  <Button layoutX="893.0" layoutY="96.0" mnemonicParsing="false" onMouseClicked="#onClickAddStudent" prefHeight="40.0" styleClass="bg-primary" text="เพิ่มบัญชี" textFill="WHITE">
                      <graphic>
                         <FontIcon iconColor="WHITE" iconLiteral="remixal-add-line" />
                      </graphic>
                   </Button>
-                  <Pane layoutX="35.0" layoutY="96.0">
+                  <Pane layoutX="100.0" layoutY="96.0">
                      <children>
                         <FontIcon iconLiteral="remixmz-search-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                         <TextField prefHeight="40.0" promptText="ค้นหารหัสนิสิต...." styleClass="font-medium" />
                      </children>
                   </Pane>
-                  <MenuButton layoutX="682.0" layoutY="96.0" mnemonicParsing="false" prefHeight="40.0" text="ทั้งหมด" textFill="WHITE">
+                  <MenuButton layoutX="747.0" layoutY="96.0" mnemonicParsing="false" prefHeight="40.0" text="ทั้งหมด" textFill="WHITE">
                     <items>
                       <MenuItem mnemonicParsing="false" text="Action 1" />
                       <MenuItem mnemonicParsing="false" text="Action 2" />
                     </items>
                   </MenuButton>
-                  <Line endX="-100.0" endY="40.0" layoutX="910.0" layoutY="96.0" startX="-100.0" stroke="#ababab" />
-                  <Label layoutX="617.0" layoutY="104.0" styleClass="font-medium" text="ฟิลเตอร์:" />
-                  <Button layoutX="751.0" layoutY="37.0" mnemonicParsing="false" onMouseClicked="#onClickStudentDetail" styleClass="bg-primary" text="student detail  test" textFill="WHITE" />
+                  <Line endX="-100.0" endY="40.0" layoutX="975.0" layoutY="96.0" startX="-100.0" stroke="#ababab" />
+                  <Label layoutX="682.0" layoutY="104.0" styleClass="font-medium" text="ฟิลเตอร์:" />
+                  <Button layoutX="816.0" layoutY="37.0" mnemonicParsing="false" onMouseClicked="#onClickStudentDetail" styleClass="bg-primary" text="student detail  test" textFill="WHITE" />
                </children>
             </Pane>
          </center>

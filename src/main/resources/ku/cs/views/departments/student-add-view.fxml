@@ -3,6 +3,7 @@
 <?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -23,7 +24,7 @@
             <center>
                 <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                     <children>
-                  <VBox layoutX="65.0" layoutY="107.0" spacing="10.0">
+                  <VBox layoutX="100.0" layoutY="107.0" spacing="10.0">
                      <children>
                         <VBox>
                            <children>
@@ -115,13 +116,13 @@
                               <VBox spacing="10.0">
                                  <children>
                                     <Label styleClass="font-medium" text="Department" />
-                                    <TextField prefHeight="40.0" prefWidth="462.0" promptText="ภาควิชา" />
+                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
                                  </children>
                               </VBox>
                               <VBox spacing="10.0">
                                  <children>
                                     <Label styleClass="font-medium" text="Faculty" />
-                                    <TextField prefHeight="40.0" prefWidth="350.0" promptText="คณะ" />
+                                    <ComboBox prefHeight="40.0" prefWidth="350.0" />
                                  </children>
                               </VBox>
                            </children>
@@ -131,7 +132,7 @@
                               <VBox spacing="10.0">
                                  <children>
                                     <Label styleClass="font-medium" text="Advisor" />
-                                    <TextField prefHeight="40.0" prefWidth="462.0" promptText="อาจารย์ที่ปรึกษา" />
+                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
                                  </children>
                               </VBox>
                            </children>

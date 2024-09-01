@@ -16,6 +16,12 @@ module ku.cs {
     exports ku.cs.controllers.admins;
     exports ku.cs.controllers.departments;
 
+    //Models
+    exports ku.cs.models.departments;
+
+    //Base
+    opens ku.cs.models.departments to javafx.base;
+
     //FXML
     opens ku.cs.cs211671project to javafx.fxml;
     opens ku.cs.controllers.auth to javafx.fxml;
