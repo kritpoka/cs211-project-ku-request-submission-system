@@ -7,6 +7,7 @@ module ku.cs {
     requires org.kordamp.ikonli.core;
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.ikonli.remixicon;
+    requires jdk.httpserver;
 
     //controller
     exports ku.cs.cs211671project;

@@ -28,7 +28,7 @@
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <TableView layoutX="100.0" layoutY="148.0" prefHeight="550.0" prefWidth="904.0">
+                  <TableView fx:id="studentListTableView" layoutX="100.0" layoutY="148.0" prefHeight="550.0" prefWidth="904.0">
                     <columns>
                       <TableColumn prefWidth="150.0">
                            <graphic>
@@ -39,7 +39,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                      <TableColumn prefWidth="150.0">
+                      <TableColumn fx:id="studentId" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="รหัสนิสิต">
                                  <graphic>
@@ -48,7 +48,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="name" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="ชื่อจริง-นามสกุล">
                                  <graphic>
@@ -57,7 +57,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="email" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="อีเมล">
                                  <graphic>
@@ -66,7 +66,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="department" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="ภาควิชาที่สังกัด">
                                  <graphic>
@@ -75,7 +75,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="advisor" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="อาจารย์ที่ปรึกษา">
                                  <graphic>

@@ -28,9 +28,9 @@
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <TableView layoutX="100.0" layoutY="148.0" prefHeight="550.0">
+                  <TableView fx:id="requestListTableView" layoutX="100.0" layoutY="148.0" prefHeight="550.0">
                     <columns>
-                      <TableColumn prefWidth="150.0">
+                      <TableColumn fx:id="studentId" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="รหัสนิสิต">
                                  <graphic>
@@ -39,7 +39,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                      <TableColumn prefWidth="150.0">
+                      <TableColumn fx:id="name" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="ผู้เขียนคำร้อง">
                                  <graphic>
@@ -48,7 +48,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="requestType" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="ประเภทคำร้อง">
                                  <graphic>
@@ -57,7 +57,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="requestStatus" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="สถานะคำร้อง">
                                  <graphic>
@@ -66,7 +66,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="advisor" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="อาจารย์ที่ปรึกษา">
                                  <graphic>
@@ -75,7 +75,7 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn prefWidth="150.0">
+                        <TableColumn fx:id="dateTime" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="วันที่และเวลา">
                                  <graphic>
