@@ -8,13 +8,17 @@ public class User {
     private String email;
     private String firstName;
     private String lastName;
+    private String lastLogin;
+    private Boolean isSuspended;
 
-    public User(String username, String password, String email, String firstName, String lastName) {
+    public User(String username, String password, String email, String firstName, String lastName, String lastLogin, Boolean isSuspended) {
         this.username = username;
         this.password = password;
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
+        this.lastLogin = lastLogin;
+        this.isSuspended = isSuspended;
     }
 
     public String getUsername() {
@@ -41,6 +45,14 @@ public class User {
         return firstName + " " + lastName;
     }
 
+    public String getLastLogin() {
+        return lastLogin;
+    }
+
+    public Boolean getIsSuspended() {
+        return isSuspended;
+    }
+
     public boolean isUsername(String username) {
         return this.username.equals(username);
     }
@@ -60,5 +72,13 @@ public class User {
        this.setPassword(newPassword);
 
        return true;
+    }
+
+    public void setLastLogin(String lastLogin) {
+        this.lastLogin = lastLogin;
+    }
+
+    public void setIsSuspended(Boolean isSuspended) {
+        this.isSuspended = isSuspended;
     }
 }

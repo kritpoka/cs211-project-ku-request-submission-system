@@ -3,8 +3,8 @@ package ku.cs.models.users.roles;
 public class FacultyStaff extends User {
     private String facultyCode;
 
-    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String facultyCode) {
-        super(username, password, email, firstName, lastName);
+    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String lastLogin, Boolean isSuspended, String facultyCode) {
+        super(username, password, email, firstName, lastName, lastLogin, isSuspended);
 
         this.facultyCode = facultyCode;
     }

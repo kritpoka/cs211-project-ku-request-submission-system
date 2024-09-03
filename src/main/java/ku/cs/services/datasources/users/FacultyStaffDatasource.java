@@ -30,7 +30,9 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                 String email = data[2].trim();
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
-                String facultyCode = data[5].trim();
+                String lastLogin = data[5].trim();
+                Boolean isSuspended = Boolean.parseBoolean(data[6].trim());
+                String facultyCode = data[7].trim();
 
                 students.add(
                         new FacultyStaff(
@@ -39,6 +41,8 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                                 email,
                                 firstName,
                                 lastName,
+                                lastLogin,
+                                isSuspended,
                                 facultyCode
                         )
                 );
@@ -61,6 +65,8 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                                 staff.getEmail(),
                                 staff.getFirstName(),
                                 staff.getLastName(),
+                                staff.getLastLogin(),
+                                staff.getIsSuspended().toString(),
                                 staff.getFacultyCode()
                         )
                 );

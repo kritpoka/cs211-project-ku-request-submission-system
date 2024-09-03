@@ -30,9 +30,11 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 String email = data[2].trim();
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
-                String advisorCode = data[5].trim();
-                String facultyCode = data[6].trim();
-                String departmentCode = data[7].trim();
+                String lastLogin = data[5].trim();
+                Boolean isSuspended = Boolean.parseBoolean(data[6].trim());
+                String advisorCode = data[7].trim();
+                String facultyCode = data[8].trim();
+                String departmentCode = data[9].trim();
 
                 students.add(
                         new Advisor(
@@ -41,6 +43,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 email,
                                 firstName,
                                 lastName,
+                                lastLogin,
+                                isSuspended,
                                 advisorCode,
                                 facultyCode,
                                 departmentCode
@@ -65,6 +69,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 advisor.getEmail(),
                                 advisor.getFirstName(),
                                 advisor.getLastName(),
+                                advisor.getLastLogin(),
+                                advisor.getIsSuspended().toString(),
                                 advisor.getAdvisorCode(),
                                 advisor.getFacultyCode(),
                                 advisor.getDepartmentCode()

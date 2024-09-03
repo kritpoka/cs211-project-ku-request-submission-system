@@ -30,8 +30,10 @@ public class AdminListDatasource extends Datasource<Admin> {
                 String email = data[2].trim();
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
+                String lastLogin = data[5].trim();
+                Boolean isSuspended = Boolean.parseBoolean(data[6].trim());
 
-                admins.add(new Admin(username, password, email, firstName, lastName));
+                admins.add(new Admin(username, password, email, firstName, lastName, lastLogin, isSuspended));
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -46,11 +48,13 @@ public class AdminListDatasource extends Datasource<Admin> {
             for (Admin admin : data) {
                 buffer.append(
                         String.join(",",
-                            admin.getUsername(),
-                            admin.getPassword(),
-                            admin.getEmail(),
-                            admin.getFirstName(),
-                            admin.getLastName()
+                                admin.getUsername(),
+                                admin.getPassword(),
+                                admin.getEmail(),
+                                admin.getFirstName(),
+                                admin.getLastName(),
+                                admin.getLastLogin(),
+                                admin.getIsSuspended().toString()
                         )
                 );
                 buffer.append("\n");

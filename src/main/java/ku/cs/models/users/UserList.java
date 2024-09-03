@@ -3,6 +3,7 @@ package ku.cs.models.users;
 import java.util.ArrayList;
 
 import ku.cs.models.users.roles.*;
+import ku.cs.services.Utils;
 
 public class UserList {
     private ArrayList<Object> users;
@@ -32,8 +33,11 @@ public class UserList {
     }
 
     public void saveAll() {
-        adminList.save();
         studentList.save();
+        advisorList.save();
+        departmentStaffList.save();
+        facultyStaffList.save();
+        adminList.save();
     }
 
     public Object findByUsername(String username) {
@@ -50,7 +54,17 @@ public class UserList {
         if (obj == null)
             return null;
 
-        return ((User)obj).comparePassword(password) ? obj : null;
+        User user = (User) obj;
+        boolean isValid = user.comparePassword(password);
+
+        if (isValid) {
+            user.setLastLogin(Utils.getDateTimeNow());
+            saveAll();
+
+            return obj;
+        }
+
+        return null;
     }
 
     public ArrayList<Object> getUsers() {

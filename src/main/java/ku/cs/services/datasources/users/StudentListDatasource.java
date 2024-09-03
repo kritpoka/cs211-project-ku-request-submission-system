@@ -30,9 +30,11 @@ public class StudentListDatasource extends Datasource<Student> {
                 String email = data[2].trim();
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
-                String studentId = data[5].trim();
-                String facultyCode = data[6].trim();
-                String departmentCode = data[7].trim();
+                String lastLogin = data[5].trim();
+                Boolean isSuspended = Boolean.parseBoolean(data[6].trim());
+                String studentId = data[7].trim();
+                String facultyCode = data[8].trim();
+                String departmentCode = data[9].trim();
 
                 students.add(
                         new Student(
@@ -41,6 +43,8 @@ public class StudentListDatasource extends Datasource<Student> {
                                 email,
                                 firstName,
                                 lastName,
+                                lastLogin,
+                                isSuspended,
                                 studentId,
                                 facultyCode,
                                 departmentCode
@@ -65,6 +69,8 @@ public class StudentListDatasource extends Datasource<Student> {
                                 student.getEmail(),
                                 student.getFirstName(),
                                 student.getLastName(),
+                                student.getLastLogin(),
+                                student.getIsSuspended().toString(),
                                 student.getStudentId(),
                                 student.getFacultyCode(),
                                 student.getDepartmentCode()

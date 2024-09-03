@@ -5,8 +5,8 @@ public class Advisor extends User {
     private String facultyCode;
     private String departmentCode;
 
-    public Advisor(String username, String password, String email, String firstName, String lastName, String advisorCode, String facultyCode, String departmentCode) {
-        super(username, password, email, firstName, lastName);
+     public Advisor(String username, String password, String email, String firstName, String lastName, String lastLogin, Boolean isSuspended, String advisorCode, String facultyCode, String departmentCode) {
+        super(username, password, email, firstName, lastName, lastLogin, isSuspended);
 
         this.advisorCode = advisorCode;
         this.facultyCode = facultyCode;
