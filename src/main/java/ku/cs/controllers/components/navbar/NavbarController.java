@@ -15,6 +15,7 @@ import ku.cs.models.users.roles.*;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 
+import java.io.File;
 import java.io.IOException;
 
 public class NavbarController {
@@ -77,11 +78,10 @@ public class NavbarController {
     }
 
     private void setProfileImage() {
-        // todos
-        Image image = new Image(getClass().getResourceAsStream("/images/default-profile.png"));
+        File file = new File(((User)user).getProfileImage());
+        Image image = new Image(file.toURI().toString());
         Rectangle clip = new Rectangle(userProfileImage.getFitHeight(), userProfileImage.getFitWidth());
 
-        // border-radius
         clip.setArcHeight(50);
         clip.setArcWidth(50);
 

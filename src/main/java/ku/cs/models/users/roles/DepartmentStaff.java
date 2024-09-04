@@ -4,8 +4,8 @@ public class DepartmentStaff extends User {
     private String facultyCode;
     private String departmentCode;
 
-    public DepartmentStaff(String username, String password, String email, String firstName, String lastName, String lastLogin, Boolean isSuspended, String facultyCode, String departmentCode) {
-        super(username, password, email, firstName, lastName, lastLogin, isSuspended);
+    public DepartmentStaff(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean isBanned, String facultyCode, String departmentCode) {
+        super(username, password, email, firstName, lastName, profileImage, lastLogin, isBanned);
 
         this.facultyCode = facultyCode;
         this.departmentCode = departmentCode;

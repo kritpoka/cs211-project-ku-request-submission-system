@@ -31,10 +31,12 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
                 String lastLogin = data[5].trim();
-                Boolean isSuspended = Boolean.parseBoolean(data[6].trim());
-                String advisorCode = data[7].trim();
-                String facultyCode = data[8].trim();
-                String departmentCode = data[9].trim();
+                String profileImage = data[6].trim();
+                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+
+                String advisorCode = data[8].trim();
+                String facultyCode = data[9].trim();
+                String departmentCode = data[10].trim();
 
                 students.add(
                         new Advisor(
@@ -43,8 +45,9 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 email,
                                 firstName,
                                 lastName,
+                                profileImage,
                                 lastLogin,
-                                isSuspended,
+                                isBanned,
                                 advisorCode,
                                 facultyCode,
                                 departmentCode
@@ -69,8 +72,9 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 advisor.getEmail(),
                                 advisor.getFirstName(),
                                 advisor.getLastName(),
+                                advisor.getProfileImage(),
                                 advisor.getLastLogin(),
-                                advisor.getIsSuspended().toString(),
+                                advisor.getIsBanned().toString(),
                                 advisor.getAdvisorCode(),
                                 advisor.getFacultyCode(),
                                 advisor.getDepartmentCode()

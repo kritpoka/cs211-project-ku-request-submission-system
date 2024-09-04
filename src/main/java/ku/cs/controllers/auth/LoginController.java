@@ -82,6 +82,11 @@ public class LoginController {
                         return;
                     }
 
+                    if (((User)user).getIsBanned()) {
+                        usernameErrorLabel.setText("บัญชีผู้ใช้งานถูกระงับโปรดติดต่อผู้ดูแล");
+                        return;
+                    }
+
                     Credential.set(username);
 
                     try {

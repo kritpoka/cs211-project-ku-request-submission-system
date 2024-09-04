@@ -67,6 +67,17 @@ public class UserList {
         return null;
     }
 
+    public boolean setBannedUserByUsername(String username, boolean status) {
+        User user = (User)findByUsername(username);
+
+        if (user == null)
+            return false;
+
+        user.setIsBanned(status);
+
+        return true;
+    }
+
     public ArrayList<Object> getUsers() {
         return users;
     }
