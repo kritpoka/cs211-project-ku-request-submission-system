@@ -10,7 +10,7 @@ public class MainApplication extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXRouter.bind(this, stage, "CS211 Project", 1240, 768);
+        FXRouter.bind(this, stage, "CS211 Project", 1366, 768);
         configRoutes();
         FXRouter.goTo("login");
     }

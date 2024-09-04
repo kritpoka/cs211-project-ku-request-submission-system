@@ -7,6 +7,7 @@ module ku.cs {
     requires org.kordamp.ikonli.core;
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.ikonli.remixicon;
+    requires jdk.httpserver;
 
     //controller
     exports ku.cs.cs211671project;
@@ -16,6 +17,12 @@ module ku.cs {
     exports ku.cs.controllers.admins;
     exports ku.cs.controllers.departments;
     exports ku.cs.controllers.faculties;
+
+    //Models
+    exports ku.cs.models.departments;
+
+    //Base
+    opens ku.cs.models.departments to javafx.base;
 
     //FXML
     opens ku.cs.cs211671project to javafx.fxml;

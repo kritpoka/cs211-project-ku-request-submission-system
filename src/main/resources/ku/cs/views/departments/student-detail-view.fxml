@@ -3,6 +3,7 @@
 <?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
@@ -25,13 +26,13 @@
             <center>
                 <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                     <children>
-                        <VBox layoutX="65.0" layoutY="77.0" spacing="10.0">
+                        <VBox layoutX="100.0" layoutY="97.0" spacing="10.0">
                             <children>
                         <HBox spacing="20.0">
                            <children>
-                              <ImageView fitHeight="130.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                              <ImageView fitHeight="96.0" fitWidth="96.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
-                                    <Image url="@../../../../images/user-default.png" />
+                                    <Image url="@../../../../images/default-profile.png" />
                                  </image>
                               </ImageView>
                               <VBox spacing="10.0">
@@ -40,12 +41,12 @@
                                        <children>
                                           <Label styleClass="font-medium" text="#studentId">
                                              <font>
-                                                <Font size="24.0" />
+                                                <Font size="16.0" />
                                              </font>
                                           </Label>
                                                 <Label styleClass="font-regular" text="รายละเอียดนิสิต">
                                                     <font>
-                                                        <Font size="30.0" />
+                                                        <Font size="18.0" />
                                                     </font>
                                                 </Label>
                                        </children>
@@ -54,7 +55,7 @@
                                        <children>
                                           <Label styleClass="font-regular" text="เข้าสู่ระบบล่าสุด:">
                                              <font>
-                                                <Font size="18.0" />
+                                                <Font size="16.0" />
                                              </font>
                                              <graphic>
                                                 <FontIcon iconLiteral="remixmz-time-line" iconSize="18" />
@@ -62,7 +63,7 @@
                                           </Label>
                                           <Label styleClass="font-regular" text="time">
                                              <font>
-                                                <Font size="18.0" />
+                                                <Font size="16.0" />
                                              </font>
                                           </Label>
                                        </children>
@@ -147,13 +148,13 @@
                                         <VBox spacing="10.0">
                                             <children>
                                                 <Label styleClass="font-medium" text="Department" />
-                                                <TextField prefHeight="40.0" prefWidth="462.0" promptText="ภาควิชา" />
+                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
                                             </children>
                                         </VBox>
                                         <VBox spacing="10.0">
                                             <children>
                                                 <Label styleClass="font-medium" text="Faculty" />
-                                                <TextField prefHeight="40.0" prefWidth="350.0" promptText="คณะ" />
+                                    <ComboBox prefHeight="40.0" prefWidth="350.0" />
                                             </children>
                                         </VBox>
                                     </children>
@@ -163,7 +164,7 @@
                                         <VBox spacing="10.0">
                                             <children>
                                                 <Label styleClass="font-medium" text="Advisor" />
-                                                <TextField prefHeight="40.0" prefWidth="462.0" promptText="อาจารย์ที่ปรึกษา" />
+                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
                                             </children>
                                         </VBox>
                                     </children>
