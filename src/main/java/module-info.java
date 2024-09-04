@@ -16,6 +16,7 @@ module ku.cs {
     exports ku.cs.controllers.accounts;
     exports ku.cs.controllers.admins;
     exports ku.cs.controllers.departments;
+    exports ku.cs.controllers.faculties;
 
     //Models
     exports ku.cs.models.departments;
@@ -31,4 +32,5 @@ module ku.cs {
     opens ku.cs.controllers.admins to javafx.fxml;
     opens ku.cs.controllers.components.navbar to javafx.fxml;
     opens ku.cs.controllers.departments to javafx.fxml;
+    opens ku.cs.controllers.faculties to javafx.fxml;
 }
