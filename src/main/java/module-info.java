@@ -9,21 +9,23 @@ module ku.cs {
     requires org.kordamp.ikonli.remixicon;
     requires jdk.httpserver;
 
-    //controller
+    // Controllers
     exports ku.cs.cs211671project;
     exports ku.cs.controllers.auth;
     exports ku.cs.controllers.students;
     exports ku.cs.controllers.accounts;
     exports ku.cs.controllers.admins;
     exports ku.cs.controllers.departments;
+    exports ku.cs.controllers.faculties;
 
     //Models
     exports ku.cs.models.departments;
+    exports ku.cs.models.users.roles;
 
     //Base
     opens ku.cs.models.departments to javafx.base;
+    opens ku.cs.models.users.roles to javafx.base;
 
-    //FXML
     opens ku.cs.cs211671project to javafx.fxml;
     opens ku.cs.controllers.auth to javafx.fxml;
     opens ku.cs.controllers.students to javafx.fxml;
@@ -32,4 +34,5 @@ module ku.cs {
     opens ku.cs.controllers.admins to javafx.fxml;
     opens ku.cs.controllers.components.navbar to javafx.fxml;
     opens ku.cs.controllers.departments to javafx.fxml;
+    opens ku.cs.controllers.faculties to javafx.fxml;
 }
