@@ -28,6 +28,7 @@ module ku.cs {
     opens ku.cs.controllers.auth to javafx.fxml;
     opens ku.cs.controllers.students to javafx.fxml;
     opens ku.cs.controllers.accounts to javafx.fxml;
+    opens ku.cs.controllers.advisors to javafx.fxml;
     opens ku.cs.controllers.admins to javafx.fxml;
     opens ku.cs.controllers.components.navbar to javafx.fxml;
     opens ku.cs.controllers.departments to javafx.fxml;

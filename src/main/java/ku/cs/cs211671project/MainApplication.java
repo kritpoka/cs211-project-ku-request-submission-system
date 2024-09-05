@@ -25,11 +25,18 @@ public class MainApplication extends Application {
 
         // student
         FXRouter.when("student/create-request-form", viewPath + "students/create-request-form-view.fxml");
-        FXRouter.when("student/request-list", viewPath + "students/request-list-view.fxml");
+        FXRouter.when("student/request-list", viewPath + "students/request-follow-list-view.fxml");
+        FXRouter.when("student/request-list-detail", viewPath + "students/request-follow-detail-view.fxml");
+
+        // advisor
+        FXRouter.when("advisor/request-approve-list", viewPath + "advisors/request-approve-list-view.fxml");
+        FXRouter.when("advisor/request-approve-detail", viewPath + "advisors/request-approve-detail-view.fxml");
+        FXRouter.when("advisor/student-list", viewPath + "advisors/student-list-view.fxml");
+        FXRouter.when("advisor/student-detail", viewPath + "advisors/student-detail-view.fxml");
 
         // department
-        FXRouter.when("department/request-list", viewPath + "departments/request-list-view.fxml");
-        FXRouter.when("department/student-list", viewPath + "departments/student-list-view.fxml");
+        FXRouter.when("department/request-list", viewPath + "departments/approve-request-list.fxml");
+        FXRouter.when("department/student-list", viewPath + "departments/advisee-list-view.fxml");
         FXRouter.when("department/request-detail", viewPath + "departments/request-detail-view.fxml");
         FXRouter.when("department/student-detail", viewPath + "departments/student-detail-view.fxml");
         FXRouter.when("department/student-add", viewPath + "departments/student-add-view.fxml");

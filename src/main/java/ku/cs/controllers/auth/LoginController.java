@@ -91,7 +91,7 @@ public class LoginController {
                                 break;
 
                             case Advisor ignore:
-                                // todos
+                                FXRouter.goTo("advisor/request-approve-list");
                                 break;
 
                             case DepartmentStaff ignore:
