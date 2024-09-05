@@ -25,7 +25,15 @@ public class Faculty {
         this.name = name;
     }
 
-    protected boolean isCode(String code) {
+    public boolean isCode(String code) {
         return this.code.equals(code);
+    }
+
+    public boolean isName(String name) {
+        return this.name.equals(name);
+    }
+
+    public boolean isFacultyNameContains(String name) {
+        return this.name.contains(name);
     }
 }

@@ -69,6 +69,10 @@ public class User {
         return this.username.equals(username);
     }
 
+    public boolean isUsernameContains(String username) {
+        return this.username.contains(username);
+    }
+
     public void setPassword(String password) {
         this.password = BCrypt.withDefaults().hashToString(12, password.toCharArray());
     }

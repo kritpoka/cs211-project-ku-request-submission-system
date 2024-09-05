@@ -26,10 +26,11 @@ public class DepartmentListDatasource extends Datasource<Department> {
 
                 String[] data = line.split(",");
 
-                String facultyCode = data[0].trim();
-                String facultyName = data[1].trim();
+                String departmentCode = data[0].trim();
+                String departmentName = data[1].trim();
+                String facultyCode = data[2].trim();
 
-                departments.add(new Department(facultyCode, facultyName));
+                departments.add(new Department(departmentCode, departmentName, facultyCode));
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -45,7 +46,8 @@ public class DepartmentListDatasource extends Datasource<Department> {
                 buffer.append(
                         String.join(",",
                                 department.getCode(),
-                                department.getName()
+                                department.getName(),
+                                department.getFacultyCode()
                         )
                 );
                 buffer.append("\n");

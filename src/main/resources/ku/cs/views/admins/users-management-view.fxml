@@ -34,31 +34,27 @@
                      <children>
                         <Pane>
                            <children>
-                              <HBox prefHeight="40.0" prefWidth="612.0" spacing="130.0">
+                              <Pane>
                                  <children>
-                                    <Pane>
-                                       <children>
-                                          <FontIcon iconLiteral="remixmz-user-search-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                          <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาบัญชีผู้ใช้งาน...." />
-                                       </children>
-                                    </Pane>
-                                    <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="301.0" spacing="10.0">
-                                       <children>
-                                          <Label styleClass="font-semibold" text="ฟิลเตอร์ :">
-                                             <font>
-                                                <Font size="16.0" />
-                                             </font>
-                                          </Label>
-                                          <MenuButton fx:id="FilterButton" minWidth="100.0" mnemonicParsing="false" prefHeight="40.0" styleClass="font-medium" text="ทั้งหมด" textFill="WHITE" wrapText="true" />
-                                       </children>
-                                    </HBox>
+                                    <FontIcon iconLiteral="remixmz-search-2-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                    <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาบัญชีผู้ใช้งาน...." />
+                                 </children>
+                              </Pane>
+                              <HBox alignment="CENTER_RIGHT" layoutX="310.0" prefWidth="301.0" spacing="10.0">
+                                 <children>
+                                    <Label styleClass="font-semibold" text="ฟิลเตอร์ :">
+                                       <font>
+                                          <Font size="16.0" />
+                                       </font>
+                                    </Label>
+                                    <MenuButton fx:id="FilterMenuButton" minWidth="100.0" mnemonicParsing="false" prefHeight="40.0" styleClass="font-medium" text="ทั้งหมด" textFill="WHITE" wrapText="true" />
                                  </children>
                               </HBox>
                            </children>
                         </Pane>
                         <HBox spacing="30.0">
                            <children>
-                              <TableView fx:id="TableView" focusTraversable="false" prefHeight="535.0" stylesheets="@../../styles/components/table.css">
+                              <TableView fx:id="Table" focusTraversable="false" prefHeight="535.0" stylesheets="@../../styles/components/table.css">
                                 <columns>
                                   <TableColumn fx:id="ProfileImageColumn" minWidth="80.0" prefWidth="-1.0" resizable="false">
                                        <graphic>
@@ -128,10 +124,10 @@
                                     </Pane>
                                     <Pane prefHeight="416.0" prefWidth="358.0">
                                        <children>
-                                          <ImageView fx:id="profileImage" fitHeight="128.0" fitWidth="128.0" layoutX="115.0" layoutY="36.0" pickOnBounds="true" preserveRatio="true" />
+                                          <ImageView fx:id="ProfileImage" fitHeight="128.0" fitWidth="128.0" layoutX="115.0" layoutY="36.0" pickOnBounds="true" preserveRatio="true" />
                                           <VBox layoutX="30.0" layoutY="190.0" spacing="20.0">
                                              <children>
-                                                <Label fx:id="fullNameLabel" alignment="CENTER" prefWidth="300.0" styleClass="font-semibold" text="fullNameLabel" textOverrun="CLIP">
+                                                <Label fx:id="FullNameLabel" alignment="CENTER" prefWidth="300.0" styleClass="font-semibold" text="fullNameLabel" textOverrun="CLIP">
                                                    <font>
                                                       <Font size="20.0" />
                                                    </font>
@@ -143,7 +139,7 @@
                                                             <Font size="16.0" />
                                                          </font>
                                                       </Label>
-                                                      <ComboBox fx:id="ComboBox" prefHeight="40.0" prefWidth="300.0" />
+                                                      <ComboBox fx:id="SuspendComboBox" prefHeight="40.0" prefWidth="300.0" promptText="เลือกสิ่งที่ต้องการ" />
                                                    </children>
                                                 </VBox>
                                                 <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickUpdateButton" prefHeight="45.0" styleClass="bg-primary" text="อัพเดท" textFill="WHITE" />

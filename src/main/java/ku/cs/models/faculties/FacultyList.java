@@ -16,19 +16,40 @@ public class FacultyList {
         faculties = datasource.read();
     }
 
-    public Faculty getFacultyNameByCode(String code) {
-        for (Faculty faculty : faculties)
-            if (faculty.isCode(code))
+    public void save() {
+        datasource.write(faculties);
+    }
+
+    public Faculty findFacultyByCode(String facultyCode) {
+        for (Faculty faculty : faculties) {
+            if (faculty.isCode(facultyCode))
                 return faculty;
+        }
 
         return null;
     }
 
-    public void save() {
-        datasource.write(faculties);
+    public Faculty findFacultyByName(String facultyName) {
+        for (Faculty faculty : faculties) {
+            if (faculty.isName(facultyName))
+                return faculty;
+        }
+
+        return null;
     }
 
     public ArrayList<Faculty> getFaculties() {
         return faculties;
     }
+
+
+    public void changeFacultyDataByCode(String facultyCode, String newFacultyCode, String newFacultyName) {
+        for (Faculty faculty : faculties) {
+            if (faculty.isCode(facultyCode)) {
+                faculty.setCode(newFacultyCode);
+                faculty.setName(newFacultyName);
+            }
+        }
+    }
+
 }
