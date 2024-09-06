@@ -1,0 +1,88 @@
+package ku.cs.services.datasources.users;
+
+import ku.cs.models.users.roles.DepartmentStaff;
+import ku.cs.services.Datasource;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.util.ArrayList;
+
+public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
+    public DepartmentStaffDatasource(String directoryName, String fileName) {
+        super(directoryName, fileName);
+    }
+
+    @Override
+    public ArrayList<DepartmentStaff> read() {
+        ArrayList<DepartmentStaff> students = new ArrayList<>();
+
+        try (BufferedReader buffer = this.readBuffer()) {
+            String line;
+
+            while ((line = buffer.readLine()) != null) {
+                if (line.isEmpty())
+                    continue;
+
+                String[] data = line.split(",");
+
+                String username = data[0].trim();
+                String password = data[1].trim();
+                String email = data[2].trim();
+                String firstName = data[3].trim();
+                String lastName = data[4].trim();
+                String profileImage = data[5].trim();
+                String lastLogin = data[6].trim();
+                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+
+                String facultyCode = data[8].trim();
+                String departmentCode = data[9].trim();
+
+                students.add(
+                        new DepartmentStaff(
+                                username,
+                                password,
+                                email,
+                                firstName,
+                                lastName,
+                                lastLogin,
+                                profileImage,
+                                isBanned,
+                                facultyCode,
+                                departmentCode
+                        )
+                );
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+        return students;
+    }
+
+    @Override
+    public void write(ArrayList<DepartmentStaff> data) {
+        try (BufferedWriter buffer = this.writeBuffer()) {
+            for (DepartmentStaff staff : data) {
+                buffer.append(
+                        String.join(",",
+                                staff.getUsername(),
+                                staff.getPassword(),
+                                staff.getEmail(),
+                                staff.getFirstName(),
+                                staff.getLastName(),
+                                staff.getProfileImage(),
+                                staff.getLastLogin(),
+                                staff.getIsBanned().toString(),
+                                staff.getFacultyCode(),
+                                staff.getDepartmentCode()
+                        )
+                );
+                buffer.append("\n");
+            }
+
+            buffer.flush();
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+    }
+}

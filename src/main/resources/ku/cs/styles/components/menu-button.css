@@ -1,0 +1,23 @@
+.menu-button {
+    -fx-font-size: 16px;
+    -fx-padding: 0 10px 0 10px;
+    -fx-background-radius: 10px;
+    -fx-background-color: -fx-primary-color;
+}
+
+.menu-item {
+    -fx-padding: 5px 15px 5px 15px;
+}
+
+.menu-item:hover {
+    -fx-border-radius: 10px;
+    -fx-background-color: #f7f7f7;
+}
+
+.menu-item:hover .label {
+    -fx-text-fill: -fx-primary-color;
+}
+
+.context-menu {
+    -fx-padding: 10px;
+}

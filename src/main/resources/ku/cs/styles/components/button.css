@@ -1,0 +1,25 @@
+.button {
+    -fx-font-family: "Noto Sans Thai SemiBold" !important;
+    -fx-background-radius: 10px;
+    -fx-font-size: 18px;
+}
+
+.button:disabled {
+    -fx-opacity: 0.9;
+}
+
+.button-danger-outline{
+    -fx-border-width: 1;
+    -fx-background-color: tranparent;
+    -fx-border-color: -fx-danger-color;
+    -fx-border-radius: 10px;
+    -fx-text-fill: -fx-danger-color;
+}
+
+.button-secondary-outline{
+    -fx-border-width: 1;
+    -fx-background-color: tranparent;
+    -fx-border-color: -fx-secondary-color;
+    -fx-border-radius: 10px;
+    -fx-text-fill: -fx-secondary-color;
+}

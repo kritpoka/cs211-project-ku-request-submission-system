@@ -1,96 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="220.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.navbar.AdminMenuController">
    <children>
-      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="220.0">
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="450.0" prefWidth="230.0" spacing="5.0">
          <children>
-            <BorderPane prefHeight="40.0" prefWidth="150.0">
+            <BorderPane id="admin/dashboard" onMouseClicked="#onClickDashboard" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
-                  <Label graphicTextGap="8.0" styleClass="font-regular" text="แดชบอร์ด" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="แดชบอร์ด" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../images/icons/dashboard-icon.png" />
-                           </image>
-                        </ImageView>
+                        <FontIcon iconLiteral="remixal-dashboard-line" iconSize="18" />
                      </graphic>
                   </Label>
                </left>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0">
+            <BorderPane id="admin/users-management" onMouseClicked="#onClickUsersManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
-                  <Label graphicTextGap="8.0" styleClass="font-regular" text="จัดการบัญชีผู้ใช้" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการบัญชีผู้ใช้" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../images/icons/user-edit.png" />
-                           </image>
-                        </ImageView>
+                        <FontIcon iconLiteral="remixmz-user-settings-line" iconSize="18" />
                      </graphic>
                   </Label>
                </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0">
+            <BorderPane id="admin/faculties-management" onMouseClicked="#onClickFacultiesManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
-                  <Label graphicTextGap="8.0" styleClass="font-regular" text="จัดการข้อมูลคณะ" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการข้อมูลคณะ" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../images/icons/faculty-icon.png" />
-                           </image>
-                        </ImageView>
+                        <FontIcon iconLiteral="remixal-building-2-line" iconSize="18" />
                      </graphic>
                   </Label>
                </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0">
+            <BorderPane id="admin/departments-management" onMouseClicked="#onClickDepartmentsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
-                  <Label graphicTextGap="8.0" styleClass="font-regular" text="จัดการข้อมูลภาควิชา" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการข้อมูลภาควิชา" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../images/icons/department-icon.png" />
-                           </image>
-                        </ImageView>
+                        <FontIcon iconLiteral="remixal-briefcase-4-line" iconSize="18" />
                      </graphic>
                   </Label>
                </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="150.0">
+            <BorderPane id="admin/staffs-management" onMouseClicked="#onClickStaffsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
-                  <Label graphicTextGap="8.0" styleClass="font-regular" text="จัดการเจ้าหน้าที่และอาจารย์" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการเจ้าหน้าที่และอาจารย์" BorderPane.alignment="CENTER">
                      <font>
-                        <Font size="17.0" />
+                        <Font size="16.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="18.0" fitWidth="78.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../../../../../images/icons/user-add.png" />
-                           </image>
-                        </ImageView>
+                        <FontIcon iconLiteral="remixmz-user-add-line" iconSize="18" />
                      </graphic>
                   </Label>
                </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
             </BorderPane>
          </children>
       </VBox>

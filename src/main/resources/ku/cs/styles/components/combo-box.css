@@ -1,0 +1,34 @@
+.combo-box {
+    -fx-font-family: "Noto Sans Thai Regular";
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-primary-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-font-size: 16px;
+}
+
+.combo-box-popup .list-view {
+    -fx-padding: 10px;
+    -fx-background-color: white, white;
+    -fx-background-insets: 0, 0;
+    -fx-background-radius: 5px;
+    -fx-border-width: 1px;
+    -fx-border-color: -fx-primary-border-color;
+    -fx-border-radius: 5px;
+    -fx-effect: none;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-padding: 5px 10px 5px 10px;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-text-fill: -fx-primary-color;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view .list-cell:focused {
+    -fx-text-fill: -fx-primary-color;
+    -fx-background-color: #f7f7f7;
+    -fx-background-radius: 5px;
+}
