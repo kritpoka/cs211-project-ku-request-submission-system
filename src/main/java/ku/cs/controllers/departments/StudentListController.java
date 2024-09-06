@@ -5,52 +5,46 @@ import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import ku.cs.models.departments.DepartmentStudent;
-import ku.cs.models.departments.DepartmentStudentList;
+import ku.cs.models.users.StudentList;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
-import ku.cs.services.datasources.departments.StudentListDatasource;
+import ku.cs.services.datasources.users.StudentListDatasource;
 
 import java.io.IOException;
 
 public class StudentListController {
-    private StudentListDatasource datasource;
-    private DepartmentStudent departmentStudent;
+    private UserList userList;
+    private Student student;
 
-    @FXML
-    private TableView<DepartmentStudent> studentListTableView;
+    @FXML private TableView<Student> studentListTableView;
 
-    @FXML
-    private TableColumn<DepartmentStudent, String> studentId;
+    @FXML private TableColumn<Student, String> studentId;
 
-    @FXML
-    private TableColumn<DepartmentStudent, String> name;
+    @FXML private TableColumn<Student, String> name;
 
-    @FXML
-    private TableColumn<DepartmentStudent, String> email;
+    @FXML private TableColumn<Student, String> email;
 
-    @FXML
-    private TableColumn<DepartmentStudent, String> department;
+    @FXML private TableColumn<Student, String> department;
 
-    @FXML
-    private TableColumn<DepartmentStudent, String> advisor;
+    @FXML private TableColumn<Student, String> advisor;
 
     @FXML
     void initialize(){
+        userList = new UserList();
         setTableView();
     }
 
     private void setTableView(){
-        studentId.setCellValueFactory(new PropertyValueFactory<DepartmentStudent, String>("studentId"));
-        name.setCellValueFactory(new PropertyValueFactory<DepartmentStudent, String>("name"));
-        email.setCellValueFactory(new PropertyValueFactory<DepartmentStudent, String>("email"));
-        department.setCellValueFactory(new PropertyValueFactory<DepartmentStudent, String>("department"));
-        advisor.setCellValueFactory(new PropertyValueFactory<DepartmentStudent, String>("advisor"));
+        studentId.setCellValueFactory(new PropertyValueFactory<Student, String>("studentId"));
+        name.setCellValueFactory(new PropertyValueFactory<Student, String>("name"));
+        email.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
+//        department.setCellValueFactory(new PropertyValueFactory<Student, String>("department"));
+//        advisor.setCellValueFactory(new PropertyValueFactory<Student, String>("advisor"));
 
-        DepartmentStudentList departmentStudentList = new DepartmentStudentList();
-
-        for(DepartmentStudent student : departmentStudentList.getRequests()){
-            studentListTableView.getItems().add(student);
-        }
+        for (Object obj : userList.getUsers())
+            if (obj instanceof Student)
+                    studentListTableView.getItems().add((Student) obj);
     }
 
     @FXML
