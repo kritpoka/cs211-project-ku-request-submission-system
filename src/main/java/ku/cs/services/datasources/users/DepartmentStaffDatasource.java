@@ -44,8 +44,8 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
                                 email,
                                 firstName,
                                 lastName,
-                                lastLogin,
                                 profileImage,
+                                lastLogin,
                                 isBanned,
                                 facultyCode,
                                 departmentCode
