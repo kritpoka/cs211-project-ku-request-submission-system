@@ -15,4 +15,5 @@ public class AdvisorMenuController {
     private void onClickStudentList() throws IOException{
         FXRouter.goTo("advisor/student-list");
     }
+
 }

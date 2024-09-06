@@ -88,7 +88,7 @@
                   <Pane layoutX="100.0" layoutY="96.0">
                      <children>
                         <FontIcon iconLiteral="remixmz-search-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField prefHeight="40.0" promptText="ค้นหาประเภท" />
+                        <TextField prefHeight="40.0" promptText="ค้นหา" />
                      </children>
                   </Pane>
                   <Label layoutX="763.0" layoutY="101.0" styleClass="font-bold" text="สถานะคำร้อง :">
@@ -98,8 +98,9 @@
                   </Label>
                   <MenuButton layoutX="881.0" layoutY="97.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="123.0" styleClass="font-bold" text="ทั้งหมด" textFill="WHITE">
                     <items>
-                      <MenuItem mnemonicParsing="false" text="Action 1" />
-                      <MenuItem mnemonicParsing="false" text="Action 2" />
+                      <MenuItem mnemonicParsing="false" text="กำลังดำเนินการ" />
+                      <MenuItem mnemonicParsing="false" text="ปฎิเสธ" />
+                        <MenuItem mnemonicParsing="false" text="อนุมัติแล้ว" />
                     </items>
                      <font>
                         <Font size="16.0" />

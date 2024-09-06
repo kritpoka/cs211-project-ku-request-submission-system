@@ -29,7 +29,7 @@
                   </Label>
                   <Pane layoutX="169.0" layoutY="92.0" prefHeight="567.0" prefWidth="758.0" styleClass="card">
                      <children>
-                        <Label layoutX="7.0" layoutY="7.0" styleClass="font-medium" text="ประเภทของคำร้อง" textFill="#717171">
+                        <Label layoutX="7.0" layoutY="7.0" styleClass="font-medium" text="requestTypeLable" textFill="#717171">
                            <font>
                               <Font size="20.0" />
                            </font>
