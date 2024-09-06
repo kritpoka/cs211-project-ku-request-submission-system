@@ -24,7 +24,7 @@
             <center>
                 <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                     <children>
-                  <VBox layoutX="100.0" layoutY="107.0" spacing="10.0">
+                  <VBox layoutX="210.0" layoutY="107.0" spacing="10.0" styleClass="card">
                      <children>
                         <VBox>
                            <children>
@@ -40,103 +40,66 @@
                               </Label>
                            </children>
                         </VBox>
-                        <Line endX="730.0" startX="-100.0" stroke="#c6c6c6">
+                        <Line endX="610.0" stroke="#c6c6c6">
                            <VBox.margin>
                               <Insets bottom="20.0" top="20.0" />
-                           </VBox.margin></Line>
-                        <HBox spacing="20.0">
-                           <children>
-                              <HBox spacing="10.0">
-                                 <children>
-                                    <VBox spacing="10.0">
-                                       <children>
-                                          <Label styleClass="font-medium" text="Firstname" />
-                                          <Pane>
-                                             <children>
-                                                <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                <TextField prefHeight="40.0" promptText="ชื่อจริง" />
-                                             </children>
-                                          </Pane>
-                                       </children>
-                                    </VBox>
-                                    <VBox spacing="10.0">
-                                       <children>
-                                          <Label styleClass="font-medium" text="Lastname" />
-                                          <Pane>
-                                             <children>
-                                                <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                <TextField prefHeight="40.0" promptText="นามสกุล" />
-                                             </children>
-                                          </Pane>
-                                       </children>
-                                    </VBox>
-                                 </children>
-                              </HBox>
-                              <VBox spacing="10.0">
-                                 <children>
-                                    <Label styleClass="font-medium" text="Email" />
-                                    <Pane>
-                                       <children>
-                                          <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                          <TextField prefHeight="40.0" prefWidth="350.0" promptText="อีเมล" />
-                                       </children>
-                                    </Pane>
-                                 </children>
-                              </VBox>
-                           </children>
-                        </HBox>
-                        <HBox spacing="20.0">
+                           </VBox.margin>
+                        </Line>
+                        <HBox spacing="10.0">
                            <children>
                               <VBox spacing="10.0">
                                  <children>
-                                    <Label styleClass="font-medium" text="Username" />
+                                    <Label styleClass="font-medium" text="Firstname" />
                                     <Pane>
                                        <children>
                                           <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                          <TextField prefHeight="40.0" prefWidth="462.0" promptText="บัญชีผู้ใช้" />
+                                          <TextField prefHeight="40.0" prefWidth="300.0" promptText="ชื่อจริง" />
                                        </children>
                                     </Pane>
                                  </children>
                               </VBox>
                               <VBox spacing="10.0">
                                  <children>
-                                    <Label styleClass="font-medium" text="Student ID" />
+                                    <Label styleClass="font-medium" text="Lastname" />
                                     <Pane>
                                        <children>
-                                          <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                          <TextField prefHeight="40.0" prefWidth="350.0" promptText="รหัสนิสิต" />
+                                          <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                          <TextField prefHeight="40.0" prefWidth="300.0" promptText="นามสกุล" />
                                        </children>
                                     </Pane>
                                  </children>
                               </VBox>
                            </children>
                         </HBox>
-                        <HBox spacing="20.0">
+                        <VBox spacing="10.0">
                            <children>
-                              <VBox spacing="10.0">
+                              <Label styleClass="font-medium" text="Email" />
+                              <Pane>
                                  <children>
-                                    <Label styleClass="font-medium" text="Department" />
-                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
+                                    <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                    <TextField prefHeight="40.0" prefWidth="610.0" promptText="อีเมล" />
                                  </children>
-                              </VBox>
-                              <VBox spacing="10.0">
-                                 <children>
-                                    <Label styleClass="font-medium" text="Faculty" />
-                                    <ComboBox prefHeight="40.0" prefWidth="350.0" />
-                                 </children>
-                              </VBox>
+                              </Pane>
                            </children>
-                        </HBox>
-                        <HBox spacing="20.0">
+                        </VBox>
+                        <VBox spacing="10.0">
                            <children>
-                              <VBox spacing="10.0">
+                              <Label styleClass="font-medium" text="Student ID" />
+                              <Pane>
                                  <children>
-                                    <Label styleClass="font-medium" text="Advisor" />
-                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
+                                    <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                    <TextField prefHeight="40.0" prefWidth="610.0" promptText="รหัสนิสิต" />
                                  </children>
-                              </VBox>
+                              </Pane>
                            </children>
-                        </HBox>
+                        </VBox>
+                        <VBox spacing="10.0">
+                           <children>
+                              <Label styleClass="font-medium" text="Advisor" />
+                              <ComboBox prefHeight="40.0" prefWidth="610.0" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="20.0" />
                         <HBox alignment="TOP_RIGHT" spacing="20.0">
                            <children>
                               <Button mnemonicParsing="false" onMouseClicked="#onClickBack" text="ยกเลิก" textFill="#f13e3e" textOverrun="WORD_ELLIPSIS">
@@ -159,7 +122,11 @@
                            </VBox.margin>
                         </HBox>
                      </children>
+                     <padding>
+                        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+                     </padding>
                   </VBox>
+                  <Pane layoutX="45.0" layoutY="222.0" prefHeight="200.0" prefWidth="200.0" />
                     </children>
                 </Pane>
             </center>

@@ -26,7 +26,7 @@
             <center>
                 <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                     <children>
-                        <VBox layoutX="100.0" layoutY="97.0" spacing="10.0">
+                        <VBox layoutX="100.0" layoutY="97.0" spacing="10.0" styleClass="card">
                             <children>
                         <HBox spacing="20.0">
                            <children>
@@ -191,6 +191,9 @@
                                     </VBox.margin>
                                 </HBox>
                             </children>
+                     <padding>
+                        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+                     </padding>
                         </VBox>
                     </children>
                 </Pane>
