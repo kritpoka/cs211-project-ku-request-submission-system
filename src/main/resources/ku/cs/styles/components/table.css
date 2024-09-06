@@ -18,3 +18,12 @@
     -fx-font-size: 14;
     -fx-padding: 8px 0 8px 0;
 }
+
+.table-view .table-cell {
+    -fx-alignment: CENTER;
+    -fx-min-height: 40px;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-background-color: #eaeaea;
+}

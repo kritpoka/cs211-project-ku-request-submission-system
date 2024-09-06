@@ -82,6 +82,11 @@ public class LoginController {
                         return;
                     }
 
+                    if (((User)user).getIsBanned()) {
+                        usernameErrorLabel.setText("บัญชีผู้ใช้งานถูกระงับโปรดติดต่อผู้ดูแล");
+                        return;
+                    }
+
                     Credential.set(username);
 
                     try {
@@ -91,7 +96,7 @@ public class LoginController {
                                 break;
 
                             case Advisor ignore:
-                                // todos
+                                FXRouter.goTo("advisor/request-approve-list");
                                 break;
 
                             case DepartmentStaff ignore:
@@ -99,7 +104,7 @@ public class LoginController {
                                 break;
 
                             case FacultyStaff ignore:
-                                // todos
+                                FXRouter.goTo("faculty/request-list");
                                 break;
 
                             case Admin ignore:

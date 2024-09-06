@@ -1,13 +1,14 @@
 package ku.cs.controllers.components.navbar;
 
 import javafx.fxml.FXML;
+import ku.cs.services.FXRouter;
 
 import java.io.IOException;
 
 public class FacultyStaffMenuController {
     @FXML
     private void onClickRequestFormList() throws IOException {
-//        FXRouter.goto("");
+        FXRouter.goTo("faculty/request-list");
     }
 
     @FXML
