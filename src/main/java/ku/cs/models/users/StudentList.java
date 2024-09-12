@@ -24,4 +24,17 @@ public class StudentList {
     public ArrayList<Student> getStudents() {
         return students;
     }
+
+    public void add(Student student) {
+        students.add(student);
+    }
+
+    public Student findStudentById(String id) {
+        for (Student student : students) {
+            if (student.isId(id)) {
+                return student;
+            }
+        }
+        return null;
+    }
 }

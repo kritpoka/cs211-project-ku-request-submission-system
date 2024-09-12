@@ -53,7 +53,7 @@
                                     <Pane>
                                        <children>
                                           <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                          <TextField prefHeight="40.0" prefWidth="300.0" promptText="ชื่อจริง" />
+                                          <TextField fx:id="StudentFirstName" prefHeight="40.0" prefWidth="300.0" promptText="ชื่อจริง" />
                                        </children>
                                     </Pane>
                                  </children>
@@ -64,7 +64,7 @@
                                     <Pane>
                                        <children>
                                           <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                          <TextField prefHeight="40.0" prefWidth="300.0" promptText="นามสกุล" />
+                                          <TextField fx:id="StudentLastName" prefHeight="40.0" prefWidth="300.0" promptText="นามสกุล" />
                                        </children>
                                     </Pane>
                                  </children>
@@ -77,7 +77,7 @@
                               <Pane>
                                  <children>
                                     <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                    <TextField prefHeight="40.0" prefWidth="610.0" promptText="อีเมล" />
+                                    <TextField fx:id="StudentEmail" prefHeight="40.0" prefWidth="610.0" promptText="อีเมล" />
                                  </children>
                               </Pane>
                            </children>
@@ -88,7 +88,7 @@
                               <Pane>
                                  <children>
                                     <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                    <TextField prefHeight="40.0" prefWidth="610.0" promptText="รหัสนิสิต" />
+                                    <TextField fx:id="StudentId" prefHeight="40.0" prefWidth="610.0" promptText="รหัสนิสิต" />
                                  </children>
                               </Pane>
                            </children>
@@ -111,7 +111,7 @@
                                     <String fx:value="button-danger-outline" />
                                  </styleClass>
                               </Button>
-                              <Button mnemonicParsing="false" styleClass="bg-primary" text="สร้างบัญชี" textFill="WHITE">
+                              <Button mnemonicParsing="false" onMouseClicked="#onClickSave" styleClass="bg-primary" text="สร้างบัญชี" textFill="WHITE">
                                  <graphic>
                                     <FontIcon iconColor="WHITE" iconLiteral="remixmz-user-add-line" iconSize="18" />
                                  </graphic>

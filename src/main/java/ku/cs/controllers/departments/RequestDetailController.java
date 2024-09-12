@@ -8,4 +8,14 @@ public class RequestDetailController {
     private void onClickBack() throws Exception{
         FXRouter.goTo("department/request-list");
     }
+
+    @FXML
+    private void onClickApprove() throws Exception{
+
+    }
+
+    @FXML
+    private void onClickReject() throws Exception{
+
+    }
 }

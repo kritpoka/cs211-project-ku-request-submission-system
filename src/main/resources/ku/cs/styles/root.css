@@ -4,6 +4,7 @@
 @import url("./components/card.css");
 @import url("./components/menu-button.css");
 @import url("./components/combo-box.css");
+@import url("./components/badge.css");
 
 @font-face{
     -fx-font-family: "Noto Sans Thai";
@@ -31,6 +32,7 @@
     -fx-primary-border-color: #d9dadb;
     -fx-danger-color: #F13E3E;
     -fx-secondary-color: #3F3F3F;
+    -fx-blue-color: #175CD3;
 }
 
 AnchorPane {
@@ -59,4 +61,8 @@ AnchorPane {
 
 .bg-primary {
     -fx-background-color: -fx-primary-color;
+}
+
+.bg-danger{
+    -fx-background-color: -fx-danger-color;
 }

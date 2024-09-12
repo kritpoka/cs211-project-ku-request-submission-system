@@ -105,7 +105,6 @@
                   </MenuButton>
                   <Line endX="-100.0" endY="40.0" layoutX="975.0" layoutY="96.0" startX="-100.0" stroke="#ababab" />
                   <Label layoutX="682.0" layoutY="104.0" styleClass="font-medium" text="ฟิลเตอร์:" />
-                  <Button layoutX="816.0" layoutY="37.0" mnemonicParsing="false" onMouseClicked="#onClickStudentDetail" styleClass="bg-primary" text="student detail  test" textFill="WHITE" />
                </children>
             </Pane>
          </center>

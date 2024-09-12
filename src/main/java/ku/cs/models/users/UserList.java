@@ -8,11 +8,11 @@ import ku.cs.services.Utils;
 public class UserList {
     private ArrayList<Object> users;
 
-    private final StudentList studentList;
-    private final AdvisorList advisorList;
-    private final DepartmentStaffList departmentStaffList;
-    private final FacultyStaffList facultyStaffList;
-    private final AdminList adminList;
+    private StudentList studentList;
+    private AdvisorList advisorList;
+    private DepartmentStaffList departmentStaffList;
+    private FacultyStaffList facultyStaffList;
+    private AdminList adminList;
 
     public UserList() {
         studentList = new StudentList();
@@ -38,6 +38,25 @@ public class UserList {
         departmentStaffList.save();
         facultyStaffList.save();
         adminList.save();
+    }
+
+    public void addNewStudent(String email, String firstName, String lastName, String studentId, String facultyCode, String departmentCode){
+        Student student = new Student(
+                "",
+                "",
+                email,
+                firstName,
+                lastName,
+                "",
+                "",
+                false,
+                studentId,
+                facultyCode,
+                departmentCode
+        );
+
+        studentList.add(student);
+        users.add((Object)student);
     }
 
     public Object findByUsername(String username) {

@@ -13,6 +13,10 @@ public class Student extends User {
         this.departmentCode = departmentCode;
     }
 
+    public boolean isId(String id) {
+        return this.studentId.equals(id);
+    }
+
     public String getStudentId() {
         return studentId;
     }

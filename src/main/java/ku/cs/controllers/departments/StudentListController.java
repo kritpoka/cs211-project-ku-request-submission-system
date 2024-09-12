@@ -1,5 +1,7 @@
 package ku.cs.controllers.departments;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
@@ -33,13 +35,27 @@ public class StudentListController {
     void initialize(){
         userList = new UserList();
         setTableView();
+
+        studentListTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>(){
+            @Override
+            public void changed(ObservableValue observable, Student oldValue, Student newValue) {
+                if (newValue != null) {
+                    try {
+                        // FXRouter.goTo สามารถส่งข้อมูลไปยังหน้าที่ต้องการได้ โดยกำหนดเป็น parameter ที่สอง
+                        FXRouter.goTo("department/student-detail", newValue.getUsername());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        });
     }
 
     private void setTableView(){
         studentId.setCellValueFactory(new PropertyValueFactory<Student, String>("studentId"));
-        name.setCellValueFactory(new PropertyValueFactory<Student, String>("name"));
+        name.setCellValueFactory(new PropertyValueFactory<Student, String>("fullName"));
         email.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
-//        department.setCellValueFactory(new PropertyValueFactory<Student, String>("department"));
+        department.setCellValueFactory(new PropertyValueFactory<Student, String>("departmentCode"));
 //        advisor.setCellValueFactory(new PropertyValueFactory<Student, String>("advisor"));
 
         for (Object obj : userList.getUsers())
@@ -50,11 +66,6 @@ public class StudentListController {
     @FXML
     private void onClickAddStudent() throws IOException {
         FXRouter.goTo("department/student-add");
-    }
-
-    @FXML
-    private void onClickStudentDetail() throws IOException {
-        FXRouter.goTo("department/student-detail");
     }
 }
 
