@@ -5,6 +5,7 @@
 @import url("./components/menu-button.css");
 @import url("./components/combo-box.css");
 @import url("./components/badge.css");
+@import url("./components/scrollbar.css");
 
 @font-face{
     -fx-font-family: "Noto Sans Thai";
