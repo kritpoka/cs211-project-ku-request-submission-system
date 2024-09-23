@@ -7,7 +7,7 @@ public class Student extends User {
     private String facultyCode;
     private String departmentCode;
 
-    public Student(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean status, String studentId, String facultyCode, String departmentCode) {
+    public Student(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String studentId, String facultyCode, String departmentCode) {
         super(username, password, email, firstName, lastName, Role.STUDENT, profileImage, lastLogin, status);
 
         this.studentId = studentId;

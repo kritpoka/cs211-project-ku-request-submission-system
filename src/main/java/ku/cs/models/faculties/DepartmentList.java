@@ -43,6 +43,16 @@ public class DepartmentList {
         return null;
     }
 
+    public void setDepartmentByDepartmentCode(String departmentCode, String newDepartmentCode, String newDepartmentName, String facultyCode) {
+        for (Department department : departments) {
+            if (department.isCode(departmentCode)) {
+                department.setCode(newDepartmentCode);
+                department.setName(newDepartmentName);
+                department.setFacultyCode(facultyCode);
+            }
+        }
+    }
+
     public ArrayList<Department> getDepartments(String facultyCode) {
         ArrayList<Department> list = new ArrayList<>();
 
@@ -55,15 +65,5 @@ public class DepartmentList {
 
     public ArrayList<Department> getDepartments() {
         return departments;
-    }
-
-    public void changeDepartmentDataByCode(String departmentCode, String newDepartmentCode, String newDepartmentName, String facultyCode) {
-        for (Department department : departments) {
-            if (department.isCode(departmentCode)) {
-                department.setCode(newDepartmentCode);
-                department.setName(newDepartmentName);
-                department.setFacultyCode(facultyCode);
-            }
-        }
     }
 }

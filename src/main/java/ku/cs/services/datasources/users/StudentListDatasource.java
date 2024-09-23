@@ -31,7 +31,7 @@ public class StudentListDatasource extends Datasource<Student> {
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
                 String profileImage = data[5].trim();
-                String lastLogin = data[6].trim();
+                Long lastLogin = Long.parseLong(data[6].trim());
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String studentId = data[8].trim();
@@ -73,7 +73,7 @@ public class StudentListDatasource extends Datasource<Student> {
                                 student.getFirstName(),
                                 student.getLastName(),
                                 student.getProfileImage(),
-                                student.getLastLogin(),
+                                student.getLastLogin().toString(),
                                 student.getStatus().toString(),
                                 student.getStudentId(),
                                 student.getFacultyCode(),

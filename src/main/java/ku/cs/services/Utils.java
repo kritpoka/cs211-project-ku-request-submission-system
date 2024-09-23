@@ -6,14 +6,16 @@ import javafx.scene.shape.Rectangle;
 import ku.cs.models.users.types.Role;
 
 import java.io.File;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class Utils {
-    private static final DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+    public static Long getTimestampNow() {
+        return System.currentTimeMillis();
+    }
 
-    public static String getDateTimeNow() {
-        return formatter.format(LocalDateTime.now());
+    public static String getDateTimeFormatter(long timestamp) {
+        return new SimpleDateFormat("dd/MM/yyyy HH:mm:ss").format(new Date(timestamp));
     }
 
     public static void setImageView(ImageView imageView, String path, int width, int height, int radius) {

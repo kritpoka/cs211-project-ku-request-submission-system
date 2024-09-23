@@ -83,7 +83,7 @@ public class StaffListController {
         });
         UsernameColumn.setCellValueFactory(new PropertyValueFactory<User, String>("username"));
         RoleColumn.setCellValueFactory(data -> {
-            return new SimpleStringProperty(Utils.getRoleLabel(data.getValue().getRole()));
+            return new SimpleStringProperty(data.getValue().getRoleLabel());
         });
         FacultyNameColumn.setCellValueFactory(data -> {
             String facultyCode = ((Staff) data.getValue()).getFacultyCode();

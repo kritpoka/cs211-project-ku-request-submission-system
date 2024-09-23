@@ -2,6 +2,7 @@ package ku.cs.models.users.roles;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
 import ku.cs.models.users.types.Role;
+import ku.cs.services.Utils;
 
 public class User {
     private String username;
@@ -11,10 +12,10 @@ public class User {
     private String lastName;
     private Role role;
     private String profileImage;
-    private String lastLogin;
+    private Long lastLogin;
     private Boolean status;
 
-    public User(String username, String password, String email, String firstName, String lastName, Role role, String profileImage, String lastLogin, Boolean status) {
+    public User(String username, String password, String email, String firstName, String lastName, Role role, String profileImage, Long lastLogin, Boolean status) {
         this.username = username;
         this.password = password;
         this.email = email;
@@ -60,7 +61,7 @@ public class User {
         return profileImage;
     }
 
-    public String getLastLogin() {
+    public Long getLastLogin() {
         return lastLogin;
     }
 
@@ -70,6 +71,10 @@ public class User {
 
     public Role getRole() {
         return role;
+    }
+
+    public String getRoleLabel() {
+        return Utils.getRoleLabel(this.role);
     }
 
     public void setUsername(String username) {
@@ -97,7 +102,7 @@ public class User {
         this.profileImage = profileImage;
     }
 
-    public void setLastLogin(String lastLogin) {
+    public void setLastLogin(Long lastLogin) {
         this.lastLogin = lastLogin;
     }
 

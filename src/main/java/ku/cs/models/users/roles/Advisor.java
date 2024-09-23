@@ -8,7 +8,7 @@ public class Advisor extends User implements Staff {
     private String facultyCode;
     private String departmentCode;
 
-    public Advisor(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean status, String advisorCode, String facultyCode, String departmentCode) {
+    public Advisor(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String advisorCode, String facultyCode, String departmentCode) {
         super(username, password, email, firstName, lastName, Role.ADVISOR, profileImage, lastLogin, status);
 
         this.advisorCode = advisorCode;

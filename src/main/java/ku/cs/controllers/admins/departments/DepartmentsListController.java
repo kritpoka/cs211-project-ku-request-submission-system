@@ -148,7 +148,7 @@ public class DepartmentsListController {
                 FacultyListComboBox.getSelectionModel().getSelectedItem()
         );
 
-        departmentList.changeDepartmentDataByCode(
+        departmentList.setDepartmentByDepartmentCode(
                 selectedDepartment.getCode(),
                 DepartmentCodeTextField.getText(),
                 DepartmentNameTextField.getText(),

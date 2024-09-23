@@ -31,7 +31,7 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
                 String profileImage = data[5].trim();
-                String lastLogin = data[6].trim();
+                Long lastLogin = Long.parseLong(data[6].trim());
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String facultyCode = data[8].trim();
@@ -71,7 +71,7 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
                                 staff.getFirstName(),
                                 staff.getLastName(),
                                 staff.getProfileImage(),
-                                staff.getLastLogin(),
+                                staff.getLastLogin().toString(),
                                 staff.getStatus().toString(),
                                 staff.getFacultyCode(),
                                 staff.getDepartmentCode()

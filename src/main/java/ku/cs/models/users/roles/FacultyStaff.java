@@ -6,7 +6,7 @@ import ku.cs.models.users.types.Staff;
 public class FacultyStaff extends User implements Staff {
     private String facultyCode;
 
-    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean status, String facultyCode) {
+    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String facultyCode) {
         super(username, password, email, firstName, lastName, Role.FACULTY_STAFF, profileImage, lastLogin, status);
 
         this.facultyCode = facultyCode;

@@ -50,7 +50,7 @@ public class UserList {
                 firstName,
                 lastName,
                 "",
-                "",
+                0L,
                 false,
                 studentId,
                 facultyCode,
@@ -83,7 +83,7 @@ public class UserList {
         boolean isValid = user.comparePassword(password);
 
         if (isValid) {
-            user.setLastLogin(Utils.getDateTimeNow());
+            user.setLastLogin(Utils.getTimestampNow());
             saveAll();
 
             return obj;

@@ -7,7 +7,7 @@ public class DepartmentStaff extends User implements Staff {
     private String facultyCode;
     private String departmentCode;
 
-    public DepartmentStaff(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean status, String facultyCode, String departmentCode) {
+    public DepartmentStaff(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String facultyCode, String departmentCode) {
         super(username, password, email, firstName, lastName, Role.DEPARTMENT_STAFF, profileImage, lastLogin, status);
 
         this.facultyCode = facultyCode;

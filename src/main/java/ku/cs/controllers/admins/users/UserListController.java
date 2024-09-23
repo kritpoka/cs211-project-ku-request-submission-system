@@ -80,17 +80,17 @@ public class UserListController {
         LastLoginColumn.setCellValueFactory(data -> {
             User user = data.getValue();
 
-            if (user.getLastLogin().isEmpty()) {
+            if (user.getLastLogin() == 0) {
                 return new SimpleStringProperty("-");
             }
 
-            return new SimpleStringProperty(user.getLastLogin());
+            return new SimpleStringProperty(Utils.getDateTimeFormatter(user.getLastLogin()));
         });
         StatusColumn.setCellValueFactory(data -> {
             return new SimpleStringProperty(!data.getValue().getStatus() ? "ถูกระงับ" : "ปกติ");
         });
         RoleColumn.setCellValueFactory(data -> {
-            return new SimpleStringProperty(Utils.getRoleLabel(data.getValue().getRole()));
+            return new SimpleStringProperty(data.getValue().getRoleLabel());
         });
 
         Table.getItems().clear();
