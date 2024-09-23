@@ -24,6 +24,19 @@
     -fx-min-height: 40px;
 }
 
+.table-row-cell:hover {
+    -fx-background-color: #eaeaea;
+}
+
 .table-row-cell:selected .table-cell {
     -fx-background-color: #eaeaea;
+}
+
+.table-view .scroll-bar * {
+    -fx-min-width: 0;
+    -fx-pref-width: 0;
+    -fx-max-width: 0;
+    -fx-min-height: 0;
+    -fx-pref-height: 0;
+    -fx-max-height: 0;
 }

@@ -1,0 +1,60 @@
+package ku.cs.controllers.admins.departments;
+
+import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.TextField;
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.DepartmentList;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.faculties.FacultyList;
+import ku.cs.services.Modal;
+
+public class AddDepartmentController {
+    @FXML TextField DepartmentCodeTextField;
+    @FXML TextField DepartmentNameTextField;
+    @FXML ComboBox<String> FacultyListComboBox;
+
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
+
+    @FXML
+    public void initialize() {
+        facultyList = new FacultyList();
+        departmentList = new DepartmentList();
+
+        // inits
+        setFacultiesComboBoxData();
+    }
+
+    private void setFacultiesComboBoxData() {
+        for (Faculty faculty : facultyList.getFaculties())
+            FacultyListComboBox.getItems().add(faculty.getName());
+    }
+
+    private void clearAllTextFields() {
+        DepartmentCodeTextField.clear();
+        DepartmentNameTextField.clear();
+        FacultyListComboBox.getSelectionModel().clearSelection();
+    }
+
+    @FXML
+    private void onClickConfirm() {
+        String code = DepartmentCodeTextField.getText().trim();
+        String name = DepartmentNameTextField.getText().trim();
+        Faculty faculty = facultyList.findFacultyByName(
+                FacultyListComboBox.getSelectionModel().getSelectedItem()
+        );
+
+        departmentList.addDepartment(new Department(code, name, faculty.getCode()));
+
+        Modal.close();
+        clearAllTextFields();
+    }
+
+    @FXML
+    private void onClickCancel() {
+        Modal.close();
+        clearAllTextFields();
+    }
+
+}

@@ -1,12 +1,14 @@
 package ku.cs.models.users.roles;
 
+import ku.cs.models.users.types.Role;
+
 public class Student extends User {
     private String studentId;
     private String facultyCode;
     private String departmentCode;
 
-    public Student(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean isBanned, String studentId, String facultyCode, String departmentCode) {
-        super(username, password, email, firstName, lastName, profileImage, lastLogin, isBanned);
+    public Student(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean status, String studentId, String facultyCode, String departmentCode) {
+        super(username, password, email, firstName, lastName, Role.STUDENT, profileImage, lastLogin, status);
 
         this.studentId = studentId;
         this.facultyCode = facultyCode;

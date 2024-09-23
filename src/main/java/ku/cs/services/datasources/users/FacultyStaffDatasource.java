@@ -32,7 +32,7 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                 String lastName = data[4].trim();
                 String profileImage = data[5].trim();
                 String lastLogin = data[6].trim();
-                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+                Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String facultyCode = data[8].trim();
 
@@ -45,7 +45,7 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                                 lastName,
                                 profileImage,
                                 lastLogin,
-                                isBanned,
+                                status,
                                 facultyCode
                         )
                 );
@@ -70,7 +70,7 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                                 staff.getLastName(),
                                 staff.getProfileImage(),
                                 staff.getLastLogin(),
-                                staff.getIsBanned().toString(),
+                                staff.getStatus().toString(),
                                 staff.getFacultyCode()
                         )
                 );

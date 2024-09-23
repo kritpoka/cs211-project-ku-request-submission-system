@@ -1,5 +1,6 @@
-package ku.cs.controllers.admins;
+package ku.cs.controllers.admins.users;
 
+import com.dustinredmond.fxalert.FXAlert;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
@@ -12,13 +13,13 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
+import ku.cs.models.users.types.Role;
 import ku.cs.services.Utils;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class UsersManagementController {
+public class UserListController {
     @FXML TextField SearchTextField;
     @FXML MenuButton FilterMenuButton;
     @FXML TableView<User> Table;
@@ -32,19 +33,20 @@ public class UsersManagementController {
     @FXML ImageView ProfileImage;
     @FXML ComboBox<String> SuspendComboBox;
 
-    private final Map<String, Object> filters = new HashMap<>() {
+    private final Map<String, Role> filters = new LinkedHashMap<>() {
         {
             put("ทั้งหมด", null);
-            put("นิสิต", Student.class);
-            put("อาจารย์", Advisor.class);
-            put("เจ้าหน้าที่ภาควิชา", DepartmentStaff.class);
-            put("เจ้าหน้าที่คณะ", FacultyStaff.class);
-            put("ผู้ดูแลระบบ", Admin.class);
+            put("นิสิต", Role.STUDENT);
+            put("อาจารย์", Role.ADVISOR);
+            put("เจ้าหน้าที่ภาควิชา", Role.DEPARTMENT_STAFF);
+            put("เจ้าหน้าที่คณะ", Role.FACULTY_STAFF);
+            put("ผู้ดูแลระบบ", Role.ADMIN);
         }
     };
+
     private UserList userList;
     private User selectedUser;
-    private Object selectedFilter;
+    private Role selectRoleFilter;
 
     @FXML
     public void initialize() {
@@ -52,7 +54,7 @@ public class UsersManagementController {
 
         // inits
         initComboBoxData();
-        setTableViewData(userList.getUsers());
+        setTableViewData();
         clearSelectedUserData();
 
         // listeners
@@ -61,7 +63,7 @@ public class UsersManagementController {
         initMenuButtonListener();
     }
 
-    private void setTableViewData(ArrayList<Object> users) {
+    private void setTableViewData() {
         ProfileImageColumn.setCellValueFactory(data -> {
             ImageView imageView = new ImageView();
 
@@ -85,44 +87,26 @@ public class UsersManagementController {
             return new SimpleStringProperty(user.getLastLogin());
         });
         StatusColumn.setCellValueFactory(data -> {
-            return new SimpleStringProperty(data.getValue().getIsBanned() ? "ถูกระงับ" : "ปกติ");
+            return new SimpleStringProperty(!data.getValue().getStatus() ? "ถูกระงับ" : "ปกติ");
         });
         RoleColumn.setCellValueFactory(data -> {
-            switch (data.getValue()) {
-                case Student ignore:
-                    return new SimpleStringProperty("นิสิต");
-
-                case Advisor ignore:
-                    return new SimpleStringProperty("อาจารย์");
-
-                case DepartmentStaff ignore:
-                    return new SimpleStringProperty("เจ้าหน้าที่ภาควิชา");
-
-                case FacultyStaff ignore:
-                    return new SimpleStringProperty("เจ้าหน้าที่คณะ");
-
-                case Admin ignore:
-                    return new SimpleStringProperty("ผู้ดูแลระบบ");
-
-                default:
-                    return new SimpleStringProperty("ไม่สามารระบุได้");
-            }
+            return new SimpleStringProperty(Utils.getRoleLabel(data.getValue().getRole()));
         });
 
         Table.getItems().clear();
 
-        for (Object obj : users)  {
+        String keyword = SearchTextField.getText().trim();
+
+        for (Object obj : userList.getUsers())  {
             User user = (User)obj;
 
-            if (user.isUsernameContains(SearchTextField.getText()))
-                if (selectedFilter == null || selectedFilter == obj.getClass())
-                    Table.getItems().add(user);
+            if (user.isRole(selectRoleFilter) && user.isUsernameContains(keyword))
+                Table.getItems().add(user);
         }
     }
 
-    private void reloadTableViewData() {
+    private void reloadUserList() {
         userList = new UserList();
-        setTableViewData(userList.getUsers());
     }
 
     private void initComboBoxData() {
@@ -183,7 +167,8 @@ public class UsersManagementController {
         SearchTextField.textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                reloadTableViewData();
+                reloadUserList();
+                setTableViewData();
             }
         });
     }
@@ -193,31 +178,40 @@ public class UsersManagementController {
             public void handle(ActionEvent e) {
                 String role = ((MenuItem)e.getSource()).getText();
 
-                selectedFilter = filters.get(role);
+                selectRoleFilter = filters.get(role);
                 FilterMenuButton.setText(role);
 
-                reloadTableViewData();
+                reloadUserList();
+                setTableViewData();
             }
         };
 
-        for (Map.Entry<String, Object> filter : filters.entrySet()) {
-            MenuItem menuItem = new MenuItem(filter.getKey());
+        for (Map.Entry<String, Role> filter : filters.entrySet()) {
+            MenuItem item = new MenuItem(filter.getKey());
 
-            menuItem.setOnAction(event);
-            FilterMenuButton.getItems().add(menuItem);
+            item.setOnAction(event);
+            FilterMenuButton.getItems().add(item);
         }
     }
 
     @FXML
     private void onClickUpdateButton() {
-        if (selectedUser == null)
+        if (selectedUser == null) {
+            FXAlert.showWarning("โปรดเลือกบัญชีก่อนดำเนินการอื่น ๆ");
+            return;
+        }
+
+        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
+
+        if (!isConfirm)
             return;
 
-        boolean isBanned = SuspendComboBox.getSelectionModel().isSelected(0);
+        boolean isSuspended = SuspendComboBox.getSelectionModel().getSelectedItem().equals("ระงับ");
 
-        userList.setBannedUserByUsername(selectedUser.getUsername(), isBanned);
+        userList.banUserByUsername(selectedUser.getUsername(), !isSuspended);
         userList.saveAll();
 
-        reloadTableViewData();
+        reloadUserList();
+        setTableViewData();
     }
 }

@@ -3,6 +3,7 @@ package ku.cs.services;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+import ku.cs.models.users.types.Role;
 
 import java.io.File;
 import java.time.LocalDateTime;
@@ -27,5 +28,16 @@ public class Utils {
 
         imageView.setClip(clip);
         imageView.setImage(new Image(file.toURI().toString()));
+    }
+
+    public static String getRoleLabel(Role role) {
+        return switch (role) {
+            case Role.STUDENT -> "นิสิต";
+            case Role.ADVISOR -> "อาจารย์";
+            case Role.DEPARTMENT_STAFF -> "เจ้าหน้าที่ภาควิชา";
+            case Role.FACULTY_STAFF -> "เจ้าหน้าที่คณะ";
+            case Role.ADMIN -> "ผู้ดูแลระบบ";
+            default -> "ไม่สามารระบุได้";
+        };
     }
 }

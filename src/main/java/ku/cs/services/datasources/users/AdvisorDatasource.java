@@ -32,7 +32,7 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 String lastName = data[4].trim();
                 String lastLogin = data[5].trim();
                 String profileImage = data[6].trim();
-                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+                Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String advisorCode = data[8].trim();
                 String facultyCode = data[9].trim();
@@ -47,7 +47,7 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 lastName,
                                 profileImage,
                                 lastLogin,
-                                isBanned,
+                                status,
                                 advisorCode,
                                 facultyCode,
                                 departmentCode
@@ -74,7 +74,7 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 advisor.getLastName(),
                                 advisor.getProfileImage(),
                                 advisor.getLastLogin(),
-                                advisor.getIsBanned().toString(),
+                                advisor.getStatus().toString(),
                                 advisor.getAdvisorCode(),
                                 advisor.getFacultyCode(),
                                 advisor.getDepartmentCode()

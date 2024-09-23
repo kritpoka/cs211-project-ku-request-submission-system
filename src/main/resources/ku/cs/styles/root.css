@@ -6,6 +6,7 @@
 @import url("./components/combo-box.css");
 @import url("./components/badge.css");
 @import url("./components/scrollbar.css");
+@import url("./components/dialog.css");
 
 @font-face{
     -fx-font-family: "Noto Sans Thai";
@@ -27,13 +28,16 @@
     src: url("../fonts/NotoSansThai-Bold.ttf");
 }
 
-.root {
-    -fx-font-family: "Noto Sans Thai";
+* {
     -fx-primary-color: #343434;
     -fx-primary-border-color: #d9dadb;
     -fx-danger-color: #F13E3E;
     -fx-secondary-color: #3F3F3F;
     -fx-blue-color: #175CD3;
+}
+
+.root {
+    -fx-font-family: "Noto Sans Thai";
 }
 
 AnchorPane {
@@ -64,6 +68,22 @@ AnchorPane {
     -fx-background-color: -fx-primary-color;
 }
 
-.bg-danger{
+.bg-danger {
     -fx-background-color: -fx-danger-color;
+}
+
+.stroke-primary {
+    -fx-stroke : -fx-primary-border-color;
+}
+
+.text-large {
+    -fx-font-size: 18px;
+}
+
+.text-medium {
+    -fx-font-size: 17px;
+}
+
+.text-small {
+    -fx-font-size: 15px;
 }

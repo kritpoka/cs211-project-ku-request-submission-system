@@ -20,6 +20,11 @@ public class FacultyList {
         datasource.write(faculties);
     }
 
+    public void addFaculty(Faculty faculty) {
+        faculties.add(faculty);
+        save();
+    }
+
     public Faculty findFacultyByCode(String facultyCode) {
         for (Faculty faculty : faculties) {
             if (faculty.isCode(facultyCode))

@@ -13,21 +13,21 @@ public class AdminMenuController {
 
     @FXML
     private void onClickUsersManagement() throws IOException {
-        FXRouter.goTo("admin/users-management");
+        FXRouter.goTo("admin/user-list");
     }
 
     @FXML
     private void onClickFacultiesManagement() throws IOException {
-        FXRouter.goTo("admin/faculties-management");
+        FXRouter.goTo("admin/faculty-list");
     }
 
     @FXML
     private void onClickDepartmentsManagement() throws IOException {
-        FXRouter.goTo("admin/departments-management");
+        FXRouter.goTo("admin/department-list");
     }
 
     @FXML
     private void onClickStaffsManagement() throws IOException {
-        FXRouter.goTo("admin/staffs-management");
+        FXRouter.goTo("admin/staff-list");
     }
 }

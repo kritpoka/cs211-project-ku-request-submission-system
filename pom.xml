@@ -53,6 +53,11 @@
             <artifactId>ikonli-remixicon-pack</artifactId>
             <version>12.3.1</version>
         </dependency>
+        <dependency>
+            <groupId>com.dustinredmond.fxalert</groupId>
+            <artifactId>FXAlert</artifactId>
+            <version>3.1.0</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
