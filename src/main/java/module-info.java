@@ -22,11 +22,13 @@ module ku.cs {
     exports ku.cs.models.users.roles;
     exports ku.cs.models.faculties;
     exports ku.cs.models.departments;
+    exports ku.cs.models.requests.types;
 
     //Base
     opens ku.cs.models.users.roles to javafx.base;
     opens ku.cs.models.faculties to javafx.base;
     opens ku.cs.models.departments to javafx.base;
+    opens ku.cs.models.requests.types to javafx.base;
 
     opens ku.cs.cs211671project to javafx.fxml;
     opens ku.cs.controllers.auth to javafx.fxml;
