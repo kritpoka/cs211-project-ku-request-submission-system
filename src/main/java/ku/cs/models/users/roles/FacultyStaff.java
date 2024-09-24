@@ -22,11 +22,25 @@ public class FacultyStaff extends User implements Staff {
         return null;
     }
 
+
+    @Override
+    public void setFacultyCode(String facultyCode) {
+        this.facultyCode = facultyCode;
+    }
+
+    @Override
+    public void setDepartmentCode(String departmentCode) {
+        return;
+    }
+
+    @Override
     public boolean isFacultyCode(String facultyCode) {
         return this.facultyCode.equals(facultyCode);
     }
 
-    public void setFacultyCode(String facultyCode) {
-        this.facultyCode = facultyCode;
+    @Override
+    public boolean isDepartmentCode(String departmentCode) {
+        return false;
     }
+
 }

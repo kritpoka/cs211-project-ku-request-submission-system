@@ -23,6 +23,7 @@ public class FacultyStaffList {
 
     public void addNewFacultyStaff(FacultyStaff facultyStaff) {
         facultyStaffs.add(facultyStaff);
+        save();
     }
 
     public ArrayList<FacultyStaff> getFacultyStaffs() {

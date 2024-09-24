@@ -25,10 +25,6 @@ public class DepartmentStaffList {
         departmentStaffs.add(departmentStaff);
     }
 
-    public void add(DepartmentStaff departmentStaff) {
-        departmentStaffs.add(departmentStaff);
-    }
-
     public ArrayList<DepartmentStaff> getDepartmentStaffs() {
         return departmentStaffs;
     }

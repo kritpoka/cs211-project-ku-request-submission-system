@@ -11,6 +11,7 @@ module ku.cs {
     requires com.dustinredmond.fxalert;
     requires jdk.jdi;
     requires org.apache.commons.lang3;
+    requires jdk.jfr;
 
     // Controllers
     exports ku.cs.cs211671project;

@@ -166,11 +166,17 @@ public class UserList {
         }
     }
 
-    public void setAllUsersFacultyCodeByCode(String newFacultyCode, String facultyCode) {
-        // todos
+    public void setNewFacultyCodeByFacultyCode(String newFacultyCode, String facultyCode) {
+        for (Object obj : users)
+            if (obj instanceof Staff staff)
+                if (staff.isFacultyCode(facultyCode))
+                    staff.setFacultyCode(newFacultyCode);
     }
 
-    public void setAllUsersDepartmentCodeByCode(String newDepartmentCode, String DepartmentCode) {
-        // todos
+    public void setNewDepartmentCodeByDepartmentCode(String newDepartmentCode, String departmentCode) {
+        for (Object obj : users)
+            if (obj instanceof Staff staff)
+                if (staff.isDepartmentCode(departmentCode))
+                    staff.setDepartmentCode(newDepartmentCode);
     }
 }

@@ -12,6 +12,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
+import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
 
 public class FacultyListController {
@@ -25,12 +26,14 @@ public class FacultyListController {
     @FXML TextField FacultyCodeTextField;
     @FXML TextField FacultyNameTextField;
 
+    private UserList userList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Faculty selectedFaculty;
 
     @FXML
     public void initialize() {
+        userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
@@ -117,10 +120,46 @@ public class FacultyListController {
         if (!isConfirm)
             return;
 
-        facultyList.changeFacultyDataByCode(
-                selectedFaculty.getCode(),
-                FacultyCodeTextField.getText().trim().toUpperCase(),
-                FacultyNameTextField.getText().trim()
+        String code = FacultyCodeTextField.getText().trim().toUpperCase();
+        String name = FacultyNameTextField.getText().trim();
+
+        if (code.isEmpty() || name.isEmpty()) {
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        boolean isCodeChanged = !selectedFaculty.getCode().equals(code);
+        boolean isNameChanged = !selectedFaculty.getName().equals(name);
+
+        if (isCodeChanged) {
+            boolean isFacultyCodeExist = facultyList.findFacultyByCode(code) != null;
+
+            if (isFacultyCodeExist) {
+                FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
+                return;
+            }
+        }
+
+        if (isNameChanged) {
+            boolean isFacultyNameExist = facultyList.findFacultyByName(name) != null;
+
+            if (isFacultyNameExist) {
+                FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
+                return;
+            }
+        }
+
+        if (!code.equals(selectedFaculty.getCode())) {
+            userList.setNewFacultyCodeByFacultyCode(code, selectedFaculty.getCode());
+            departmentList.setNewFacultyByFacultyCode(code, selectedFaculty.getCode());
+
+            userList.saveAll();
+            departmentList.save();
+        }
+
+        facultyList.setFacultyByCode(
+                new Faculty(code, name),
+                selectedFaculty.getCode()
         );
         facultyList.save();
 

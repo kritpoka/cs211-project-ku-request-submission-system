@@ -66,7 +66,6 @@ public class AddDepartmentController {
             return;
         }
 
-
         departmentList.addNewDepartment(new Department(code, name, faculty.getCode()));
 
         Modal.close();

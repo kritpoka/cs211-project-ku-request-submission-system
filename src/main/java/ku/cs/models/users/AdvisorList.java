@@ -23,6 +23,7 @@ public class AdvisorList {
 
     public void addNewAdvisor(Advisor advisor) {
         advisors.add(advisor);
+        save();
     }
 
     public ArrayList<Advisor> getAdvisors() {

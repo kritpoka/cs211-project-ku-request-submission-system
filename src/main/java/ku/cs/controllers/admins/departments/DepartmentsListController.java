@@ -11,6 +11,7 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
+import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
 import ku.cs.services.converters.FacultyConverter;
 
@@ -25,6 +26,7 @@ public class DepartmentsListController {
     @FXML TextField DepartmentNameTextField;
     @FXML ComboBox<Faculty> FacultyListComboBox;
 
+    private UserList userList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Department selectedDepartment;
@@ -32,6 +34,7 @@ public class DepartmentsListController {
 
     @FXML
     public void initialize() {
+        userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
@@ -129,13 +132,48 @@ public class DepartmentsListController {
         if (!isConfirm)
             return;
 
+        String code = DepartmentCodeTextField.getText();
+        String name = DepartmentNameTextField.getText();
         Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
 
-        departmentList.setDepartmentByDepartmentCode(
-                selectedDepartment.getCode(),
-                DepartmentCodeTextField.getText(),
-                DepartmentNameTextField.getText(),
-                faculty.getCode()
+        if (code.isEmpty() || name.isEmpty() || faculty == null) {
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        boolean isCodeChanged = !selectedDepartment.getCode().equals(code);
+        boolean isNameChanged = !selectedDepartment.getName().equals(name);
+
+        if (isCodeChanged) {
+            boolean isDepartmentCodeExist = departmentList.findDepartmentByCode(code) != null;
+
+            if (isDepartmentCodeExist) {
+                FXAlert.showWarning("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+                return;
+            }
+        }
+
+        if (isNameChanged) {
+            boolean isDepartmentNameExist = departmentList.findDepartmentByName(name) != null;
+
+            if (isDepartmentNameExist) {
+                FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+                return;
+            }
+        }
+
+        if (!code.equals(selectedDepartment.getCode())) {
+            userList.setNewDepartmentCodeByDepartmentCode(code, selectedDepartment.getCode());
+            userList.saveAll();
+        }
+
+        departmentList.setDepartmentByCode(
+                new Department(
+                        code,
+                        name,
+                        faculty.getCode()
+                ),
+                selectedDepartment.getCode()
         );
         departmentList.save();
 
