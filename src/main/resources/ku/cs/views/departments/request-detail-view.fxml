@@ -22,13 +22,10 @@
 <AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.RequestDetailController">
     <children>
         <BorderPane prefHeight="768.0" prefWidth="1366.0">
-            <left>
-                <fx:include source="../../components/navbar/navbar.fxml" />
-            </left>
             <center>
-                <Pane prefHeight="768.0" prefWidth="1096.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
+                <Pane stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                     <children>
-                  <ScrollPane fx:id="scrollPane" fitToHeight="true" fitToWidth="true" focusTraversable="false" minViewportHeight="768.0" minViewportWidth="1096.0" prefHeight="768.0" prefViewportHeight="768.0" prefViewportWidth="1096.0" prefWidth="1096.0" scaleShape="false" style="-fx-border-color: none;">
+                  <ScrollPane fx:id="scrollPane" fitToHeight="true" fitToWidth="true" focusTraversable="false" minViewportHeight="768.0" minViewportWidth="1096.0" prefViewportHeight="768.0" prefViewportWidth="1096.0" scaleShape="false" style="-fx-border-color: none;">
                     <content>
                       <AnchorPane>
                            <padding>
@@ -328,8 +325,9 @@
                     </children>
                 </Pane>
             </center>
+         <left>
+            <fx:include source="../../components/navbar/navbar.fxml" />
+         </left>
         </BorderPane>
-      <Pane prefHeight="200.0" prefWidth="200.0" />
-      <Pane prefHeight="200.0" prefWidth="200.0" />
     </children>
 </AnchorPane>
