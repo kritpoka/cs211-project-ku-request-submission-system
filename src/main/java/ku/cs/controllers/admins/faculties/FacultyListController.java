@@ -1,5 +1,6 @@
-package ku.cs.controllers.admins;
+package ku.cs.controllers.admins.faculties;
 
+import com.dustinredmond.fxalert.FXAlert;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -11,10 +12,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
+import ku.cs.services.Modal;
 
-import java.util.ArrayList;
-
-public class FacultiesManagementController {
+public class FacultyListController {
     @FXML TextField SearchTextField;
     @FXML TableView<Faculty> Table;
     @FXML TableColumn<Faculty, String> FacultyCodesColumn;
@@ -35,7 +35,7 @@ public class FacultiesManagementController {
         departmentList = new DepartmentList();
 
         // inits
-        setTableViewData(facultyList.getFaculties());
+        setTableViewData();
         clearSelectedFacultyInfo();
 
         // listeners
@@ -43,30 +43,30 @@ public class FacultiesManagementController {
         initTextFieldListener();
     }
 
-    private void setTableViewData(ArrayList<Faculty> faculties) {
+    private void setTableViewData() {
         FacultyCodesColumn.setCellValueFactory(new PropertyValueFactory<>("code"));
         FacultyNamesColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         DepartmentAmountsColumn.setCellValueFactory(data -> {
             return new SimpleIntegerProperty(
                     departmentList
-                            .getDepartmentsByFacultyCode(
+                            .getDepartments(
                                     data.getValue().getCode()
                             )
                             .size()
             ).asObject();
         });
-
         Table.getItems().clear();
 
-        for (Faculty faculty : faculties)  {
-            if (faculty.isFacultyNameContains(SearchTextField.getText()))
+        String keyword = SearchTextField.getText().trim();
+
+        for (Faculty faculty : facultyList.getFaculties())  {
+            if (faculty.isFacultyNameContains(keyword))
                 Table.getItems().add(faculty);
         }
     }
 
-    private void reloadTableViewData() {
+    private void reloadFacultyList() {
         facultyList = new FacultyList();
-        setTableViewData(facultyList.getFaculties());
     }
 
     private void initTableViewListener() {
@@ -99,14 +99,22 @@ public class FacultiesManagementController {
         SearchTextField.textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                reloadTableViewData();
+                reloadFacultyList();
+                setTableViewData();
             }
         });
     }
 
     @FXML
     private void onClickUpdateButton() {
-        if (selectedFaculty == null)
+        if (selectedFaculty == null) {
+            FXAlert.showWarning("โปรดเลือกคณะก่อนดำเนินการอื่น ๆ");
+            return;
+        }
+
+        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
+
+        if (!isConfirm)
             return;
 
         facultyList.changeFacultyDataByCode(
@@ -114,9 +122,19 @@ public class FacultiesManagementController {
                 FacultyCodeTextField.getText().trim().toUpperCase(),
                 FacultyNameTextField.getText().trim()
         );
-
         facultyList.save();
+
+        reloadFacultyList();
+        setTableViewData();
         clearSelectedFacultyInfo();
-        reloadTableViewData();
+    }
+
+    @FXML
+    private void onClickShowAddFacultyModal() {
+        Modal.create("/ku/cs/views/admins/faculties/add-faculty-view.fxml");
+        Modal.getStage().setOnHiding(e -> {
+            reloadFacultyList();
+            setTableViewData();
+        });
     }
 }

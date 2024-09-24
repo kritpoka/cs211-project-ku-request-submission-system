@@ -1,5 +1,6 @@
 package ku.cs.controllers.auth;
 
+import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -8,6 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.util.Duration;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
+import ku.cs.models.users.types.Role;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import javafx.animation.KeyFrame;
@@ -74,49 +76,30 @@ public class LoginController {
                     String username = usernameTextField.getText().trim().toLowerCase();
                     String password = passwordTextField.getText().trim();
 
-                    Object user = new UserList().login(username, password);
+                    User user = (User)(new UserList().login(username, password));
 
                     if (user == null) {
-                        usernameErrorLabel.setText("บัญชีผู้ใช้ไม่ถูกต้อง");
-                        passwordErrorLabel.setText("รหัสผ่านไม่ถูกต้อง");
+                        FXAlert.showError( "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง");
                         return;
                     }
 
-                    if (((User)user).getIsBanned()) {
-                        usernameErrorLabel.setText("บัญชีผู้ใช้งานถูกระงับโปรดติดต่อผู้ดูแล");
+                    if (!user.getStatus()) {
+                        FXAlert.showError("บัญชีของคุณถูกระงับโปรดติดต่อผู้ดูแลระบบ");
                         return;
                     }
 
                     Credential.set(username);
 
                     try {
-                        switch (user) {
-                            case Student ignore:
-                                FXRouter.goTo("student/request-list");
-                                break;
-
-                            case Advisor ignore:
-                                FXRouter.goTo("advisor/request-approve-list");
-                                break;
-
-                            case DepartmentStaff ignore:
-                                FXRouter.goTo("department/request-list");
-                                break;
-
-                            case FacultyStaff ignore:
-                                FXRouter.goTo("faculty/request-list");
-                                break;
-
-                            case Admin ignore:
-                                FXRouter.goTo("admin/dashboard");
-                                break;
-
-                            default:
-                                Credential.clear();
-                                throw new RuntimeException("Not found the role");
+                        switch (user.getRole()) {
+                            case Role.STUDENT -> FXRouter.goTo("student/request-list");
+                            case Role.ADVISOR -> FXRouter.goTo("advisor/request-approve-list");
+                            case Role.DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
+                            case Role.FACULTY_STAFF -> FXRouter.goTo("faculty/request-list");
+                            case Role.ADMIN -> FXRouter.goTo("admin/dashboard");
                         }
                     } catch (Exception e) {
-                        throw new RuntimeException("Page not found");
+                        FXAlert.showException(e, "เกิดข้อผิดพลาด", "");
                     }
                 }),
                 new KeyFrame(Duration.seconds(0.5), ignored -> onStopQuerying())

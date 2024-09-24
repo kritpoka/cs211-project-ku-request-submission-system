@@ -21,6 +21,14 @@ public class FacultyStaffList {
         datasource.write(facultyStaffs);
     }
 
+    public void add(FacultyStaff facultyStaff) {
+        facultyStaffs.add(facultyStaff);
+    }
+
+    public void removeByObject(FacultyStaff facultyStaff) {
+        facultyStaffs.remove(facultyStaff);
+    }
+
     public ArrayList<FacultyStaff> getFacultyStaffs() {
         return facultyStaffs;
     }

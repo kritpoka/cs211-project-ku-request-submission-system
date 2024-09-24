@@ -39,6 +39,10 @@ public class Department {
         return this.code.equals(code);
     }
 
+    public boolean isName(String name){
+        return this.name.equals(name);
+    }
+
     public boolean isFacultyCode(String facultyCode) {
         return this.facultyCode.equals(facultyCode);
     }

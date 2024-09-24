@@ -4,11 +4,15 @@
     -fx-font-size: 18px;
 }
 
+.button:hover {
+    -fx-opacity: 0.95;
+}
+
 .button:disabled {
     -fx-opacity: 0.9;
 }
 
-.button-danger-outline{
+.button-danger-outline {
     -fx-border-width: 1;
     -fx-background-color: tranparent;
     -fx-border-color: -fx-danger-color;
@@ -16,7 +20,11 @@
     -fx-text-fill: -fx-danger-color;
 }
 
-.button-secondary-outline{
+.button-danger-outline:hover {
+    -fx-background-color: rgba(241, 62, 62, 0.1);
+}
+
+.button-secondary-outline {
     -fx-border-width: 1;
     -fx-background-color: tranparent;
     -fx-border-color: -fx-secondary-color;

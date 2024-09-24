@@ -1,5 +1,6 @@
-package ku.cs.controllers.admins;
+package ku.cs.controllers.admins.departments;
 
+import com.dustinredmond.fxalert.FXAlert;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
@@ -10,8 +11,9 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
+import ku.cs.services.Modal;
 
-public class DepartmentsManagementController {
+public class DepartmentsListController {
     @FXML TextField SearchTextField;
     @FXML TableView<Department> Table;
     @FXML TableColumn<Department, String> DepartmentsCodeColumn;
@@ -51,6 +53,10 @@ public class DepartmentsManagementController {
         UnderFacultiesColumn.setCellValueFactory(data -> {
             Faculty faculty = facultyList.findFacultyByCode(data.getValue().getFacultyCode());
 
+            if (faculty == null) {
+                return new SimpleStringProperty("-");
+            }
+
             return new SimpleStringProperty(faculty.getName());
         });
 
@@ -60,6 +66,10 @@ public class DepartmentsManagementController {
             if (department.isDepartmentNameContains(SearchTextField.getText()))
                 Table.getItems().add(department);
         }
+    }
+
+    private void reloadDepartmentList() {
+        departmentList = new DepartmentList();
     }
 
     private void initTableViewListener() {
@@ -116,6 +126,7 @@ public class DepartmentsManagementController {
         SearchTextField.textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                reloadDepartmentList();
                 setTableViewData();
             }
         });
@@ -123,14 +134,21 @@ public class DepartmentsManagementController {
 
     @FXML
     private void onClickUpdateButton() {
-        if (selectedDepartment == null)
+        if (selectedDepartment == null) {
+            FXAlert.showWarning("โปรดเลือกภาควิชาก่อนดำเนินการอื่น ๆ");
+            return;
+        }
+
+        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
+
+        if (!isConfirm)
             return;
 
         Faculty newFaculty = facultyList.findFacultyByName(
                 FacultyListComboBox.getSelectionModel().getSelectedItem()
         );
 
-        departmentList.changeDepartmentDataByCode(
+        departmentList.setDepartmentByDepartmentCode(
                 selectedDepartment.getCode(),
                 DepartmentCodeTextField.getText(),
                 DepartmentNameTextField.getText(),
@@ -138,7 +156,17 @@ public class DepartmentsManagementController {
         );
         departmentList.save();
 
+        reloadDepartmentList();
         setTableViewData();
         clearSelectedDepartmentInfo();
+    }
+
+    @FXML
+    private void onClickShowAddDepartmentModal() {
+        Modal.create("/ku/cs/views/admins/departments/add-department-view.fxml");
+        Modal.getStage().setOnHiding(e -> {
+            reloadDepartmentList();
+            setTableViewData();
+        });
     }
 }

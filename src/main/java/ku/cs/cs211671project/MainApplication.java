@@ -47,11 +47,14 @@ public class MainApplication extends Application {
         FXRouter.when("faculty/request-detail", viewPath + "faculties/request-detail-view.fxml");
 
         // admin
-        FXRouter.when("admin/dashboard", viewPath + "admins/dashboard-view.fxml");
-        FXRouter.when("admin/users-management", viewPath + "admins/users-management-view.fxml");
-        FXRouter.when("admin/faculties-management", viewPath + "admins/faculties-management-view.fxml");
-        FXRouter.when("admin/departments-management", viewPath + "admins/departments-management-view.fxml");
-        FXRouter.when("admin/staffs-management", viewPath + "admins/staffs-management-view.fxml");
+        FXRouter.when("admin/dashboard", viewPath + "admins/dashboards/dashboard-view.fxml");
+        FXRouter.when("admin/user-list", viewPath + "admins/users/user-list-view.fxml");
+        FXRouter.when("admin/faculty-list", viewPath + "admins/faculties/faculty-list-view.fxml");
+        FXRouter.when("admin/department-list", viewPath + "admins/departments/department-list-view.fxml");
+
+        FXRouter.when("admin/staff-list", viewPath + "admins/staffs/staff-list-view.fxml");
+        FXRouter.when("admin/edit-staff", viewPath + "admins/staffs/edit-staff-view.fxml");
+        FXRouter.when("admin/add-staff", viewPath + "admins/staffs/add-staff-view.fxml");
     }
 
     public static void main(String[] args) {

@@ -48,7 +48,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane id="admin/faculties-management" onMouseClicked="#onClickFacultiesManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/faculty-list" onMouseClicked="#onClickFacultiesManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการข้อมูลคณะ" BorderPane.alignment="CENTER">
                      <font>
@@ -63,7 +63,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane id="admin/departments-management" onMouseClicked="#onClickDepartmentsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/department-list" onMouseClicked="#onClickDepartmentsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการข้อมูลภาควิชา" BorderPane.alignment="CENTER">
                      <font>
@@ -78,7 +78,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane id="admin/staffs-management" onMouseClicked="#onClickStaffsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/staff-list" onMouseClicked="#onClickStaffsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการเจ้าหน้าที่และอาจารย์" BorderPane.alignment="CENTER">
                      <font>

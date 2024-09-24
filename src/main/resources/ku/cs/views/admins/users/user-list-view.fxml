@@ -16,11 +16,11 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.UsersManagementController">
+<AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.users.UserListController">
    <children>
       <BorderPane prefHeight="768.0" prefWidth="1366.0">
          <left>
-            <fx:include source="../../components/navbar/navbar.fxml" />
+            <fx:include source="../../../components/navbar/navbar.fxml" />
          </left>
          <center>
             <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
@@ -54,7 +54,7 @@
                         </Pane>
                         <HBox spacing="30.0">
                            <children>
-                              <TableView fx:id="Table" focusTraversable="false" prefHeight="535.0" stylesheets="@../../styles/components/table.css">
+                              <TableView fx:id="Table" focusTraversable="false" prefHeight="535.0" stylesheets="@../../../styles/components/table.css">
                                 <columns>
                                   <TableColumn fx:id="ProfileImageColumn" minWidth="80.0" prefWidth="-1.0" resizable="false">
                                        <graphic>
@@ -142,7 +142,10 @@
                                                       <ComboBox fx:id="SuspendComboBox" prefHeight="40.0" prefWidth="300.0" promptText="เลือกสิ่งที่ต้องการ" />
                                                    </children>
                                                 </VBox>
-                                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickUpdateButton" prefHeight="45.0" styleClass="bg-primary" text="อัพเดท" textFill="WHITE" />
+                                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickUpdateButton" prefHeight="45.0" styleClass="bg-primary" text="บันทึกข้อมูล" textFill="WHITE">
+                                                   <graphic>
+                                                      <FontIcon iconColor="WHITE" iconLiteral="remixmz-save-3-line" iconSize="20" />
+                                                   </graphic></Button>
                                              </children>
                                           </VBox>
                                        </children>
