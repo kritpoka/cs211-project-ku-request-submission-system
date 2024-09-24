@@ -1,9 +1,12 @@
 package ku.cs.models.users;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.types.Role;
+import ku.cs.models.users.types.Staff;
 import ku.cs.services.Utils;
 
 
@@ -73,6 +76,10 @@ public class UserList {
         return users;
     }
 
+    public void sort(Comparator<Object> cmp){
+        Collections.sort(users, cmp);
+    }
+
     public Object login(String username, String password) {
         Object obj = findByUsername(username);
 
@@ -102,7 +109,7 @@ public class UserList {
 
     }
 
-    public void setFullNameByUsername(String firstName, String lastName, String username) {
+    public void setUserFullNameByUsername(String firstName, String lastName, String username) {
         User user = (User)findByUsername(username);
 
         if (user == null)
@@ -112,7 +119,7 @@ public class UserList {
         user.setLastName(lastName);
     }
 
-    public boolean setUsernameByUsername(String newUsername, String oldUsername) {
+    public boolean setUserUsernameByUsername(String newUsername, String oldUsername) {
         User user = (User)findByUsername(oldUsername);
 
         if (user == null || findByUsername(newUsername) != null)
@@ -123,7 +130,7 @@ public class UserList {
         return true;
     }
 
-    public boolean setAdvisorCodeByUsername(String advisorCode, String username) {
+    public boolean setUserAdvisorCodeByUsername(String advisorCode, String username) {
         User user = (User) findByUsername(username);
 
         if (user == null || !user.isRole(Role.ADVISOR))
@@ -134,7 +141,7 @@ public class UserList {
         return true;
     }
 
-    public void setFacultyCodeByUsername(String facultyCode, String username) {
+    public void setUserFacultyCodeByUsername(String facultyCode, String username) {
         User user = (User) findByUsername(username);
 
         if (user == null)
@@ -147,7 +154,7 @@ public class UserList {
         }
     }
 
-    public void setDepartmentCodeByUsername(String departmentCode, String username) {
+    public void setUserDepartmentCodeByUsername(String departmentCode, String username) {
         User user = (User) findByUsername(username);
 
         if (user == null)
@@ -157,5 +164,13 @@ public class UserList {
             case DEPARTMENT_STAFF -> ((DepartmentStaff) user).setDepartmentCode(departmentCode);
             case ADVISOR -> ((Advisor) user).setDepartmentCode(departmentCode);
         }
+    }
+
+    public void setAllUsersFacultyCodeByCode(String newFacultyCode, String facultyCode) {
+        // todos
+    }
+
+    public void setAllUsersDepartmentCodeByCode(String newDepartmentCode, String DepartmentCode) {
+        // todos
     }
 }

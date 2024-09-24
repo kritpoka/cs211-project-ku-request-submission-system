@@ -20,7 +20,7 @@ public class DepartmentList {
         datasource.write(departments);
     }
 
-    public void addDepartment(Department department) {
+    public void addNewDepartment(Department department) {
         departments.add(department);
         save();
     }

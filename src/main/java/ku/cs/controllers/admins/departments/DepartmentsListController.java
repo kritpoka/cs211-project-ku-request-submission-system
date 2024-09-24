@@ -12,7 +12,7 @@ import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.services.Modal;
-import ku.cs.services.Utils;
+import ku.cs.services.converters.FacultyConverter;
 
 public class DepartmentsListController {
     @FXML TextField SearchTextField;
@@ -23,7 +23,7 @@ public class DepartmentsListController {
 
     @FXML TextField DepartmentCodeTextField;
     @FXML TextField DepartmentNameTextField;
-    @FXML ComboBox<String> FacultyListComboBox;
+    @FXML ComboBox<Faculty> FacultyListComboBox;
 
     private FacultyList facultyList;
     private DepartmentList departmentList;
@@ -35,15 +35,12 @@ public class DepartmentsListController {
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
-        // inits
-        setFacultiesComboBoxData();
+        setFacultiesComboBox();
         setTableViewData();
         clearSelectedDepartmentInfo();
 
-        // listeners
         onTableViewSelected();
         onTextFieldChanged();
-        Utils.onPromptTextListener(FacultyListComboBox);
     }
 
     private void setTableViewData() {
@@ -88,17 +85,19 @@ public class DepartmentsListController {
         });
     }
 
-    private void setFacultiesComboBoxData() {
-        for (Faculty faculty : facultyList.getFaculties())
-            FacultyListComboBox.getItems().add(faculty.getName());
+    private void setFacultiesComboBox() {
+        for (Faculty faculty : facultyList.getFaculties()) {
+            FacultyListComboBox.getItems().add(faculty);
+        }
     }
 
     private void setSelectedDepartmentInfo() {
+        Faculty faculty = facultyList.findFacultyByCode(selectedDepartment.getFacultyCode());
+
+        FacultyListComboBox.setConverter(new FacultyConverter());
+        FacultyListComboBox.getSelectionModel().select(faculty);
         DepartmentCodeTextField.setText(selectedDepartment.getCode());
         DepartmentNameTextField.setText(selectedDepartment.getName());
-        FacultyListComboBox.getSelectionModel().select(
-                facultyList.findFacultyByCode(selectedDepartment.getFacultyCode()).getName()
-        );
     }
 
     private void clearSelectedDepartmentInfo() {
@@ -130,15 +129,13 @@ public class DepartmentsListController {
         if (!isConfirm)
             return;
 
-        Faculty newFaculty = facultyList.findFacultyByName(
-                FacultyListComboBox.getSelectionModel().getSelectedItem()
-        );
+        Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
 
         departmentList.setDepartmentByDepartmentCode(
                 selectedDepartment.getCode(),
                 DepartmentCodeTextField.getText(),
                 DepartmentNameTextField.getText(),
-                newFaculty.getCode()
+                faculty.getCode()
         );
         departmentList.save();
 

@@ -2,7 +2,6 @@ package ku.cs.services;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.scene.control.ComboBox;
-import javafx.scene.control.Control;
 import javafx.scene.control.ListCell;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -56,20 +55,5 @@ public class Utils {
         String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@!#$%&";
 
         return RandomStringUtils.random(length, characters);
-    }
-
-    public static <T extends ComboBox> void onPromptTextListener(T Component) {
-        Component.setButtonCell(new ListCell<String>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-
-                if (item == null || empty) {
-                    setText(Component.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
     }
 }
