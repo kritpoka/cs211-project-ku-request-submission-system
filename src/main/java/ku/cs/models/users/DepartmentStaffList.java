@@ -1,7 +1,6 @@
 package ku.cs.models.users;
 
 import ku.cs.models.users.roles.DepartmentStaff;
-import ku.cs.models.users.roles.FacultyStaff;
 import ku.cs.services.datasources.users.DepartmentStaffDatasource;
 
 import java.util.ArrayList;
@@ -22,12 +21,12 @@ public class DepartmentStaffList {
         datasource.write(departmentStaffs);
     }
 
-    public void add(DepartmentStaff departmentStaff) {
+    public void addNewDepartmentStaff(DepartmentStaff departmentStaff) {
         departmentStaffs.add(departmentStaff);
     }
 
-    public void removeByObject(DepartmentStaff departmentStaff) {
-        departmentStaffs.remove(departmentStaff);
+    public void add(DepartmentStaff departmentStaff) {
+        departmentStaffs.add(departmentStaff);
     }
 
     public ArrayList<DepartmentStaff> getDepartmentStaffs() {

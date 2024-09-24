@@ -12,6 +12,7 @@ import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.services.Modal;
+import ku.cs.services.Utils;
 
 public class DepartmentsListController {
     @FXML TextField SearchTextField;
@@ -40,9 +41,9 @@ public class DepartmentsListController {
         clearSelectedDepartmentInfo();
 
         // listeners
-        initTableViewListener();
-        initTextFieldListener();
-        initFacultiesComboBoxListener();
+        onTableViewSelected();
+        onTextFieldChanged();
+        Utils.onPromptTextListener(FacultyListComboBox);
     }
 
     private void setTableViewData() {
@@ -72,7 +73,7 @@ public class DepartmentsListController {
         departmentList = new DepartmentList();
     }
 
-    private void initTableViewListener() {
+    private void onTableViewSelected() {
         Table.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Department>() {
             @Override
             public void changed(ObservableValue<? extends Department> observable, Department oldValue, Department newValue) {
@@ -92,21 +93,6 @@ public class DepartmentsListController {
             FacultyListComboBox.getItems().add(faculty.getName());
     }
 
-    private void initFacultiesComboBoxListener() {
-        FacultyListComboBox.setButtonCell(new ListCell<String>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-
-                if (item == null || empty) {
-                    setText(FacultyListComboBox.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
-    }
-
     private void setSelectedDepartmentInfo() {
         DepartmentCodeTextField.setText(selectedDepartment.getCode());
         DepartmentNameTextField.setText(selectedDepartment.getName());
@@ -122,7 +108,7 @@ public class DepartmentsListController {
         FacultyListComboBox.getSelectionModel().clearSelection();
     }
 
-    private void initTextFieldListener() {
+    private void onTextFieldChanged() {
         SearchTextField.textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {

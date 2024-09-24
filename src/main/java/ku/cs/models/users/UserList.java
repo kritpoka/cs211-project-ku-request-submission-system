@@ -102,29 +102,17 @@ public class UserList {
 
     }
 
-    public boolean isFullNameExist(String fullName) {
-        for (Object obj : users) {
-            if (((User)obj).isFullName(fullName))
-                return true;
-        }
-
-        return false;
-    }
-
-    public boolean setFullNameByUsername(String firstName, String lastName, String username) {
+    public void setFullNameByUsername(String firstName, String lastName, String username) {
         User user = (User)findByUsername(username);
 
-        if (user == null || isFullNameExist(firstName + " " + lastName))
-            return false;
+        if (user == null)
+            return;
 
         user.setFirstName(firstName);
         user.setLastName(lastName);
-
-        return true;
     }
 
-
-    public boolean setUsernameByOldUsername(String newUsername, String oldUsername) {
+    public boolean setUsernameByUsername(String newUsername, String oldUsername) {
         User user = (User)findByUsername(oldUsername);
 
         if (user == null || findByUsername(newUsername) != null)

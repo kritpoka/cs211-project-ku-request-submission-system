@@ -30,7 +30,7 @@
                         <Font size="26.0" />
                      </font>
                   </Label>
-                  <VBox layoutX="50.0" layoutY="125.0" prefHeight="596.0" prefWidth="905.0" spacing="20.0">
+                  <VBox layoutX="50.0" layoutY="125.0" prefHeight="596.0" prefWidth="981.0" spacing="20.0">
                      <children>
                         <HBox alignment="CENTER_LEFT" prefWidth="875.0">
                            <children>
@@ -40,7 +40,7 @@
                                     <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาบัญชีผู้ใช้งาน...." />
                                  </children>
                               </Pane>
-                              <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="606.0" spacing="15.0">
+                              <HBox alignment="CENTER_RIGHT" prefHeight="41.0" prefWidth="698.0" spacing="15.0">
                                  <children>
                                     <HBox alignment="CENTER_RIGHT" prefHeight="41.0" prefWidth="389.0" spacing="10.0">
                                        <children>
@@ -66,7 +66,7 @@
                               </HBox>
                            </children>
                         </HBox>
-                        <TableView fx:id="Table" focusTraversable="false" prefHeight="533.0" prefWidth="985.0" stylesheets="@../../../styles/components/table.css">
+                        <TableView fx:id="Table" focusTraversable="false" prefHeight="533.0" prefWidth="967.0" stylesheets="@../../../styles/components/table.css">
                            <columns>
                               <TableColumn fx:id="ProfileImageColumn" minWidth="100.0" prefWidth="-1.0" resizable="false">
                                  <graphic>
@@ -77,7 +77,7 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="UsernameColumn" minWidth="160.0" prefWidth="-1.0" resizable="false">
+                              <TableColumn fx:id="UsernameColumn" minWidth="180.0" prefWidth="-1.0" resizable="false">
                                  <graphic>
                                     <Label styleClass="font-medium" text="ชื่อบัญชีผู้ใช้">
                                        <graphic>
@@ -95,7 +95,7 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="FacultyNameColumn" minWidth="160.0" prefWidth="-1.0" resizable="false">
+                              <TableColumn fx:id="FacultyNameColumn" minWidth="180.0" prefWidth="-1.0" resizable="false">
                                  <graphic>
                                     <Label styleClass="font-medium" text="คณะที่สังกัด">
                                        <graphic>
@@ -104,7 +104,7 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="DepartmentNameColumn" minWidth="160.0" prefWidth="-1.0" resizable="false" sortType="DESCENDING">
+                              <TableColumn fx:id="DepartmentNameColumn" minWidth="180.0" prefWidth="-1.0" resizable="false" sortType="DESCENDING">
                                  <graphic>
                                     <Label styleClass="font-medium" text="ภาควิชาที่สังกัด">
                                        <graphic>
@@ -113,7 +113,7 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="AdvisorCodeColumn" minWidth="160.0" prefWidth="160.0" resizable="false" sortType="DESCENDING">
+                              <TableColumn fx:id="AdvisorCodeColumn" minWidth="180.0" prefWidth="160.0" resizable="false" sortType="DESCENDING">
                                  <graphic>
                                     <Label styleClass="font-medium" text="รหัสอาจารย์">
                                        <graphic>

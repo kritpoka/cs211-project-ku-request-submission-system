@@ -115,18 +115,7 @@ public class UserListController {
                 "ปลดล๊อค"
         };
 
-        // clear selected cell
-        SuspendComboBox.setButtonCell(new ListCell<String>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-                if (item == null || empty) {
-                    setText(SuspendComboBox.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
+        Utils.onPromptTextListener(SuspendComboBox);
 
         SuspendComboBox.getItems().addAll(actions);
     }

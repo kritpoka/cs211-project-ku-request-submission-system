@@ -22,13 +22,7 @@ public class User {
         this.firstName = firstName;
         this.lastName = lastName;
         this.role = role;
-
-        // default profile image
-        if (!profileImage.isEmpty())
-            this.profileImage = profileImage;
-        else
-            this.profileImage = "data/users/images/default-profile.png";
-
+        this.profileImage = (profileImage == null ? "data/users/images/default-profile.png" : profileImage);
         this.lastLogin = lastLogin;
         this.status = status;
     }
@@ -82,7 +76,7 @@ public class User {
     }
 
     public void setPassword(String password) {
-        this.password = BCrypt.withDefaults().hashToString(12, password.toCharArray());
+        this.password = Utils.hashPassword(password);
     }
 
     public void setEmail(String email) {
