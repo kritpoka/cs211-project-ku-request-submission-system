@@ -19,6 +19,10 @@ public class Student extends User {
         return this.studentId.equals(id);
     }
 
+    public boolean isIdContain(String id) {
+        return this.studentId.contains(id);
+    }
+
     public String getStudentId() {
         return studentId;
     }

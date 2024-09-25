@@ -51,7 +51,7 @@ public class UserList {
                 lastName,
                 "",
                 0L,
-                false,
+                true,
                 studentId,
                 facultyCode,
                 departmentCode
@@ -64,6 +64,22 @@ public class UserList {
     public Object findByUsername(String username) {
         for (Object obj : users)
             if (((User)obj).isUsername(username))
+                return obj;
+
+        return null;
+    }
+
+    public Object findByEmail(String email) {
+        for (Object obj : users)
+            if (((User)obj).isEmail(email))
+                return obj;
+
+        return null;
+    }
+
+    public Object findByStudentId(String id) {
+        for (Object obj : users)
+            if (((User)obj).isEmail(id))
                 return obj;
 
         return null;

@@ -20,6 +20,7 @@ public class MainApplication extends Application {
 
         // auth
         FXRouter.when("login", viewPath + "auth/login-view.fxml");
+        FXRouter.when("register", viewPath + "auth/register-view.fxml");
 
         // general
         FXRouter.when("account-setting", viewPath + "accounts/setting-view.fxml");

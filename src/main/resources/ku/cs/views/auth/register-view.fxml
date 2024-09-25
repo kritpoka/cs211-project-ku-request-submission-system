@@ -4,6 +4,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -18,9 +19,9 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.auth.RegisterController">
    <children>
-      <VBox alignment="CENTER" layoutX="780.0" layoutY="74.0" spacing="10.0">
+      <VBox alignment="CENTER" layoutX="780.0" layoutY="54.0" spacing="10.0">
          <children>
             <Label styleClass="font-bold" text="SIGN UP">
                <font>
@@ -49,7 +50,7 @@
                   <Insets bottom="20.0" />
                </padding>
                <VBox.margin>
-                  <Insets bottom="30.0" />
+                  <Insets />
                </VBox.margin>
             </GridPane>
             <HBox spacing="10.0">
@@ -65,7 +66,7 @@
                         <Pane>
                            <children>
                               <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="StudentFirstName" prefHeight="40.0" promptText="ชื่อจริง" />
+                              <TextField fx:id="FirstName" prefHeight="40.0" promptText="ชื่อจริง" />
                            </children>
                         </Pane>
                      </children>
@@ -81,7 +82,7 @@
                         <Pane>
                            <children>
                               <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="StudentLastName" prefHeight="40.0" promptText="นามสกุล" />
+                              <TextField fx:id="LastName" prefHeight="40.0" promptText="นามสกุล" />
                            </children>
                         </Pane>
                      </children>
@@ -99,7 +100,7 @@
                   <Pane>
                      <children>
                         <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="StudentId" prefHeight="40.0" prefWidth="462.0" promptText="รหัสนิสิต" />
+                        <TextField fx:id="Id" prefHeight="40.0" prefWidth="462.0" promptText="รหัสนิสิต" />
                      </children>
                   </Pane>
                </children>
@@ -115,7 +116,7 @@
                   <Pane>
                      <children>
                         <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="StudentEmail" prefHeight="40.0" prefWidth="462.0" promptText="อีเมล" />
+                        <TextField fx:id="Email" prefHeight="40.0" prefWidth="462.0" promptText="อีเมล" />
                      </children>
                   </Pane>
                </children>
@@ -130,8 +131,8 @@
                   </HBox>
                   <Pane>
                      <children>
-                        <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="StudentEmail1" prefHeight="40.0" prefWidth="462.0" promptText="ชื่อบัญชีผู้ใ้ช้" />
+                        <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                        <TextField fx:id="Username" prefHeight="40.0" prefWidth="462.0" promptText="ชื่อบัญชีผู้ใ้ช้" />
                      </children>
                   </Pane>
                </children>
@@ -148,8 +149,8 @@
                         </HBox>
                         <Pane>
                            <children>
-                              <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="StudentPassword" prefHeight="40.0" promptText="รหัสผ่าน" />
+                              <FontIcon iconLiteral="remixal-lock-password-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                              <PasswordField fx:id="Password" prefHeight="40.0" promptText="รหัสผ่าน" />
                            </children>
                         </Pane>
                      </children>
@@ -159,15 +160,15 @@
                         <Label styleClass="font-medium" />
                         <Pane>
                            <children>
-                              <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="StudentPasswordConfirm" prefHeight="40.0" promptText="ยืนยันรหัสผ่าน" />
+                              <FontIcon iconLiteral="remixal-lock-password-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                              <PasswordField fx:id="PasswordConfirm" prefHeight="40.0" promptText="ยืนยันรหัสผ่าน" />
                            </children>
                         </Pane>
                      </children>
                   </VBox>
                </children>
             </HBox>
-            <Button fx:id="RegisterButton" mnemonicParsing="false" onAction="#onClickLogin" prefHeight="52.0" prefWidth="462.0" text="สมัครสมาชิก" textFill="WHITE">
+            <Button fx:id="RegisterButton" mnemonicParsing="false" onAction="#onClickRegister" prefHeight="52.0" prefWidth="462.0" text="สมัครสมาชิก" textFill="WHITE">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
@@ -176,9 +177,15 @@
                   <String fx:value="bg-primary" />
                </styleClass>
             </Button>
+            <Button fx:id="RegisterButton1" mnemonicParsing="false" onAction="#onClickBack" prefHeight="52.0" prefWidth="462.0" text="ย้อนกลับ" underline="true">
+               <styleClass>
+                  <String fx:value="font-semibold" />
+                  <String fx:value="button-transparent" />
+               </styleClass>
+            </Button>
          </children>
       </VBox>
-      <ImageView fitHeight="641.0" fitWidth="615.0" layoutX="124.0" layoutY="68.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="674.0" fitWidth="546.0" layoutX="124.0" layoutY="47.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../../../../images/register-banner.png" />
          </image>
