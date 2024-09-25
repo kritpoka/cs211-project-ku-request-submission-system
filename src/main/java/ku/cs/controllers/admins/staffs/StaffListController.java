@@ -20,6 +20,7 @@ import ku.cs.models.users.roles.*;
 import ku.cs.models.users.types.Role;
 import ku.cs.models.users.types.Staff;
 import ku.cs.services.FXRouter;
+import ku.cs.services.Modal;
 import ku.cs.services.Utils;
 
 import java.io.IOException;
@@ -174,7 +175,11 @@ public class StaffListController {
     }
 
     @FXML
-    private void onClickAddStaff() throws IOException {
-        FXRouter.goTo("admin/add-staff");
+    private void onClickAddStaff() {
+        Modal.create("/ku/cs/views/admins/staffs/add-staff-view.fxml");
+        Modal.getStage().setOnHiding(e -> {
+            reloadUserList();
+            setTableViewData();
+        });
     }
 }

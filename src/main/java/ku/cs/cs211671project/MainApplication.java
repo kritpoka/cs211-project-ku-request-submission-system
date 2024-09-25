@@ -55,7 +55,6 @@ public class MainApplication extends Application {
 
         FXRouter.when("admin/staff-list", viewPath + "admins/staffs/staff-list-view.fxml");
         FXRouter.when("admin/edit-staff", viewPath + "admins/staffs/edit-staff-view.fxml");
-        FXRouter.when("admin/add-staff", viewPath + "admins/staffs/add-staff-view.fxml");
     }
 
     public static void main(String[] args) {

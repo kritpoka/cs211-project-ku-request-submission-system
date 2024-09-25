@@ -1,5 +1,6 @@
 package ku.cs.controllers.admins.faculties;
 
+import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
 import ku.cs.models.faculties.Faculty;
@@ -27,7 +28,26 @@ public class AddFacultyController {
         String code = FacultyCodeTextField.getText().trim();
         String name = FacultyNameTextField.getText().trim();
 
-        facultyList.addFaculty(new Faculty(code, name));
+        if (code.isEmpty() || name.isEmpty()) {
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        boolean isFacultyCodeExist = facultyList.findFacultyByCode(code) != null;
+
+        if (isFacultyCodeExist) {
+            FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
+            return;
+        }
+
+        boolean isFacultyNameExist = facultyList.findFacultyByName(name) != null;
+
+        if (isFacultyNameExist) {
+            FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
+            return;
+        }
+
+        facultyList.addNewFaculty(new Faculty(code, name));
 
         Modal.close();
         clearAllTextFields();

@@ -1,15 +1,23 @@
 package ku.cs.services;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ListCell;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 import ku.cs.models.users.types.Role;
+import org.apache.commons.lang3.RandomStringUtils;
 
 import java.io.File;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
 public class Utils {
+    public static String hashPassword(String password) {
+        return BCrypt.withDefaults().hashToString(12, password.toCharArray());
+    }
+
     public static Long getTimestampNow() {
         return System.currentTimeMillis();
     }
@@ -41,5 +49,11 @@ public class Utils {
             case Role.ADMIN -> "ผู้ดูแลระบบ";
             default -> "ไม่สามารระบุได้";
         };
+    }
+
+    public static String generatePassword(int length) {
+        String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@!#$%&";
+
+        return RandomStringUtils.random(length, characters);
     }
 }

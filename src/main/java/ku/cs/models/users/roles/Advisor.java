@@ -30,27 +30,32 @@ public class Advisor extends User implements Staff {
         return departmentCode;
     }
 
-    public boolean isFacultyCode(String facultyCode) {
-        return this.facultyCode.equals(facultyCode);
+    public void setAdvisorCode(String advisorCode) {
+        this.advisorCode = advisorCode;
     }
 
-    public boolean isDepartmentCode(String departmentCode) {
-        return this.departmentCode.equals(departmentCode);
+    @Override
+    public void setFacultyCode(String facultyCode) {
+        this.facultyCode = facultyCode;
+    }
+
+    @Override
+    public void setDepartmentCode(String departmentCode) {
+        this.departmentCode = departmentCode;
     }
 
     public boolean isAdvisorCode(String advisorCode) {
         return this.advisorCode.equals(advisorCode);
     }
 
-    public void setAdvisorCode(String advisorCode) {
-        this.advisorCode = advisorCode;
+    @Override
+    public boolean isFacultyCode(String facultyCode) {
+        return this.facultyCode.equals(facultyCode);
     }
 
-    public void setFacultyCode(String facultyCode) {
-        this.facultyCode = facultyCode;
-    }
 
-    public void setDepartmentCode(String departmentCode) {
-        this.departmentCode = departmentCode;
+    @Override
+    public boolean isDepartmentCode(String departmentCode) {
+        return this.departmentCode.equals(departmentCode);
     }
 }

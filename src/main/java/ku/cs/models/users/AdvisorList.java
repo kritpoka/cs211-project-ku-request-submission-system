@@ -21,6 +21,11 @@ public class AdvisorList {
         datasource.write(advisors);
     }
 
+    public void addNewAdvisor(Advisor advisor) {
+        advisors.add(advisor);
+        save();
+    }
+
     public ArrayList<Advisor> getAdvisors() {
         return advisors;
     }

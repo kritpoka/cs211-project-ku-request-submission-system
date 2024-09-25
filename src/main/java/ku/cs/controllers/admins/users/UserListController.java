@@ -15,6 +15,7 @@ import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.types.Role;
 import ku.cs.services.Utils;
+import ku.cs.services.comparators.UserLastLoginComparator;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -97,6 +98,8 @@ public class UserListController {
 
         String keyword = SearchTextField.getText().trim();
 
+        userList.sort(new UserLastLoginComparator());
+
         for (Object obj : userList.getUsers())  {
             User user = (User)obj;
 
@@ -114,19 +117,6 @@ public class UserListController {
                 "ระงับ",
                 "ปลดล๊อค"
         };
-
-        // clear selected cell
-        SuspendComboBox.setButtonCell(new ListCell<String>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-                if (item == null || empty) {
-                    setText(SuspendComboBox.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
 
         SuspendComboBox.getItems().addAll(actions);
     }

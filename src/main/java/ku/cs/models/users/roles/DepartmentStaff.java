@@ -24,19 +24,23 @@ public class DepartmentStaff extends User implements Staff {
         return departmentCode;
     }
 
-    public boolean isFacultyCode(String facultyCode) {
-        return this.facultyCode.equals(facultyCode);
-    }
-
-    public boolean isDepartmentCode(String departmentCode) {
-        return this.departmentCode.equals(departmentCode);
-    }
-
+    @Override
     public void setFacultyCode(String facultyCode) {
         this.facultyCode = facultyCode;
     }
 
+    @Override
     public void setDepartmentCode(String departmentCode) {
         this.departmentCode = departmentCode;
+    }
+
+    @Override
+    public boolean isFacultyCode(String facultyCode) {
+        return this.facultyCode.equals(facultyCode);
+    }
+
+    @Override
+    public boolean isDepartmentCode(String departmentCode) {
+        return this.departmentCode.equals(departmentCode);
     }
 }

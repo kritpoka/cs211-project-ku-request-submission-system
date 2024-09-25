@@ -30,8 +30,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 String email = data[2].trim();
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
-                Long lastLogin = Long.parseLong(data[5].trim());
-                String profileImage = data[6].trim();
+                String profileImage = data[5].trim();
+                Long lastLogin = Long.parseLong(data[6].trim());
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String advisorCode = data[8].trim();

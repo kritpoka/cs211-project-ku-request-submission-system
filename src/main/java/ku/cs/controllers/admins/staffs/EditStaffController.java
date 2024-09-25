@@ -6,7 +6,6 @@ import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListCell;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import ku.cs.models.faculties.Department;
@@ -19,6 +18,8 @@ import ku.cs.models.users.types.Role;
 import ku.cs.models.users.types.Staff;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
+import ku.cs.services.converters.DepartmentConverter;
+import ku.cs.services.converters.FacultyConverter;
 
 import java.io.IOException;
 
@@ -34,8 +35,8 @@ public class EditStaffController {
     @FXML TextField LastNameTextField;
     @FXML TextField UsernameTextField;
     @FXML TextField AdvisorCodeTextField;
-    @FXML ComboBox<String> FacultyListComboBox;
-    @FXML ComboBox<String> DepartmentListComboBox;
+    @FXML ComboBox<Faculty> FacultyListComboBox;
+    @FXML ComboBox<Department> DepartmentListComboBox;
 
     private UserList userList;
     private FacultyList facultyList;
@@ -56,8 +57,7 @@ public class EditStaffController {
         setUserInfo();
 
         // listeners
-        initComboBoxUpdateItemListener();
-        initFacultyListComboBoxListener();
+        onFacultyListComboBoxChanged();
     }
 
     private void setUserInfo() {
@@ -80,25 +80,25 @@ public class EditStaffController {
 
         Staff staff = (Staff) user;
         Faculty faculty = facultyList.findFacultyByCode(staff.getFacultyCode());
+        Department department = departmentList.findDepartmentByCode(staff.getDepartmentCode());
 
         AdvisorCodeTextField.setDisable(true);
 
-        if (user.isRole(Role.ADVISOR))
-        {
-            AdvisorCodeTextField.setDisable(false);
-            AdvisorCodeTextField.setText(((Advisor)user).getAdvisorCode());
-        }
-        else if (user.isRole(Role.FACULTY_STAFF))
+        if (user.isRole(Role.FACULTY_STAFF))
         {
             DepartmentListComboBox.setDisable(true);
-            FacultyListComboBox.getSelectionModel().select(faculty.getName());
+            FacultyListComboBox.getSelectionModel().select(faculty);
         }
         else
         {
-            Department department = departmentList.findDepartmentByCode(staff.getDepartmentCode());
 
-            FacultyListComboBox.getSelectionModel().select(faculty.getName());
-            DepartmentListComboBox.getSelectionModel().select(department.getName());
+            if (user.isRole(Role.ADVISOR)) {
+                AdvisorCodeTextField.setDisable(false);
+                AdvisorCodeTextField.setText(((Advisor)user).getAdvisorCode());
+            }
+
+            FacultyListComboBox.getSelectionModel().select(faculty);
+            DepartmentListComboBox.getSelectionModel().select(department);
         }
     }
 
@@ -107,57 +107,27 @@ public class EditStaffController {
     }
 
     private void setFacultyListComboBoxData() {
-        for (Faculty faculty : facultyList.getFaculties())
-            FacultyListComboBox.getItems().add(faculty.getName());
+        FacultyListComboBox.getItems().clear();
+        FacultyListComboBox.setConverter(new FacultyConverter());
+
+        for (Faculty faculty : facultyList.getFaculties()) {
+            FacultyListComboBox.getItems().add(faculty);
+        }
     }
 
     private void setDepartmentListComboBoxData(String facultyCode) {
-        if (facultyCode == null)
-            return;
-
         DepartmentListComboBox.getItems().clear();
+        DepartmentListComboBox.setConverter(new DepartmentConverter());
 
-        for (Department department : departmentList.getDepartments(facultyCode))
-            DepartmentListComboBox.getItems().add(department.getName());
+        for (Department department : departmentList.getDepartments(facultyCode)) {
+            DepartmentListComboBox.getItems().add(department);
+        }
     }
 
-    private void initComboBoxUpdateItemListener() {
-        FacultyListComboBox.setButtonCell(new ListCell<String>() {
+    private void onFacultyListComboBoxChanged() {
+        FacultyListComboBox.valueProperty().addListener(new ChangeListener<Faculty>() {
             @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-
-                if (item == null || empty) {
-                    setText(FacultyListComboBox.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
-
-        DepartmentListComboBox.setButtonCell(new ListCell<String>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-
-                if (item == null || empty) {
-                    setText(DepartmentListComboBox.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
-    }
-
-    private void initFacultyListComboBoxListener() {
-        FacultyListComboBox.valueProperty().addListener(new ChangeListener<String>() {
-            @Override
-            public void changed(ObservableValue<? extends String> observableValue, String oldValue, String newValue) {
-                Faculty faculty = facultyList.findFacultyByName(newValue);
-
-                if (faculty == null)
-                    return;
-
+            public void changed(ObservableValue<? extends Faculty> observableValue, Faculty t, Faculty faculty) {
                 setDepartmentListComboBoxData(faculty.getCode());
             }
         });
@@ -175,36 +145,42 @@ public class EditStaffController {
         if (!isConfirm)
             return;
 
+        // inputs
         String firstName = FirstNameTextField.getText().trim();
         String lastName = LastNameTextField.getText().trim();
+        String fullName = firstName + " " + lastName;
         String username = UsernameTextField.getText().trim().toLowerCase();
         String advisorCode = AdvisorCodeTextField.getText().trim();
-        String facultyCode = facultyList.findFacultyByName(
-                    FacultyListComboBox
-                            .getSelectionModel()
-                            .getSelectedItem()
-                ).getCode();
-        String departmentCode = departmentList.findDepartmentByName(
-                    DepartmentListComboBox
-                        .getSelectionModel()
-                        .getSelectedItem()
-                ).getCode();
+        Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
+        Department department = DepartmentListComboBox.getSelectionModel().getSelectedItem();
 
-        if (!user.isFullName(firstName + " " + lastName)) {
-            boolean result = userList.setFullNameByUsername(
+        // validators
+        if (firstName.isEmpty() || lastName.isEmpty() || fullName.equals(" ") || username.isEmpty()) {
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        if (faculty == null) {
+            FXAlert.showWarning("กรุณาเลือกคณะที่ต้องการให้สังกัด");
+            return;
+        }
+
+        if (!user.isRole(Role.FACULTY_STAFF) && department == null) {
+            FXAlert.showWarning("กรุณาเลือกภาควิชาที่ต้องการให้สังกัด");
+            return;
+        }
+
+        // running code
+        if (!user.isFullName(fullName)) {
+            userList.setUserFullNameByUsername(
                     firstName,
                     lastName,
                     user.getUsername()
             );
-
-            if (!result) {
-                FXAlert.showWarning("ชื่อจริงหรือนามสกุลนี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
         }
 
         if (!user.isUsername(username)) {
-           boolean result = userList.setUsernameByOldUsername(username, user.getUsername());
+           boolean result = userList.setUserUsernameByUsername(username, user.getUsername());
 
            if (!result) {
                FXAlert.showWarning("บัญชีผู้ใช้งานนี้มีอยู่ในระบบอยู่แล้ว");
@@ -213,10 +189,15 @@ public class EditStaffController {
         }
 
         if (user.isRole(Role.ADVISOR)) {
+            if (advisorCode.isEmpty()) {
+                FXAlert.showWarning("กรุณากรอกรหัสอาจารย์");
+                return;
+            }
+
             Advisor advisor = (Advisor) user;
 
-            if (advisor.isAdvisorCode(advisorCode)) {
-                boolean result = userList.setAdvisorCodeByUsername(advisorCode, user.getUsername());
+            if (!advisor.isAdvisorCode(advisorCode)) {
+                boolean result = userList.setUserAdvisorCodeByUsername(advisorCode, user.getUsername());
 
                 if (!result) {
                     FXAlert.showWarning("รหัสอาจารย์นี้มีอยู่ในระบบอยู่แล้ว");
@@ -225,8 +206,8 @@ public class EditStaffController {
             }
         }
 
-        userList.setFacultyCodeByUsername(facultyCode, user.getUsername());
-        userList.setDepartmentCodeByUsername(departmentCode, user.getUsername());
+        userList.setUserFacultyCodeByUsername(faculty.getCode(), user.getUsername());
+        userList.setUserDepartmentCodeByUsername(department.getCode(), user.getUsername());
         userList.saveAll();
 
         setUserInfo();

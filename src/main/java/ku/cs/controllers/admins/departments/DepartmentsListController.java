@@ -11,7 +11,9 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
+import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
+import ku.cs.services.converters.FacultyConverter;
 
 public class DepartmentsListController {
     @FXML TextField SearchTextField;
@@ -22,8 +24,9 @@ public class DepartmentsListController {
 
     @FXML TextField DepartmentCodeTextField;
     @FXML TextField DepartmentNameTextField;
-    @FXML ComboBox<String> FacultyListComboBox;
+    @FXML ComboBox<Faculty> FacultyListComboBox;
 
+    private UserList userList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Department selectedDepartment;
@@ -31,18 +34,16 @@ public class DepartmentsListController {
 
     @FXML
     public void initialize() {
+        userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
-        // inits
-        setFacultiesComboBoxData();
+        setFacultiesComboBox();
         setTableViewData();
         clearSelectedDepartmentInfo();
 
-        // listeners
-        initTableViewListener();
-        initTextFieldListener();
-        initFacultiesComboBoxListener();
+        onTableViewSelected();
+        onTextFieldChanged();
     }
 
     private void setTableViewData() {
@@ -72,7 +73,7 @@ public class DepartmentsListController {
         departmentList = new DepartmentList();
     }
 
-    private void initTableViewListener() {
+    private void onTableViewSelected() {
         Table.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Department>() {
             @Override
             public void changed(ObservableValue<? extends Department> observable, Department oldValue, Department newValue) {
@@ -87,32 +88,19 @@ public class DepartmentsListController {
         });
     }
 
-    private void setFacultiesComboBoxData() {
-        for (Faculty faculty : facultyList.getFaculties())
-            FacultyListComboBox.getItems().add(faculty.getName());
-    }
-
-    private void initFacultiesComboBoxListener() {
-        FacultyListComboBox.setButtonCell(new ListCell<String>() {
-            @Override
-            protected void updateItem(String item, boolean empty) {
-                super.updateItem(item, empty);
-
-                if (item == null || empty) {
-                    setText(FacultyListComboBox.getPromptText());
-                } else {
-                    setText(item);
-                }
-            }
-        });
+    private void setFacultiesComboBox() {
+        for (Faculty faculty : facultyList.getFaculties()) {
+            FacultyListComboBox.getItems().add(faculty);
+        }
     }
 
     private void setSelectedDepartmentInfo() {
+        Faculty faculty = facultyList.findFacultyByCode(selectedDepartment.getFacultyCode());
+
+        FacultyListComboBox.setConverter(new FacultyConverter());
+        FacultyListComboBox.getSelectionModel().select(faculty);
         DepartmentCodeTextField.setText(selectedDepartment.getCode());
         DepartmentNameTextField.setText(selectedDepartment.getName());
-        FacultyListComboBox.getSelectionModel().select(
-                facultyList.findFacultyByCode(selectedDepartment.getFacultyCode()).getName()
-        );
     }
 
     private void clearSelectedDepartmentInfo() {
@@ -122,7 +110,7 @@ public class DepartmentsListController {
         FacultyListComboBox.getSelectionModel().clearSelection();
     }
 
-    private void initTextFieldListener() {
+    private void onTextFieldChanged() {
         SearchTextField.textProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
@@ -144,15 +132,48 @@ public class DepartmentsListController {
         if (!isConfirm)
             return;
 
-        Faculty newFaculty = facultyList.findFacultyByName(
-                FacultyListComboBox.getSelectionModel().getSelectedItem()
-        );
+        String code = DepartmentCodeTextField.getText();
+        String name = DepartmentNameTextField.getText();
+        Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
 
-        departmentList.setDepartmentByDepartmentCode(
-                selectedDepartment.getCode(),
-                DepartmentCodeTextField.getText(),
-                DepartmentNameTextField.getText(),
-                newFaculty.getCode()
+        if (code.isEmpty() || name.isEmpty() || faculty == null) {
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        boolean isCodeChanged = !selectedDepartment.getCode().equals(code);
+        boolean isNameChanged = !selectedDepartment.getName().equals(name);
+
+        if (isCodeChanged) {
+            boolean isDepartmentCodeExist = departmentList.findDepartmentByCode(code) != null;
+
+            if (isDepartmentCodeExist) {
+                FXAlert.showWarning("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+                return;
+            }
+        }
+
+        if (isNameChanged) {
+            boolean isDepartmentNameExist = departmentList.findDepartmentByName(name) != null;
+
+            if (isDepartmentNameExist) {
+                FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+                return;
+            }
+        }
+
+        if (!code.equals(selectedDepartment.getCode())) {
+            userList.setNewDepartmentCodeByDepartmentCode(code, selectedDepartment.getCode());
+            userList.saveAll();
+        }
+
+        departmentList.setDepartmentByCode(
+                new Department(
+                        code,
+                        name,
+                        faculty.getCode()
+                ),
+                selectedDepartment.getCode()
         );
         departmentList.save();
 

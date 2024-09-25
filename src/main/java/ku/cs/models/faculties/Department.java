@@ -50,4 +50,9 @@ public class Department {
     public boolean isDepartmentNameContains(String name) {
         return this.name.contains(name);
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s %s %s", code, name, facultyCode);
+    }
 }
