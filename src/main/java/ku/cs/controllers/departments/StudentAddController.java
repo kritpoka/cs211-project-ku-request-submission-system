@@ -2,6 +2,9 @@ package ku.cs.controllers.departments;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
+import ku.cs.models.faculties.DepartmentList;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.DepartmentStaff;
@@ -17,11 +20,16 @@ public class StudentAddController {
 
     private UserList userList;
     private StudentList studentList;
+    private FacultyList facultyList;
+    private DepartmentList departmentList;
     private DepartmentStaff user;
 
     @FXML
     public void initialize() {
         userList = new UserList();
+        studentList = new StudentList();
+        facultyList = new FacultyList();
+        departmentList = new DepartmentList();
         user = (DepartmentStaff) userList.findByUsername(Credential.getUsername());
     }
 
@@ -47,8 +55,8 @@ public class StudentAddController {
                 0L,
                 true,
                 id,
-                null,
-                null,
+                facultyList.findFacultyByCode("D"),
+                departmentList.findDepartmentByCode("D14"),
                 null
         ));
 
