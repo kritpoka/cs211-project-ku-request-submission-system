@@ -156,6 +156,7 @@ public class FacultyListController {
                 selectedFaculty.getCode()
         );
         facultyList.save();
+        userList.saveAll();
 
         reloadFacultyList();
         setTableViewData();

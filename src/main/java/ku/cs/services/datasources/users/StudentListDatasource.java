@@ -84,7 +84,7 @@ public class StudentListDatasource extends Datasource<Student> {
                                 student.getStatus().toString(),
                                 student.getStudentId(),
                                 student.getFaculty().getCode(),
-                                student.getDepartment().getFacultyCode(),
+                                student.getDepartment().getCode(),
                                 null
                         )
                 );

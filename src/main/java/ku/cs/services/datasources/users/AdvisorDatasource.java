@@ -20,7 +20,7 @@ public class AdvisorDatasource extends Datasource<Advisor> {
     public ArrayList<Advisor> read() {
         FacultyList facultyList = new FacultyList();
         DepartmentList departmentList = new DepartmentList();
-        ArrayList<Advisor> students = new ArrayList<>();
+        ArrayList<Advisor> advisors = new ArrayList<>();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line;
@@ -44,7 +44,7 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
                 Department department = departmentList.findDepartmentByCode(data[10].trim());
 
-                students.add(
+                advisors.add(
                         new Advisor(
                                 username,
                                 password,
@@ -64,7 +64,7 @@ public class AdvisorDatasource extends Datasource<Advisor> {
             throw new RuntimeException(e);
         }
 
-        return students;
+        return advisors;
     }
 
     @Override

@@ -18,9 +18,9 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
 
     @Override
     public ArrayList<DepartmentStaff> read() {
+        ArrayList<DepartmentStaff> departmentStaffs = new ArrayList<>();
         FacultyList facultyList = new FacultyList();
         DepartmentList departmentList = new DepartmentList();
-        ArrayList<DepartmentStaff> students = new ArrayList<>();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line;
@@ -43,7 +43,7 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
                 Faculty faculty = facultyList.findFacultyByCode(data[8].trim());
                 Department department = departmentList.findDepartmentByCode(data[9].trim());
 
-                students.add(
+                departmentStaffs.add(
                         new DepartmentStaff(
                                 username,
                                 password,
@@ -62,7 +62,7 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
             throw new RuntimeException(e);
         }
 
-        return students;
+        return departmentStaffs;
     }
 
     @Override
