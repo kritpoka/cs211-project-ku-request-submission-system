@@ -1,46 +1,45 @@
 package ku.cs.models.users.roles;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
 import ku.cs.models.users.types.Role;
 import ku.cs.models.users.types.Staff;
 
 public class FacultyStaff extends User implements Staff {
-    private String facultyCode;
+    private Faculty faculty;
 
-    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String facultyCode) {
+    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, Faculty faculty) {
         super(username, password, email, firstName, lastName, Role.FACULTY_STAFF, profileImage, lastLogin, status);
-
-        this.facultyCode = facultyCode;
+        this.faculty = faculty;
     }
 
     @Override
-    public String getFacultyCode() {
-        return facultyCode;
+    public Faculty getFaculty() {
+        return faculty;
     }
 
     @Override
-    public String getDepartmentCode() {
+    public Department getDepartment() {
         return null;
     }
 
-
     @Override
-    public void setFacultyCode(String facultyCode) {
-        this.facultyCode = facultyCode;
+    public void setFaculty(Faculty faculty) {
+        this.faculty = faculty;
     }
 
     @Override
-    public void setDepartmentCode(String departmentCode) {
-        return;
+    public void setDepartment(Department department) {
+        // no actions
     }
 
     @Override
-    public boolean isFacultyCode(String facultyCode) {
-        return this.facultyCode.equals(facultyCode);
+    public boolean isFaculty(Faculty faculty) {
+        return this.faculty.equals(faculty);
     }
 
     @Override
-    public boolean isDepartmentCode(String departmentCode) {
+    public boolean isDepartment(Department department) {
         return false;
     }
-
 }

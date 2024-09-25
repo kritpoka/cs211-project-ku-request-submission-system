@@ -1,11 +1,16 @@
 package ku.cs.models.users.types;
 
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
+
 public interface Staff {
-    String getFacultyCode();
-    String getDepartmentCode();
-    void setFacultyCode(String facultyCode);
-    void setDepartmentCode(String departmentCode);
-    boolean isFacultyCode(String facultyCode);
-    boolean isDepartmentCode(String departmentCode);
+    Faculty getFaculty();
+    Department getDepartment();
+
+    void setFaculty(Faculty faculty);
+    void setDepartment(Department department);
+
+    boolean isFaculty(Faculty faculty);
+    boolean isDepartment(Department department);
 }

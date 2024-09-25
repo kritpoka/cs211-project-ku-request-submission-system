@@ -38,7 +38,7 @@ public class AddDepartmentController {
     private void clearAllTextFields() {
         DepartmentCodeTextField.clear();
         DepartmentNameTextField.clear();
-        FacultyListComboBox.getSelectionModel().clearSelection();
+        FacultyListComboBox.getSelectionModel().selectFirst();
     }
 
     @FXML

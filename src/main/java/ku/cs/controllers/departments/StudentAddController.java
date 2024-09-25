@@ -2,6 +2,7 @@ package ku.cs.controllers.departments;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.TextField;
+import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.DepartmentStaff;
 import ku.cs.models.users.roles.Student;
@@ -15,6 +16,7 @@ public class StudentAddController {
     @FXML private TextField StudentId;
 
     private UserList userList;
+    private StudentList studentList;
     private DepartmentStaff user;
 
     @FXML
@@ -35,8 +37,20 @@ public class StudentAddController {
         String email = StudentEmail.getText();
         String id = StudentId.getText();
 
-        userList.addNewStudent(email, firstName, lastName, id, user.getFacultyCode(), user.getDepartmentCode());
-        userList.saveAll();
+        studentList.addNewStudent(new Student(
+                null,
+                null,
+                email,
+                firstName,
+                lastName,
+                null,
+                0L,
+                true,
+                id,
+                null,
+                null,
+                null
+        ));
 
         FXRouter.goTo("department/student-list");
     }

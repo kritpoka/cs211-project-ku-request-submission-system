@@ -9,6 +9,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
@@ -50,13 +51,14 @@ public class FacultyListController {
         FacultyCodesColumn.setCellValueFactory(new PropertyValueFactory<>("code"));
         FacultyNamesColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         DepartmentAmountsColumn.setCellValueFactory(data -> {
-            return new SimpleIntegerProperty(
-                    departmentList
-                            .getDepartments(
-                                    data.getValue().getCode()
-                            )
-                            .size()
-            ).asObject();
+            int count = 0;
+
+            for (Department department : departmentList.getDepartments()) {
+                if (department.isFacultyCode(data.getValue().getCode()))
+                        ++count;
+            }
+
+            return new SimpleIntegerProperty(count).asObject();
         });
         Table.getItems().clear();
 
@@ -147,14 +149,6 @@ public class FacultyListController {
                 FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
                 return;
             }
-        }
-
-        if (!code.equals(selectedFaculty.getCode())) {
-            userList.setNewFacultyCodeByFacultyCode(code, selectedFaculty.getCode());
-            departmentList.setNewFacultyByFacultyCode(code, selectedFaculty.getCode());
-
-            userList.saveAll();
-            departmentList.save();
         }
 
         facultyList.setFacultyByCode(
