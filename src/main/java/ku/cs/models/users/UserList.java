@@ -52,7 +52,7 @@ public class UserList {
                 email,
                 firstName,
                 lastName,
-                "",
+                "data/users/images/default-profile.png",
                 0L,
                 true,
                 studentId,
