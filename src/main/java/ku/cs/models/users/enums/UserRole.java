@@ -1,6 +1,6 @@
-package ku.cs.models.users.types;
+package ku.cs.models.users.enums;
 
-public enum Role {
+public enum UserRole {
     STUDENT,
     ADVISOR,
     DEPARTMENT_STAFF,

@@ -13,7 +13,7 @@ module ku.cs {
     requires org.apache.commons.lang3;
     requires jdk.jfr;
 
-    // Controllers
+    // Export Controllers
     exports ku.cs.cs211671project;
     exports ku.cs.controllers.auth;
     exports ku.cs.controllers.students;
@@ -26,18 +26,23 @@ module ku.cs {
     exports ku.cs.controllers.departments;
     exports ku.cs.controllers.faculties;
 
-    //Models
+    // Export Models
     exports ku.cs.models.users.roles;
+    exports ku.cs.models.users.interfaces;
+    exports ku.cs.models.users.enums;
     exports ku.cs.models.faculties;
-    exports ku.cs.models.departments;
-    exports ku.cs.models.requests.types;
+    exports ku.cs.models.requests.forms;
+    exports ku.cs.models.requests.enums;
 
-    //Base
+    // Open Bases
     opens ku.cs.models.users.roles to javafx.base;
+    opens ku.cs.models.users.interfaces to javafx.base;
+    opens ku.cs.models.users.enums to javafx.base;
     opens ku.cs.models.faculties to javafx.base;
-    opens ku.cs.models.departments to javafx.base;
-    opens ku.cs.models.requests.types to javafx.base;
+    opens ku.cs.models.requests.forms to javafx.base;
+    opens ku.cs.models.requests.enums to javafx.base;
 
+    // Open Controllers
     opens ku.cs.cs211671project to javafx.fxml;
     opens ku.cs.controllers.auth to javafx.fxml;
     opens ku.cs.controllers.students to javafx.fxml;
@@ -51,6 +56,4 @@ module ku.cs {
     opens ku.cs.controllers.components.navbar to javafx.fxml;
     opens ku.cs.controllers.departments to javafx.fxml;
     opens ku.cs.controllers.faculties to javafx.fxml;
-    exports ku.cs.models.users.types;
-    opens ku.cs.models.users.types to javafx.base;
 }

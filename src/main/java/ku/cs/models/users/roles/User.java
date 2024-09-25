@@ -1,7 +1,7 @@
 package ku.cs.models.users.roles;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
-import ku.cs.models.users.types.Role;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Utils;
 
 public class User {
@@ -10,18 +10,18 @@ public class User {
     private String email;
     private String firstName;
     private String lastName;
-    private Role role;
+    private UserRole userRole;
     private String profileImage;
     private Long lastLogin;
     private Boolean status;
 
-    public User(String username, String password, String email, String firstName, String lastName, Role role, String profileImage, Long lastLogin, Boolean status) {
+    public User(String username, String password, String email, String firstName, String lastName, UserRole userRole, String profileImage, Long lastLogin, Boolean status) {
         this.username = username;
         this.password = password;
         this.email = email;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.role = role;
+        this.userRole = userRole;
         this.profileImage = (profileImage == null ? "data/users/images/default-profile.png" : profileImage);
         this.lastLogin = lastLogin;
         this.status = status;
@@ -63,12 +63,12 @@ public class User {
         return status;
     }
 
-    public Role getRole() {
-        return role;
+    public UserRole getRole() {
+        return userRole;
     }
 
     public String getRoleLabel() {
-        return Utils.getRoleLabel(this.role);
+        return Utils.getRoleLabel(this.userRole);
     }
 
     public void setUsername(String username) {
@@ -104,11 +104,11 @@ public class User {
         this.status = status;
     }
 
-    public boolean isRole(Role role) {
-        if (role == null)
+    public boolean isRole(UserRole userRole) {
+        if (userRole == null)
             return true;
 
-        return this.role == role;
+        return this.userRole == userRole;
     }
 
     public boolean isUsername(String username) {

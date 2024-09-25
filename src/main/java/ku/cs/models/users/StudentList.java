@@ -36,6 +36,17 @@ public class StudentList {
                 return student;
             }
         }
+        
+        return null;
+    }
+
+    public Student findStudentByUsername(String username) {
+        for (Student student : students) {
+            if (student.isUsername(username)) {
+                return student;
+            }
+        }
+
         return null;
     }
 }

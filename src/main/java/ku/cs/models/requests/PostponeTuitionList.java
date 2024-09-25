@@ -1,6 +1,6 @@
 package ku.cs.models.requests;
 
-import ku.cs.models.requests.types.PostponeTuition;
+import ku.cs.models.requests.forms.PostponeTuition;
 import ku.cs.services.datasources.requests.PostponeTuitionListDatasource;
 
 import java.util.ArrayList;

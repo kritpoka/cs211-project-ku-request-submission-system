@@ -13,7 +13,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
-import ku.cs.models.users.types.Role;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.UserLastLoginComparator;
 
@@ -34,20 +34,20 @@ public class UserListController {
     @FXML ImageView ProfileImage;
     @FXML ComboBox<String> SuspendComboBox;
 
-    private final Map<String, Role> filters = new LinkedHashMap<>() {
+    private final Map<String, UserRole> filters = new LinkedHashMap<>() {
         {
             put("ทั้งหมด", null);
-            put("นิสิต", Role.STUDENT);
-            put("อาจารย์", Role.ADVISOR);
-            put("เจ้าหน้าที่ภาควิชา", Role.DEPARTMENT_STAFF);
-            put("เจ้าหน้าที่คณะ", Role.FACULTY_STAFF);
-            put("ผู้ดูแลระบบ", Role.ADMIN);
+            put("นิสิต", UserRole.STUDENT);
+            put("อาจารย์", UserRole.ADVISOR);
+            put("เจ้าหน้าที่ภาควิชา", UserRole.DEPARTMENT_STAFF);
+            put("เจ้าหน้าที่คณะ", UserRole.FACULTY_STAFF);
+            put("ผู้ดูแลระบบ", UserRole.ADMIN);
         }
     };
 
     private UserList userList;
     private User selectedUser;
-    private Role selectRoleFilter;
+    private UserRole selectUserRoleFilter;
 
     @FXML
     public void initialize() {
@@ -103,7 +103,7 @@ public class UserListController {
         for (Object obj : userList.getUsers())  {
             User user = (User)obj;
 
-            if (user.isRole(selectRoleFilter) && user.isUsernameContains(keyword))
+            if (user.isRole(selectUserRoleFilter) && user.isUsernameContains(keyword))
                 Table.getItems().add(user);
         }
     }
@@ -168,7 +168,7 @@ public class UserListController {
             public void handle(ActionEvent e) {
                 String role = ((MenuItem)e.getSource()).getText();
 
-                selectRoleFilter = filters.get(role);
+                selectUserRoleFilter = filters.get(role);
                 FilterMenuButton.setText(role);
 
                 reloadUserList();
@@ -176,7 +176,7 @@ public class UserListController {
             }
         };
 
-        for (Map.Entry<String, Role> filter : filters.entrySet()) {
+        for (Map.Entry<String, UserRole> filter : filters.entrySet()) {
             MenuItem item = new MenuItem(filter.getKey());
 
             item.setOnAction(event);

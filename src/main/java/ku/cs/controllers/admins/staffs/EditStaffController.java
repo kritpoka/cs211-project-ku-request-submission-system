@@ -14,8 +14,8 @@ import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
-import ku.cs.models.users.types.Role;
-import ku.cs.models.users.types.Staff;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Staff;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.converters.DepartmentConverter;
@@ -81,7 +81,7 @@ public class EditStaffController {
 
         Staff staff = (Staff) user;
 
-        if (user.isRole(Role.FACULTY_STAFF))
+        if (user.isRole(UserRole.FACULTY_STAFF))
         {
             DepartmentListComboBox.setDisable(true);
             FacultyListComboBox.getSelectionModel().select(staff.getFaculty());
@@ -89,7 +89,7 @@ public class EditStaffController {
         else
         {
 
-            if (user.isRole(Role.ADVISOR)) {
+            if (user.isRole(UserRole.ADVISOR)) {
                 AdvisorCodeTextField.setDisable(false);
                 AdvisorCodeTextField.setText(((Advisor)user).getAdvisorCode());
             }
@@ -165,7 +165,7 @@ public class EditStaffController {
             return;
         }
 
-        if (!user.isRole(Role.FACULTY_STAFF) && department == null) {
+        if (!user.isRole(UserRole.FACULTY_STAFF) && department == null) {
             FXAlert.showWarning("กรุณาเลือกภาควิชาที่ต้องการให้สังกัด");
             return;
         }
@@ -188,7 +188,7 @@ public class EditStaffController {
            }
         }
 
-        if (user.isRole(Role.ADVISOR)) {
+        if (user.isRole(UserRole.ADVISOR)) {
             if (advisorCode.isEmpty()) {
                 FXAlert.showWarning("กรุณากรอกรหัสอาจารย์");
                 return;

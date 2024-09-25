@@ -9,7 +9,7 @@ import javafx.scene.control.TextField;
 import javafx.util.Duration;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
-import ku.cs.models.users.types.Role;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import javafx.animation.KeyFrame;
@@ -94,14 +94,14 @@ public class LoginController {
 
                     try {
                         switch (user.getRole()) {
-                            case Role.STUDENT -> FXRouter.goTo("student/request-list");
-                            case Role.ADVISOR -> FXRouter.goTo("advisor/request-approve-list");
-                            case Role.DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
-                            case Role.FACULTY_STAFF -> FXRouter.goTo("faculty/request-list");
-                            case Role.ADMIN -> FXRouter.goTo("admin/dashboard");
+                            case UserRole.STUDENT -> FXRouter.goTo("student/request-list");
+                            case UserRole.ADVISOR -> FXRouter.goTo("advisor/request-approve-list");
+                            case UserRole.DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
+                            case UserRole.FACULTY_STAFF -> FXRouter.goTo("faculty/request-list");
+                            case UserRole.ADMIN -> FXRouter.goTo("admin/dashboard");
                         }
                     } catch (Exception e) {
-                        FXAlert.showException(e, "เกิดข้อผิดพลาด", "");
+                        throw new RuntimeException(e);
                     }
                 }),
                 new KeyFrame(Duration.seconds(0.5), ignored -> onStopQuerying())
