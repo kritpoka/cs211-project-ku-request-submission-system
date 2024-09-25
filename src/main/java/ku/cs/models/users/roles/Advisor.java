@@ -1,19 +1,20 @@
 package ku.cs.models.users.roles;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
 import ku.cs.models.users.types.Role;
 import ku.cs.models.users.types.Staff;
 
 public class Advisor extends User implements Staff {
     private String advisorCode;
-    private String facultyCode;
-    private String departmentCode;
+    private Faculty faculty;
+    private Department department;
 
-    public Advisor(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String advisorCode, String facultyCode, String departmentCode) {
+    public Advisor(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String advisorCode, Faculty faculty, Department department) {
         super(username, password, email, firstName, lastName, Role.ADVISOR, profileImage, lastLogin, status);
-
         this.advisorCode = advisorCode;
-        this.facultyCode = facultyCode;
-        this.departmentCode = departmentCode;
+        this.faculty = faculty;
+        this.department = department;
     }
 
     public String getAdvisorCode() {
@@ -21,13 +22,13 @@ public class Advisor extends User implements Staff {
     }
 
     @Override
-    public String getFacultyCode() {
-        return facultyCode;
+    public Faculty getFaculty() {
+        return faculty;
     }
 
     @Override
-    public String getDepartmentCode() {
-        return departmentCode;
+    public Department getDepartment() {
+        return department;
     }
 
     public void setAdvisorCode(String advisorCode) {
@@ -35,13 +36,13 @@ public class Advisor extends User implements Staff {
     }
 
     @Override
-    public void setFacultyCode(String facultyCode) {
-        this.facultyCode = facultyCode;
+    public void setFaculty(Faculty faculty) {
+        this.faculty = faculty;
     }
 
     @Override
-    public void setDepartmentCode(String departmentCode) {
-        this.departmentCode = departmentCode;
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 
     public boolean isAdvisorCode(String advisorCode) {
@@ -49,13 +50,12 @@ public class Advisor extends User implements Staff {
     }
 
     @Override
-    public boolean isFacultyCode(String facultyCode) {
-        return this.facultyCode.equals(facultyCode);
+    public boolean isFaculty(Faculty faculty) {
+        return this.faculty.equals(faculty);
     }
 
-
     @Override
-    public boolean isDepartmentCode(String departmentCode) {
-        return this.departmentCode.equals(departmentCode);
+    public boolean isDepartment(Department department) {
+        return false;
     }
 }

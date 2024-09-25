@@ -20,16 +20,6 @@ public class DepartmentList {
         datasource.write(departments);
     }
 
-    public ArrayList<Department> getDepartments(String facultyCode) {
-        ArrayList<Department> list = new ArrayList<>();
-
-        for (Department department : departments)
-                if (department.isFacultyCode(facultyCode))
-                    list.add(department);
-
-        return list;
-    }
-
     public ArrayList<Department> getDepartments() {
         return departments;
     }

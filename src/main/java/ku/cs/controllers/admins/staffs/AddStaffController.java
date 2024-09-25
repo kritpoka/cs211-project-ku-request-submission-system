@@ -96,7 +96,7 @@ public class AddStaffController {
                     AdvisorCodeTextField.setDisable(false);
                     DepartmentListComboBox.setDisable(false);
                 } else if (role == Role.FACULTY_STAFF)
-                    DepartmentListComboBox.getSelectionModel().clearSelection();
+                    DepartmentListComboBox.getSelectionModel().selectFirst();
                 else
                     DepartmentListComboBox.setDisable(false);
             }
@@ -110,9 +110,12 @@ public class AddStaffController {
                 DepartmentListComboBox.getItems().clear();
                 DepartmentListComboBox.setConverter(new DepartmentConverter());
 
-                for (Department department : departmentList.getDepartments(faculty.getCode())) {
-                    DepartmentListComboBox.getItems().add(department);
+                for (Department department : departmentList.getDepartments()) {
+                    if (department.isFacultyCode(faculty.getCode()))
+                        DepartmentListComboBox.getItems().add(department);
                 }
+
+                DepartmentListComboBox.getSelectionModel().selectFirst();
             }
         });
     }
@@ -140,8 +143,8 @@ public class AddStaffController {
         UsernameTextField.clear();
         PasswordTextField.clear();
         AdvisorCodeTextField.clear();
-        FacultyListComboBox.getSelectionModel().clearSelection();
-        DepartmentListComboBox.getSelectionModel().clearSelection();
+        FacultyListComboBox.getSelectionModel().selectFirst();
+        DepartmentListComboBox.getSelectionModel().selectFirst();
     }
 
     @FXML
@@ -184,7 +187,7 @@ public class AddStaffController {
                                 null,
                                 0L,
                                 true,
-                                faculty.getCode()
+                                faculty
                         )
                 );
 
@@ -202,8 +205,8 @@ public class AddStaffController {
                                 null,
                                 0L,
                                 true,
-                                faculty.getCode(),
-                                department.getCode()
+                                faculty,
+                                department
                         )
                 );
 
@@ -227,8 +230,8 @@ public class AddStaffController {
                                 0L,
                                 true,
                                 advisorCode,
-                                faculty.getCode(),
-                                department.getCode()
+                                faculty,
+                                department
                         )
                 );
 
