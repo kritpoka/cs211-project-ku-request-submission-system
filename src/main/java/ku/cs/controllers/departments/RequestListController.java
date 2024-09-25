@@ -1,17 +1,20 @@
 package ku.cs.controllers.departments;
 
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import ku.cs.models.departments.DepartmentRequest;
 import ku.cs.models.departments.DepartmentRequestList;
+import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
-import ku.cs.services.datasources.departments.RequestListDatasource;
+
+import java.io.IOException;
 
 public class RequestListController {
-    private RequestListDatasource datasource;
-    private DepartmentRequest departmentRequest;
+    private DepartmentRequestList departmentRequestList;
 
     @FXML
     private TableView<DepartmentRequest> requestListTableView;
@@ -36,7 +39,22 @@ public class RequestListController {
 
     @FXML
     void initialize() {
+        departmentRequestList = new DepartmentRequestList();
         setTableView();
+
+        requestListTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<DepartmentRequest>() {
+            @Override
+            public void changed(ObservableValue observable, DepartmentRequest oldValue, DepartmentRequest newValue){
+                if (newValue != null) {
+                    try {
+                        // FXRouter.goTo สามารถส่งข้อมูลไปยังหน้าที่ต้องการได้ โดยกำหนดเป็น parameter ที่สอง
+                        FXRouter.goTo("department/request-detail", newValue.getName());
+                    } catch (IOException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
+        });
     }
 
     private void setTableView(){
