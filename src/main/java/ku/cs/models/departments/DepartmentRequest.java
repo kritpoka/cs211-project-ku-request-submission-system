@@ -17,6 +17,14 @@ public class DepartmentRequest {
         this.dateTime = dateTime;
     }
 
+    public boolean isUsername(String studentId) {
+        return this.studentId.equals(studentId);
+    }
+
+    public boolean isName(String name){
+        return this.name.equals(name);
+    }
+
     public void setStudentId(String studentId) {
         this.studentId = studentId;
     }
