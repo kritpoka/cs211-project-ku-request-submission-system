@@ -1,5 +1,7 @@
 package ku.cs.services.datasources.users;
 
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.roles.FacultyStaff;
 import ku.cs.services.Datasource;
 
@@ -14,7 +16,8 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
 
     @Override
     public ArrayList<FacultyStaff> read() {
-        ArrayList<FacultyStaff> students = new ArrayList<>();
+        ArrayList<FacultyStaff> facultyStaffs = new ArrayList<>();
+        FacultyList facultyList = new FacultyList();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line;
@@ -34,9 +37,9 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                 Long lastLogin = Long.parseLong(data[6].trim());
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
-                String facultyCode = data[8].trim();
+                Faculty faculty = facultyList.findFacultyByCode(data[8].trim());
 
-                students.add(
+                facultyStaffs.add(
                         new FacultyStaff(
                                 username,
                                 password,
@@ -46,7 +49,7 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                                 profileImage,
                                 lastLogin,
                                 status,
-                                facultyCode
+                                faculty
                         )
                 );
             }
@@ -54,7 +57,7 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
             throw new RuntimeException(e);
         }
 
-        return students;
+        return facultyStaffs;
     }
 
     @Override
@@ -71,7 +74,7 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                                 staff.getProfileImage(),
                                 staff.getLastLogin().toString(),
                                 staff.getStatus().toString(),
-                                staff.getFacultyCode()
+                                staff.getFaculty().getCode()
                         )
                 );
                 buffer.append("\n");
