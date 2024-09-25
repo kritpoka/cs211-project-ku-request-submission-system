@@ -107,7 +107,7 @@ public class DepartmentsListController {
         selectedDepartment = null;
         DepartmentCodeTextField.setText("");
         DepartmentNameTextField.setText("");
-        FacultyListComboBox.getSelectionModel().clearSelection();
+        FacultyListComboBox.getSelectionModel().selectFirst();
     }
 
     private void onTextFieldChanged() {
@@ -160,11 +160,6 @@ public class DepartmentsListController {
                 FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
                 return;
             }
-        }
-
-        if (!code.equals(selectedDepartment.getCode())) {
-            userList.setNewDepartmentCodeByDepartmentCode(code, selectedDepartment.getCode());
-            userList.saveAll();
         }
 
         departmentList.setDepartmentByCode(

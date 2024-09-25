@@ -15,6 +15,8 @@ import ku.cs.services.FXRouter;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 
+import java.io.IOException;
+
 public class LoginController {
     @FXML private TextField usernameTextField;
     @FXML private PasswordField passwordTextField;
@@ -104,5 +106,10 @@ public class LoginController {
                 }),
                 new KeyFrame(Duration.seconds(0.5), ignored -> onStopQuerying())
         ).playFromStart();
+    }
+
+    @FXML
+    private void onClickRegister() throws IOException {
+        FXRouter.goTo("register");
     }
 }

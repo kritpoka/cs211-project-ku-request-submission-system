@@ -25,8 +25,9 @@ public class StudentList {
         return students;
     }
 
-    public void add(Student student) {
+    public void addNewStudent(Student student) {
         students.add(student);
+        save();
     }
 
     public Student findStudentById(String id) {

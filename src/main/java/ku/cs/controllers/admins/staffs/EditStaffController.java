@@ -48,12 +48,13 @@ public class EditStaffController {
         userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
-
         user = (User) userList.findByUsername((String)FXRouter.getData());
+
+        String initFacultyCode = ((Staff)user).getFaculty().getCode();
 
         // inits
         setFacultyListComboBoxData();
-        setDepartmentListComboBoxData(((Staff)user).getFacultyCode());
+        setDepartmentListComboBoxData(initFacultyCode);
         setUserInfo();
 
         // listeners
@@ -79,15 +80,11 @@ public class EditStaffController {
         UsernameTextField.setText(user.getUsername());
 
         Staff staff = (Staff) user;
-        Faculty faculty = facultyList.findFacultyByCode(staff.getFacultyCode());
-        Department department = departmentList.findDepartmentByCode(staff.getDepartmentCode());
-
-        AdvisorCodeTextField.setDisable(true);
 
         if (user.isRole(Role.FACULTY_STAFF))
         {
             DepartmentListComboBox.setDisable(true);
-            FacultyListComboBox.getSelectionModel().select(faculty);
+            FacultyListComboBox.getSelectionModel().select(staff.getFaculty());
         }
         else
         {
@@ -97,8 +94,8 @@ public class EditStaffController {
                 AdvisorCodeTextField.setText(((Advisor)user).getAdvisorCode());
             }
 
-            FacultyListComboBox.getSelectionModel().select(faculty);
-            DepartmentListComboBox.getSelectionModel().select(department);
+            FacultyListComboBox.getSelectionModel().select(staff.getFaculty());
+            DepartmentListComboBox.getSelectionModel().select(staff.getDepartment());
         }
     }
 
@@ -119,9 +116,12 @@ public class EditStaffController {
         DepartmentListComboBox.getItems().clear();
         DepartmentListComboBox.setConverter(new DepartmentConverter());
 
-        for (Department department : departmentList.getDepartments(facultyCode)) {
-            DepartmentListComboBox.getItems().add(department);
+        for (Department department : departmentList.getDepartments()) {
+            if (department.isFacultyCode(facultyCode))
+                DepartmentListComboBox.getItems().add(department);
         }
+
+        DepartmentListComboBox.getSelectionModel().selectFirst();
     }
 
     private void onFacultyListComboBoxChanged() {
@@ -206,10 +206,10 @@ public class EditStaffController {
             }
         }
 
-        userList.setUserFacultyCodeByUsername(faculty.getCode(), user.getUsername());
-        userList.setUserDepartmentCodeByUsername(department.getCode(), user.getUsername());
-        userList.saveAll();
+        ((Staff)user).setFaculty(faculty);
+        ((Staff)user).setDepartment(department);
 
+        userList.saveAll();
         setUserInfo();
         reloadUser();
 

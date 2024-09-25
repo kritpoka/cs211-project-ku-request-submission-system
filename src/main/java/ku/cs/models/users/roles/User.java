@@ -123,6 +123,8 @@ public class User {
         return this.getFullName().equals(fullName);
     }
 
+    public boolean isEmail(String email) { return email.equals(this.email); }
+
     public boolean comparePassword(String password) {
         return BCrypt.verifyer().verify(password.toCharArray(), this.password).verified;
     }

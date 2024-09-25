@@ -1,5 +1,9 @@
 package ku.cs.services.datasources.users;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.DepartmentList;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.services.Datasource;
 
@@ -14,6 +18,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
 
     @Override
     public ArrayList<Advisor> read() {
+        FacultyList facultyList = new FacultyList();
+        DepartmentList departmentList = new DepartmentList();
         ArrayList<Advisor> students = new ArrayList<>();
 
         try (BufferedReader buffer = this.readBuffer()) {
@@ -35,8 +41,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String advisorCode = data[8].trim();
-                String facultyCode = data[9].trim();
-                String departmentCode = data[10].trim();
+                Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
+                Department department = departmentList.findDepartmentByCode(data[10].trim());
 
                 students.add(
                         new Advisor(
@@ -49,8 +55,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 lastLogin,
                                 status,
                                 advisorCode,
-                                facultyCode,
-                                departmentCode
+                                faculty,
+                                department
                         )
                 );
             }
@@ -76,8 +82,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 advisor.getLastLogin().toString(),
                                 advisor.getStatus().toString(),
                                 advisor.getAdvisorCode(),
-                                advisor.getFacultyCode(),
-                                advisor.getDepartmentCode()
+                                advisor.getFaculty().getCode(),
+                                advisor.getDepartment().getCode()
                         )
                 );
                 buffer.append("\n");

@@ -135,7 +135,7 @@ public class UserListController {
     private void clearSelectedUserData() {
         FullNameLabel.setText("โปรดเลือกผู้ใช้งาน");
         ProfileImage.setImage(null);
-        SuspendComboBox.getSelectionModel().clearSelection();
+        SuspendComboBox.getSelectionModel().selectFirst();
     }
 
     private void initTableViewListener() {

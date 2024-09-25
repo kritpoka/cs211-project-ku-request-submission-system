@@ -45,28 +45,25 @@ public class UserList {
         adminList.save();
     }
 
-    public void addNewStudent(String email, String firstName, String lastName, String studentId, String facultyCode, String departmentCode){
-        Student student = new Student(
-                "",
-                "",
-                email,
-                firstName,
-                lastName,
-                "",
-                0L,
-                false,
-                studentId,
-                facultyCode,
-                departmentCode
-        );
-
-        studentList.add(student);
-        users.add((Object)student);
-    }
-
     public Object findByUsername(String username) {
         for (Object obj : users)
             if (((User)obj).isUsername(username))
+                return obj;
+
+        return null;
+    }
+
+    public Object findByEmail(String email) {
+        for (Object obj : users)
+            if (((User)obj).isEmail(email))
+                return obj;
+
+        return null;
+    }
+
+    public Object findByStudentId(String id) {
+        for (Object obj : users)
+            if (((User)obj).isEmail(id))
                 return obj;
 
         return null;
@@ -139,44 +136,5 @@ public class UserList {
         ((Advisor)user).setAdvisorCode(advisorCode);
 
         return true;
-    }
-
-    public void setUserFacultyCodeByUsername(String facultyCode, String username) {
-        User user = (User) findByUsername(username);
-
-        if (user == null)
-            return;
-
-        switch (user.getRole()) {
-            case DEPARTMENT_STAFF -> ((DepartmentStaff) user).setFacultyCode(facultyCode);
-            case FACULTY_STAFF -> ((FacultyStaff) user).setFacultyCode(facultyCode);
-            case ADVISOR -> ((Advisor) user).setFacultyCode(facultyCode);
-        }
-    }
-
-    public void setUserDepartmentCodeByUsername(String departmentCode, String username) {
-        User user = (User) findByUsername(username);
-
-        if (user == null)
-            return;
-
-        switch (user.getRole()) {
-            case DEPARTMENT_STAFF -> ((DepartmentStaff) user).setDepartmentCode(departmentCode);
-            case ADVISOR -> ((Advisor) user).setDepartmentCode(departmentCode);
-        }
-    }
-
-    public void setNewFacultyCodeByFacultyCode(String newFacultyCode, String facultyCode) {
-        for (Object obj : users)
-            if (obj instanceof Staff staff)
-                if (staff.isFacultyCode(facultyCode))
-                    staff.setFacultyCode(newFacultyCode);
-    }
-
-    public void setNewDepartmentCodeByDepartmentCode(String newDepartmentCode, String departmentCode) {
-        for (Object obj : users)
-            if (obj instanceof Staff staff)
-                if (staff.isDepartmentCode(departmentCode))
-                    staff.setDepartmentCode(newDepartmentCode);
     }
 }

@@ -87,22 +87,18 @@ public class StaffListController {
             return new SimpleStringProperty(data.getValue().getRoleLabel());
         });
         FacultyNameColumn.setCellValueFactory(data -> {
-            String facultyCode = ((Staff) data.getValue()).getFacultyCode();
+            Faculty faculty = ((Staff) data.getValue()).getFaculty();
 
-            if (facultyCode == null)
+            if (faculty == null)
                 return new SimpleStringProperty("-");
 
-            Faculty faculty = facultyList.findFacultyByCode(facultyCode);
-
-            return new SimpleStringProperty(faculty != null ? ("คณะ" + faculty.getName()) : "-");
+            return new SimpleStringProperty("คณะ" + faculty.getName());
         });
         DepartmentNameColumn.setCellValueFactory(data -> {
-            String departmentCode = ((Staff) data.getValue()).getDepartmentCode();
+            Department department = ((Staff) data.getValue()).getDepartment();
 
-            if (departmentCode == null)
+            if (department == null)
                 return new SimpleStringProperty("-");
-
-            Department department = departmentList.findDepartmentByCode(departmentCode);
 
             return new SimpleStringProperty("ภาควิชา" + department.getName());
         });

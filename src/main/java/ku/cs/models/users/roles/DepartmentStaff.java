@@ -1,46 +1,47 @@
 package ku.cs.models.users.roles;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
 import ku.cs.models.users.types.Role;
 import ku.cs.models.users.types.Staff;
 
 public class DepartmentStaff extends User implements Staff {
-    private String facultyCode;
-    private String departmentCode;
+    private Faculty faculty;
+    private Department department;
 
-    public DepartmentStaff(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String facultyCode, String departmentCode) {
-        super(username, password, email, firstName, lastName, Role.DEPARTMENT_STAFF, profileImage, lastLogin, status);
-
-        this.facultyCode = facultyCode;
-        this.departmentCode = departmentCode;
+    public DepartmentStaff(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, Faculty faculty, Department department) {
+        super(username, password, email, firstName, lastName, Role.DEPARTMENT_STAFF,profileImage, lastLogin, status);
+        this.faculty = faculty;
+        this.department = department;
     }
 
     @Override
-    public String getFacultyCode() {
-        return facultyCode;
+    public Faculty getFaculty() {
+        return faculty;
     }
 
     @Override
-    public String getDepartmentCode() {
-        return departmentCode;
+    public Department getDepartment() {
+        return department;
     }
 
     @Override
-    public void setFacultyCode(String facultyCode) {
-        this.facultyCode = facultyCode;
+    public void setFaculty(Faculty faculty) {
+        this.faculty = faculty;
     }
 
     @Override
-    public void setDepartmentCode(String departmentCode) {
-        this.departmentCode = departmentCode;
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 
     @Override
-    public boolean isFacultyCode(String facultyCode) {
-        return this.facultyCode.equals(facultyCode);
+    public boolean isFaculty(Faculty faculty) {
+        return this.faculty.equals(faculty);
     }
 
     @Override
-    public boolean isDepartmentCode(String departmentCode) {
-        return this.departmentCode.equals(departmentCode);
+    public boolean isDepartment(Department department) {
+        return this.department.equals(department);
     }
 }
