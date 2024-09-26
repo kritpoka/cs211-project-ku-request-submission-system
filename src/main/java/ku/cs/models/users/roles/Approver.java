@@ -67,4 +67,16 @@ public class Approver {
     public boolean isId(String id) {
         return this.id.equals(id);
     }
+
+    public boolean isFullNameContain(String fullName){
+        return this.fullName.contains(fullName);
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
 }

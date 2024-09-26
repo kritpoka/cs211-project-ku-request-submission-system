@@ -36,7 +36,7 @@
                               <Pane>
                                  <children>
                                     <FontIcon iconLiteral="remixmz-search-2-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                    <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาชื่อภาควิชา..." />
+                                    <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาชื่อผู้อนุมัติ..." />
                                  </children>
                               </Pane>
                               <Button layoutX="849.0" layoutY="-1.0" mnemonicParsing="false" onAction="#onClickAddApprover" prefHeight="40.0" text="เพิ่มผู้อนุมัติ" textFill="WHITE">
@@ -144,7 +144,7 @@
                                                             <Font size="16.0" />
                                                          </font>
                                                       </Label>
-                                                      <ComboBox fx:id="FacultyListComboBox" prefHeight="40.0" prefWidth="320.0" promptText="ตำแหน่ง" />
+                                                      <ComboBox fx:id="RoleComboBox" prefHeight="40.0" prefWidth="320.0" promptText="ตำแหน่ง" />
                                                    </children>
                                                 </VBox>
                                                 <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickAddButton" prefHeight="45.0" styleClass="bg-primary" text="เพิ่มข้อมูล" textFill="WHITE">

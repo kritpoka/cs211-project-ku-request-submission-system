@@ -1,5 +1,8 @@
 package ku.cs.controllers.departments;
 
+import com.dustinredmond.fxalert.FXAlert;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
@@ -21,18 +24,20 @@ public class ApproverListController {
 
     @FXML private TextField FirstnameTextField;
     @FXML private TextField LastnameTextField;
-    @FXML private ComboBox<String> FacultyListComboBox;
+    @FXML private ComboBox<String> RoleComboBox;
 
-    private Approver approver;
+    private Approver selectedApprover;
     private ApproverList approverList;
-    private Staff user;
-    private UserList userList;
 
     @FXML
     void initialize() {
         approverList = new ApproverList();
-        userList = new UserList();
+
         setTableView();
+        clearSelectedApprover();
+
+        onTableViewSelected();
+        initTextFieldListener();
     }
 
     private void setTableView(){
@@ -44,10 +49,11 @@ public class ApproverListController {
 
         Table.getItems().clear();
 
-        for(Object obj : approverList.getApprovers()){
-            if(obj instanceof Approver){
-                Table.getItems().add((Approver)obj);
-            }
+        String keyword = SearchTextField.getText();
+
+        for(Approver obj : approverList.getApprovers()){
+            if(obj.isFullNameContain(keyword))
+                Table.getItems().add(obj);
         }
     }
 
@@ -62,9 +68,84 @@ public class ApproverListController {
         });
     }
 
+    private void initTextFieldListener(){
+        SearchTextField.textProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                reloadApproverList();
+                setTableView();
+            }
+        });
+    }
+
+    private void onTableViewSelected(){
+        Table.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Approver>() {
+            @Override
+            public void changed(ObservableValue<? extends Approver> observable, Approver oldValue, Approver newValue){
+                if(newValue == null){
+                    selectedApprover = null;
+                    clearSelectedApprover();
+                }else{
+                    selectedApprover = newValue;
+                    setSelectedApprover();
+                }
+            }
+        });
+    }
+
+    private void setSelectedApprover(){
+        Approver approver = approverList.findApproverByFullName(selectedApprover.getFullName());
+
+        FirstnameTextField.setText(approver.getFirstName());
+        LastnameTextField.setText(approver.getLastName());
+    }
+
+    private void clearSelectedApprover(){
+        selectedApprover = null;
+        FirstnameTextField.setText("");
+        LastnameTextField.setText("");
+        RoleComboBox.getSelectionModel().selectFirst();
+    }
+
     @FXML
     private void onClickAddButton(){
+        if(selectedApprover == null){
+            FXAlert.showWarning("โปรดเลือกผู้อนุมัติก่อนดำเนินการใด ๆ");
+            return;
+        }
 
+        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
+
+        if(!isConfirm){return;}
+
+        String firstName = FirstnameTextField.getText();
+        String lastName = LastnameTextField.getText();
+
+        if(firstName.isEmpty() || lastName.isEmpty()){
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        String fullName = firstName + " " + lastName;
+
+        boolean isFullNameChanged = !selectedApprover.getFullName().equals(fullName);
+
+        if(isFullNameChanged){
+            boolean isFullNameExist = approverList.findApproverByFullName(fullName) != null;
+            if(isFullNameExist){
+                FXAlert.showWarning("ชื่อผู้อนุมัติมีอยู่ในระบบแล้ว");
+                return;
+            }
+        }
+
+        selectedApprover.setFirstName(firstName);
+        selectedApprover.setLastName(lastName);
+
+        approverList.save();
+
+        reloadApproverList();
+        setTableView();
+        clearSelectedApprover();
     }
 
 }
