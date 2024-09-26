@@ -60,7 +60,7 @@ public class ApproverListDatasource extends Datasource<Approver> {
                                 approver.getLastName(),
                                 String.valueOf(approver.getRole().ordinal()),
                                 approver.getFaculty().getCode(),
-                                approver.getDepartment().getCode()
+                                approver.getDepartment() == null ? "null" : approver.getDepartment().getCode()
                         )
                 );
                 buffer.append("\n");

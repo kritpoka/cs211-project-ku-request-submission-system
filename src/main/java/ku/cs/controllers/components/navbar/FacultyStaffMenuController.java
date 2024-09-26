@@ -15,4 +15,9 @@ public class FacultyStaffMenuController {
     private void onClickManageFormList() throws IOException {
 //        FXRouter.goto("");
     }
+
+    @FXML
+    private void onClickApproverManagement() throws IOException {
+        FXRouter.goTo("faculty/approver-list");
+    }
 }
