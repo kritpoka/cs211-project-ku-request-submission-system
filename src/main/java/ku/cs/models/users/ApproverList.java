@@ -22,6 +22,10 @@ public class ApproverList {
         datasource.write(approvers);
     }
 
+    public void addNewApprover(Approver approver) {
+        approvers.add(approver);
+    }
+
     public Approver findApproverById(String id) {
         for (Approver approver : approvers) {
             if (approver.isId(id)) {

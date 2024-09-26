@@ -1,38 +1,32 @@
 package ku.cs.models.requests.forms;
 
+import ku.cs.models.requests.RequestApprover;
 import ku.cs.models.requests.enums.RequestDescription;
 import ku.cs.models.requests.enums.RequestStatus;
-import ku.cs.models.users.roles.Approver;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 
+import java.util.ArrayList;
+
 public class Request {
-    // common
     private String id;
     private RequestStatus status;
     private RequestDescription description;
     private String rejectReason;
 
-    // request data
     private Student student;
     private Integer academicYear;
     private String email;
     private String phoneNumber;
     private String reason;
+
     private Advisor advisor;
+    private ArrayList<RequestApprover> approvers;
 
-    private Approver facultyApprover;
-    private Approver departmentApprover;
-
-    private String facultyAttachFile;
-    private String departmentAttachFile;
-
-    private Long facultyApprovedAt;
-    private Long departmentApprovedAt;
     private Long createdAt;
     private Long updatedAt;
 
-    public Request(String id, RequestStatus status, RequestDescription description, String rejectReason, Student student, Integer academicYear, String email, String phoneNumber, String reason, Advisor advisor, Approver facultyApprover, Approver departmentApprover, String facultyAttachFile, String departmentAttachFile, Long facultyApprovedAt, Long departmentApprovedAt, Long createdAt, Long updatedAt) {
+    public Request(String id, RequestStatus status, RequestDescription description, String rejectReason, Student student, Integer academicYear, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, Long createdAt, Long updatedAt) {
         this.id = id;
         this.status = status;
         this.description = description;
@@ -43,12 +37,7 @@ public class Request {
         this.phoneNumber = phoneNumber;
         this.reason = reason;
         this.advisor = advisor;
-        this.facultyApprover = facultyApprover;
-        this.departmentApprover = departmentApprover;
-        this.facultyAttachFile = facultyAttachFile;
-        this.departmentAttachFile = departmentAttachFile;
-        this.facultyApprovedAt = facultyApprovedAt;
-        this.departmentApprovedAt = departmentApprovedAt;
+        this.approvers = approvers;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -115,28 +104,8 @@ public class Request {
         return advisor;
     }
 
-    public Approver getFacultyApprover() {
-        return facultyApprover;
-    }
-
-    public Approver getDepartmentApprover() {
-        return departmentApprover;
-    }
-
-    public String getFacultyAttachFile() {
-        return facultyAttachFile;
-    }
-
-    public String getDepartmentAttachFile() {
-        return departmentAttachFile;
-    }
-
-    public Long getFacultyApprovedAt() {
-        return facultyApprovedAt;
-    }
-
-    public Long getDepartmentApprovedAt() {
-        return departmentApprovedAt;
+    public ArrayList<RequestApprover> getApprovers() {
+        return approvers;
     }
 
     public Long getCreatedAt() {
