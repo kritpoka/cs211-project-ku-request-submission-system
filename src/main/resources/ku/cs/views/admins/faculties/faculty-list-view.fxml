@@ -38,7 +38,7 @@
                                     <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาชื่อคณะ..." />
                                  </children>
                               </Pane>
-                              <Button layoutX="868.0" mnemonicParsing="false" onAction="#onClickShowAddFacultyModal" prefHeight="40.0" text="เพิ่มคณะ" textFill="WHITE">
+                              <Button layoutX="824.0" layoutY="-4.0" mnemonicParsing="false" onAction="#onClickShowAddFacultyModal" prefHeight="40.0" text="เพิ่มคณะ" textFill="WHITE">
                                  <graphic>
                                     <FontIcon iconColor="WHITE" iconLiteral="remixal-add-line" iconSize="18" text="" />
                                  </graphic>
@@ -49,11 +49,11 @@
                               </Button>
                            </children>
                         </Pane>
-                        <HBox spacing="30.0">
+                        <HBox prefHeight="535.0" prefWidth="799.0" spacing="30.0">
                            <children>
                               <TableView fx:id="Table" focusTraversable="false" prefHeight="535.0" stylesheets="@../../../styles/components/table.css">
                                  <columns>
-                                    <TableColumn fx:id="FacultyCodesColumn" minWidth="120.0" prefWidth="-1.0" resizable="false">
+                                    <TableColumn fx:id="FacultyCodesColumn" minWidth="140.0" prefWidth="-1.0" resizable="false">
                                        <graphic>
                                           <Label styleClass="font-medium" text="รหัสคณะ">
                                              <graphic>
@@ -62,7 +62,7 @@
                                           </Label>
                                        </graphic>
                                     </TableColumn>
-                                    <TableColumn fx:id="FacultyNamesColumn" minWidth="160.0" prefWidth="-1.0" resizable="false">
+                                    <TableColumn fx:id="FacultyNamesColumn" minWidth="200.0" prefWidth="-1.0" resizable="false">
                                        <graphic>
                                           <Label styleClass="font-medium" text="ชื่อคณะ">
                                              <graphic>
@@ -71,20 +71,11 @@
                                           </Label>
                                        </graphic>
                                     </TableColumn>
-                                    <TableColumn fx:id="DepartmentAmountsColumn" minWidth="140.0" prefWidth="-1.0" resizable="false">
+                                    <TableColumn fx:id="DepartmentAmountsColumn" minWidth="160.0" prefWidth="-1.0" resizable="false">
                                        <graphic>
                                           <Label styleClass="font-medium" text="จำนวนภาควิชา">
                                              <graphic>
                                                 <FontIcon iconLiteral="remixal-briefcase-4-line" iconSize="18" />
-                                             </graphic>
-                                          </Label>
-                                       </graphic>
-                                    </TableColumn>
-                                    <TableColumn fx:id="MoresColumn" minWidth="120.0" prefWidth="-1.0" resizable="false" sortType="DESCENDING">
-                                       <graphic>
-                                          <Label styleClass="font-medium" text="เพิ่มเติม">
-                                             <graphic>
-                                                <FontIcon iconLiteral="remixal-link-m" iconSize="18" />
                                              </graphic>
                                           </Label>
                                        </graphic>

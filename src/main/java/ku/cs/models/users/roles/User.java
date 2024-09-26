@@ -128,13 +128,4 @@ public class User {
     public boolean comparePassword(String password) {
         return BCrypt.verifyer().verify(password.toCharArray(), this.password).verified;
     }
-
-    public boolean changePassword(String oldPassword, String newPassword) {
-        if (this.comparePassword(oldPassword))
-            return false;
-
-        this.setPassword(newPassword);
-
-        return true;
-    }
 }
