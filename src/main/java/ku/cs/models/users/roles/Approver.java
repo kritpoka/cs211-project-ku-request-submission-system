@@ -36,6 +36,10 @@ public class Approver {
         return lastName;
     }
 
+    public String getFullName() {
+        return firstName + " " + lastName;
+    }
+
     public ApproverRole getRole() {
         return role;
     }
@@ -60,8 +64,16 @@ public class Approver {
         return department;
     }
 
-    public String getFullName(){
-        return firstName + " " + lastName;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+
+    public void setRole(ApproverRole role) {
+        this.role = role;
     }
 
     public boolean isId(String id) {
@@ -71,12 +83,15 @@ public class Approver {
     public boolean isFullNameContain(String fullName){
         return this.fullName.contains(fullName);
     }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public boolean isFirstName(String firstName) {
+        return this.firstName.equals(firstName);
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public boolean isLastName(String lastName) {
+        return this.lastName.equals(lastName);
+    }
+
+    public boolean isFullNameContains(String fullName) {
+        return this.firstName.contains(fullName) || this.lastName.contains(fullName);
     }
 }

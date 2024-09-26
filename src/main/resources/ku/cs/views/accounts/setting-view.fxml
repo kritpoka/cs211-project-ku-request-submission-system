@@ -4,6 +4,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.accounts.AccountSettingController">
@@ -15,9 +16,14 @@
          <center>
             <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="445.0" layoutY="357.0" styleClass="font-semibold" text="ตั้งค่าบัญชี">
+                  <VBox layoutX="155.0" layoutY="121.0" spacing="20.0">
+                     <children>
+                        <fx:include source="../../components/settings/change-password-view.fxml" />
+                     </children>
+                  </VBox>
+                  <Label layoutX="155.0" layoutY="50.0" styleClass="font-semibold" text="ตั้งค่าบัญชี">
                      <font>
-                        <Font size="30.0" />
+                        <Font size="26.0" />
                      </font>
                   </Label>
                </children>
