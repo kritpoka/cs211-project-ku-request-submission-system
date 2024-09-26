@@ -3,6 +3,7 @@ package ku.cs.models.users.roles;
 import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.users.enums.ApproverRole;
+import ku.cs.services.Utils;
 
 public class Approver {
     private String id;

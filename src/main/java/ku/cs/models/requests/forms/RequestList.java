@@ -1,21 +1,16 @@
-package ku.cs.models.requests;
+package ku.cs.models.requests.forms;
 
 import java.util.ArrayList;
 
 public class RequestList {
     private ArrayList<Object> requests;
-    private PostponeTuitionList postponeTuitionList;
 
     public RequestList() {
-        postponeTuitionList = new PostponeTuitionList();
-
-        requests = new ArrayList<>(){{
-            addAll(postponeTuitionList.getPostponeTuitions());
-        }};
+        //todos
     }
 
     public void saveAll(){
-        postponeTuitionList.save();
+        //postponeTuitionList.save();
     }
 
     public ArrayList<Object> getRequests() {
