@@ -61,11 +61,11 @@ public class RequestListController {
 
         RequestListTableView.getItems().clear();
 
-        for (Object obj : requestList.getRequests()) {
-            Request request = (Request) obj;
-
-            RequestListTableView.getItems().add(request);
-        }
+//        for (Object obj : requestList.getRequests()) {
+//            Request request = (Request) obj;
+//
+//            RequestListTableView.getItems().add(request);
+//        }
     }
 
     @FXML

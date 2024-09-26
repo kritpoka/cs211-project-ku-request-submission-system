@@ -42,6 +42,7 @@ public class MainApplication extends Application {
         FXRouter.when("department/request-detail", viewPath + "departments/request-detail-view.fxml");
         FXRouter.when("department/student-detail", viewPath + "departments/student-detail-view.fxml");
         FXRouter.when("department/student-add", viewPath + "departments/student-add-view.fxml");
+        FXRouter.when("department/approver-list", viewPath + "departments/approver-list-view.fxml");
 
         //faculty
         FXRouter.when("faculty/request-list", viewPath + "faculties/request-list-view.fxml");

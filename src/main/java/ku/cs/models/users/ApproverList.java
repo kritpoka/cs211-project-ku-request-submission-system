@@ -24,6 +24,7 @@ public class ApproverList {
 
     public void addNewApprover(Approver approver) {
         approvers.add(approver);
+        save();
     }
 
     public Approver findApproverById(String id) {
@@ -33,6 +34,15 @@ public class ApproverList {
             }
         }
 
+        return null;
+    }
+
+    public Approver findApproverByFullName(String fullName) {
+        for (Approver approver : approvers) {
+            if (approver.getFullName().equals(fullName)) {
+                return approver;
+            }
+        }
         return null;
     }
 
@@ -58,5 +68,9 @@ public class ApproverList {
         }
 
         return list;
+    }
+
+    public ArrayList<Approver> getApprovers() {
+        return approvers;
     }
 }

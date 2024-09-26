@@ -12,6 +12,7 @@ public class Approver {
     private ApproverRole role;
     private Faculty faculty;
     private Department department;
+    private String fullName;
 
     public Approver(String id, String firstName, String lastName, ApproverRole role, Faculty faculty, Department department) {
         this.id = id;
@@ -20,6 +21,7 @@ public class Approver {
         this.role = role;
         this.faculty = faculty;
         this.department = department;
+        this.fullName = firstName + " " + lastName;
     }
 
     public String getId() {
@@ -56,6 +58,10 @@ public class Approver {
 
     public Department getDepartment() {
         return department;
+    }
+
+    public String getFullName(){
+        return firstName + " " + lastName;
     }
 
     public boolean isId(String id) {
