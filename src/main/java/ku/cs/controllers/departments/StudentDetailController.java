@@ -3,8 +3,6 @@ package ku.cs.controllers.departments;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import ku.cs.models.faculties.DepartmentList;
-import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
@@ -22,15 +20,11 @@ public class StudentDetailController {
     @FXML Label StudentIdErrorLabel;
 
     private UserList userList;
-    private FacultyList facultyList;
-    private DepartmentList departmentList;
     private Student student;
 
     @FXML
     public void initialize(){
         userList = new UserList();
-        facultyList = new FacultyList();
-        departmentList = new DepartmentList();
 
         String studentEmail = (String) FXRouter.getData();
         student = (Student)userList.findByEmail(studentEmail);
@@ -99,8 +93,6 @@ public class StudentDetailController {
             student.setLastName(lastName);
             student.setEmail(email);
             student.setStudentId(id);
-            student.setFaculty(facultyList.findFacultyByCode("D"));
-            student.setDepartment(departmentList.findDepartmentByCode("D14"));
 
             userList.saveAll();
 

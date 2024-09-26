@@ -63,8 +63,9 @@ public class UserList {
 
     public Object findByStudentId(String id) {
         for (Object obj : users)
-            if (((User)obj).isEmail(id))
-                return obj;
+            if(obj instanceof Student)
+                if (((Student)obj).isId(id))
+                    return obj;
 
         return null;
     }

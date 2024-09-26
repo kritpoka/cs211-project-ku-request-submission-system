@@ -98,7 +98,7 @@ public class RegisterController {
         clearErrorLabel();
 
         if(!validate(firstName, lastName, studentId, email, username, password, confirmPassword)){
-            student = (Student)userList.findByEmail(email);
+            student = (Student)userList.findByStudentId(studentId);
 
             if(student == null){
                 FXAlert.showError("Student not found");

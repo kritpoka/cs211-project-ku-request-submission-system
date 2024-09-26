@@ -10,10 +10,12 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
+import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
+import ku.cs.services.Modal;
 import ku.cs.services.Utils;
 import ku.cs.services.datasources.users.StudentListDatasource;
 
@@ -61,8 +63,6 @@ public class StudentListController {
         });
     }
 
-
-
     private void setTableView(){
         ProfileImage.setCellValueFactory(data -> {
             ImageView imageView = new ImageView();
@@ -79,7 +79,7 @@ public class StudentListController {
         studentId.setCellValueFactory(new PropertyValueFactory<Student, String>("studentId"));
         name.setCellValueFactory(new PropertyValueFactory<Student, String>("fullName"));
         email.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
-        department.setCellValueFactory(new PropertyValueFactory<Student, String>("departmentCode"));
+        department.setCellValueFactory(new PropertyValueFactory<Student, String>("department"));
 //        advisor.setCellValueFactory(new PropertyValueFactory<Student, String>("advisor"));
 
         studentListTableView.getItems().clear();
@@ -110,7 +110,13 @@ public class StudentListController {
 
     @FXML
     private void onClickAddStudent() throws IOException {
-        FXRouter.goTo("department/student-add");
+//        FXRouter.goTo("department/student-add");
+        Modal.create("/ku/cs/views/departments/student-add-view.fxml");
+        Modal.getStage().setOnHiding(e -> {
+            reloadUserList();
+            setTableView();
+        });
+
     }
 }
 
