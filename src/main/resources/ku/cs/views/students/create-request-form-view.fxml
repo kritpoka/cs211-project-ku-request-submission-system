@@ -27,9 +27,9 @@
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <Pane layoutX="169.0" layoutY="92.0" prefHeight="567.0" prefWidth="758.0" styleClass="card">
+                  <Pane layoutX="169.0" layoutY="92.0" prefHeight="575.0" prefWidth="760.0" styleClass="card">
                      <children>
-                        <Label layoutX="7.0" layoutY="7.0" styleClass="font-medium" text="requestTypeLable" textFill="#717171">
+                        <Label fx:id="requestTypeLable" layoutX="10.0" styleClass="font-medium" text="requestTypeLable" textFill="#717171">
                            <font>
                               <Font size="20.0" />
                            </font>
@@ -42,7 +42,7 @@
                                  </font>
                               </Label>
                               <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
-                              <TextField layoutY="20.0" prefHeight="40.0" promptText="ชื่อจริง" />
+                              <TextField fx:id="firstNameTextField" layoutY="20.0" prefHeight="40.0" promptText="ชื่อจริง" />
                            </children>
                         </Pane>
                         <Pane layoutX="258.0" layoutY="60.0" prefHeight="62.0" prefWidth="226.0">
@@ -53,7 +53,7 @@
                                  </font>
                               </Label>
                               <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
-                              <TextField layoutY="20.0" prefHeight="40.0" promptText="นามสกุล" />
+                              <TextField fx:id="lastNameTextField" layoutY="20.0" prefHeight="40.0" promptText="นามสกุล" />
                            </children>
                         </Pane>
                         <Pane layoutX="7.0" layoutY="154.0" prefHeight="62.0" prefWidth="480.0">
@@ -64,7 +64,7 @@
                                  </font>
                               </Label>
                               <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
-                              <TextField layoutY="22.0" prefHeight="40.0" prefWidth="480.0" promptText="รหัสนิสิต" />
+                              <TextField fx:id="studentIdTextField" layoutY="22.0" prefHeight="40.0" prefWidth="480.0" promptText="รหัสนิสิต" />
                            </children>
                         </Pane>
                         <Pane layoutX="520.0" layoutY="60.0" prefHeight="62.0" prefWidth="226.0">
@@ -75,7 +75,7 @@
                                  </font>
                               </Label>
                               <FontIcon iconLiteral="remixal-archive-drawer-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
-                              <ComboBox layoutY="22.0" prefHeight="40.0" prefWidth="225.0" />
+                              <ComboBox layoutY="22.0" prefHeight="40.0" prefWidth="220.0" />
                            </children>
                         </Pane>
                         <Pane layoutX="520.0" layoutY="154.0" prefHeight="62.0" prefWidth="226.0">
@@ -86,7 +86,7 @@
                                  </font>
                               </Label>
                               <FontIcon iconLiteral="remixmz-phone-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
-                              <TextField layoutY="20.0" prefHeight="40.0" prefWidth="225.0" promptText="เบอร์โทรศัพท์" />
+                              <TextField fx:id="numberTextField" layoutY="20.0" prefHeight="40.0" prefWidth="225.0" promptText="เบอร์โทรศัพท์" />
                            </children>
                         </Pane>
                         <Pane layoutX="7.0" layoutY="253.0" prefHeight="62.0" prefWidth="480.0">
@@ -96,7 +96,7 @@
                                     <Font size="16.0" />
                                  </font>
                               </Label>
-                              <ComboBox layoutY="22.0" prefHeight="39.0" prefWidth="479.0" />
+                              <ComboBox fx:id="FacultyComboBox" layoutY="22.0" prefHeight="39.0" prefWidth="479.0" />
                            </children>
                         </Pane>
                         <Pane layoutX="520.0" layoutY="253.0" prefHeight="62.0" prefWidth="226.0">
@@ -126,34 +126,78 @@
                                     <Font size="16.0" />
                                  </font>
                               </Label>
-                              <TextField layoutY="20.0" prefHeight="40.0" prefWidth="225.0" promptText="อีเมลล์" />
+                              <TextField fx:id="emailTextField" layoutY="20.0" prefHeight="40.0" prefWidth="225.0" promptText="อีเมลล์" />
                               <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
                            </children>
                         </Pane>
                         <Pane layoutX="7.0" layoutY="422.0" prefHeight="140.0" prefWidth="747.0">
                            <children>
-                              <Label layoutY="-13.0" styleClass="font-bold" text="Reason">
+                              <Label fx:id="ReasonLabel" layoutY="-10.0" styleClass="font-bold" text="Reason">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
                               </Label>
-                              <TextField alignment="TOP_LEFT" layoutY="22.0" prefHeight="118.0" prefWidth="740.0" promptText="เหตุผล" />
+                              <TextField fx:id="reasonTextField" alignment="TOP_LEFT" layoutY="20.0" prefHeight="120.0" prefWidth="740.0" promptText="เหตุผล" />
+                           </children>
+                        </Pane>
+                        <Pane fx:id="TermPane" layoutX="7.0" layoutY="420.0" prefHeight="62.0" prefWidth="480.0">
+                           <children>
+                              <Label fx:id="Termlabel" layoutY="-10.0" styleClass="font-bold" text="Term">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                              <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
+                              <TextField fx:id="TermTextfield" layoutY="22.0" prefHeight="40.0" prefWidth="480.0" promptText="ภาคเรียน" />
+                           </children>
+                        </Pane>
+                        <Pane fx:id="YearPane" layoutX="520.0" layoutY="420.0" prefHeight="62.0" prefWidth="226.0">
+                           <children>
+                              <Label fx:id="YearLabel" layoutY="-13.0" styleClass="font-bold" text="Year">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="YearTextField" layoutY="20.0" prefHeight="40.0" prefWidth="225.0" promptText="ปีการศึกษา" />
+                              <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
+                           </children>
+                        </Pane>
+                        <Pane fx:id="AddressPane" layoutX="7.0" layoutY="420.0" prefHeight="62.0" prefWidth="480.0">
+                           <children>
+                              <Label fx:id="Termlabel1" layoutY="-10.0" styleClass="font-bold" text="Address">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                              <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
+                              <TextField fx:id="AddressTextField" layoutY="22.0" prefHeight="40.0" prefWidth="480.0" promptText="ที่อยู่" />
+                           </children>
+                        </Pane>
+                        <Pane fx:id="SemPane" layoutX="520.0" layoutY="420.0" prefHeight="62.0" prefWidth="226.0">
+                           <children>
+                              <Label fx:id="YearLabel1" layoutY="-13.0" styleClass="font-bold" text="Num Of Semesters">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                              </Label>
+                              <TextField fx:id="SemTextField" layoutY="20.0" prefHeight="40.0" prefWidth="225.0" promptText="จำนวนภาคที่จะพัก" />
+                              <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="50.0" />
                            </children>
                         </Pane>
                      </children>
                   </Pane>
-                  <Button layoutX="815.0" layoutY="682.0" mnemonicParsing="false" styleClass="bg-primary" text="สร้างคำร้อง" textFill="WHITE" />
-                  <Button layoutX="622.0" layoutY="681.0" mnemonicParsing="false" text="ลบข้อมูลทั้งหมด">
+                  <Button fx:id="createRequestButton" layoutX="815.0" layoutY="682.0" mnemonicParsing="false" onAction="#onClickAddRequest" styleClass="bg-primary" text="สร้างคำร้อง" textFill="WHITE" />
+                  <Button fx:id="clearFormButton" layoutX="622.0" layoutY="681.0" mnemonicParsing="false" onAction="#onClickClear" text="ลบข้อมูลทั้งหมด">
                      <styleClass>
                         <String fx:value="bg-white" />
                         <String fx:value="button-danger-outline" />
                      </styleClass>
                   </Button>
-                  <MenuButton layoutX="768.0" layoutY="48.0" mnemonicParsing="false" styleClass="font-bold" text="ประเภทคำร้อง" textFill="WHITE">
+                  <MenuButton fx:id="RequestSelectionMenu" layoutX="768.0" layoutY="48.0" mnemonicParsing="false" onAction="#handleMenuAction" styleClass="font-bold" text="ประเภทคำร้อง" textFill="WHITE">
                     <items>
-                      <MenuItem mnemonicParsing="false" text="ลงทะเบียนเรียนล่าช้า" />
-                      <MenuItem mnemonicParsing="false" text="ลาพักการศึกษา" />
-                        <MenuItem mnemonicParsing="false" text="ผ่อนผันค่าธรรมเนียมการศึกษา" />
+                      <MenuItem mnemonicParsing="false" onAction="#handleMenuAction" text="ลงทะเบียนเรียนล่าช้า" />
+                      <MenuItem mnemonicParsing="false" onAction="#handleMenuAction" text="ลาพักการศึกษา" />
+                        <MenuItem mnemonicParsing="false" onAction="#handleMenuAction" text="ผ่อนผันค่าธรรมเนียมการศึกษา" />
                     </items>
                   </MenuButton>
                </children>

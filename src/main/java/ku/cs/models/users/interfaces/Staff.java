@@ -1,4 +1,4 @@
-package ku.cs.models.users.types;
+package ku.cs.models.users.interfaces;
 
 
 import ku.cs.models.faculties.Department;

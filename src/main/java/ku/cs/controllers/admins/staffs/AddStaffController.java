@@ -16,11 +16,10 @@ import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.DepartmentStaffList;
 import ku.cs.models.users.FacultyStaffList;
-import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.DepartmentStaff;
 import ku.cs.models.users.roles.FacultyStaff;
-import ku.cs.models.users.types.Role;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
 import ku.cs.services.converters.DepartmentConverter;
@@ -45,11 +44,11 @@ public class AddStaffController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
 
-    HashMap<String, Role> roles = new LinkedHashMap<>() {
+    HashMap<String, UserRole> roles = new LinkedHashMap<>() {
         {
-            put(Utils.getRoleLabel(Role.ADVISOR), Role.ADVISOR);
-            put(Utils.getRoleLabel(Role.DEPARTMENT_STAFF), Role.DEPARTMENT_STAFF);
-            put(Utils.getRoleLabel(Role.FACULTY_STAFF), Role.FACULTY_STAFF);
+            put(Utils.getRoleLabel(UserRole.ADVISOR), UserRole.ADVISOR);
+            put(Utils.getRoleLabel(UserRole.DEPARTMENT_STAFF), UserRole.DEPARTMENT_STAFF);
+            put(Utils.getRoleLabel(UserRole.FACULTY_STAFF), UserRole.FACULTY_STAFF);
         }
     };
 
@@ -86,16 +85,16 @@ public class AddStaffController {
         RoleListComboBox.valueProperty().addListener(new ChangeListener<String>() {
             @Override
             public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
-                Role role = roles.get(newValue);
+                UserRole userRole = roles.get(newValue);
 
                 AdvisorCodeTextField.clear();
                 AdvisorCodeTextField.setDisable(true);
                 DepartmentListComboBox.setDisable(true);
 
-                if (role == Role.ADVISOR) {
+                if (userRole == UserRole.ADVISOR) {
                     AdvisorCodeTextField.setDisable(false);
                     DepartmentListComboBox.setDisable(false);
-                } else if (role == Role.FACULTY_STAFF)
+                } else if (userRole == UserRole.FACULTY_STAFF)
                     DepartmentListComboBox.getSelectionModel().selectFirst();
                 else
                     DepartmentListComboBox.setDisable(false);
@@ -150,7 +149,7 @@ public class AddStaffController {
     @FXML
     private void onClickConfirm() {
         // inputs
-        Role role = roles.get(RoleListComboBox.getSelectionModel().getSelectedItem());
+        UserRole userRole = roles.get(RoleListComboBox.getSelectionModel().getSelectedItem());
         String firstName = FirstNameTextField.getText().trim();
         String lastName = LastNameTextField.getText().trim();
         String username = UsernameTextField.getText().trim().toLowerCase();
@@ -170,12 +169,12 @@ public class AddStaffController {
             return;
         }
 
-        if (!role.equals(Role.FACULTY_STAFF) && department == null) {
+        if (!userRole.equals(UserRole.FACULTY_STAFF) && department == null) {
             FXAlert.showWarning("กรุณาเลือกภาควิชาที่ต้องการให้สังกัด");
             return;
         }
 
-        switch (role) {
+        switch (userRole) {
             case FACULTY_STAFF:
                 facultyStaffList.addNewFacultyStaff(
                         new FacultyStaff(

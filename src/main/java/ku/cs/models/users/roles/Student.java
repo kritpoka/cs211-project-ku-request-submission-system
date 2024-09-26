@@ -2,7 +2,7 @@ package ku.cs.models.users.roles;
 
 import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.Faculty;
-import ku.cs.models.users.types.Role;
+import ku.cs.models.users.enums.UserRole;
 
 public class Student extends User {
     private String studentId;
@@ -11,7 +11,7 @@ public class Student extends User {
     private Advisor advisor;
 
     public Student(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String studentId, Faculty faculty, Department department, Advisor advisor) {
-        super(username, password, email, firstName, lastName, Role.STUDENT, profileImage, lastLogin, status);
+        super(username, password, email, firstName, lastName, UserRole.STUDENT, profileImage, lastLogin, status);
         this.studentId = studentId;
         this.faculty = faculty;
         this.department = department;

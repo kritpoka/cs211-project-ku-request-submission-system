@@ -1,6 +1,6 @@
 package ku.cs.models.requests;
 
-import ku.cs.models.requests.types.LateRegistration;
+import ku.cs.models.requests.forms.LateRegistration;
 import ku.cs.services.datasources.requests.LateRegistrationListDatasource;
 
 import java.util.ArrayList;

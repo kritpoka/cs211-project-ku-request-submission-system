@@ -21,6 +21,14 @@ public class AdvisorList {
         datasource.write(advisors);
     }
 
+    public Advisor findAdvisorByCode(String code) {
+        for (Advisor advisor : advisors)
+            if (advisor.isAdvisorCode(code))
+                return advisor;
+
+        return null;
+    }
+
     public void addNewAdvisor(Advisor advisor) {
         advisors.add(advisor);
         save();

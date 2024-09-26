@@ -17,8 +17,8 @@ import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
-import ku.cs.models.users.types.Role;
-import ku.cs.models.users.types.Staff;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Staff;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
@@ -39,16 +39,16 @@ public class StaffListController {
     @FXML TableColumn<User, String> DepartmentNameColumn;
     @FXML TableColumn<User, String> AdvisorCodeColumn;
 
-    private final Map<String, Role> filters = new LinkedHashMap<>() {
+    private final Map<String, UserRole> filters = new LinkedHashMap<>() {
         {
             put("ทั้งหมด", null);
-            put("อาจารย์", Role.ADVISOR);
-            put("เจ้าหน้าที่ภาควิชา", Role.DEPARTMENT_STAFF);
-            put("เจ้าหน้าที่คณะ", Role.FACULTY_STAFF);
+            put("อาจารย์", UserRole.ADVISOR);
+            put("เจ้าหน้าที่ภาควิชา", UserRole.DEPARTMENT_STAFF);
+            put("เจ้าหน้าที่คณะ", UserRole.FACULTY_STAFF);
         }
     };
 
-    private Role selectedRoleFilter;
+    private UserRole selectedUserRoleFilter;
 
     private UserList userList;
     private FacultyList facultyList;
@@ -116,8 +116,8 @@ public class StaffListController {
         for (Object obj : userList.getUsers())  {
             User user = (User)obj;
 
-            if (user.isRole(Role.FACULTY_STAFF) || user.isRole(Role.DEPARTMENT_STAFF) || user.isRole(Role.ADVISOR))
-                if (user.isRole(selectedRoleFilter) && user.isUsernameContains(keyword))
+            if (user.isRole(UserRole.FACULTY_STAFF) || user.isRole(UserRole.DEPARTMENT_STAFF) || user.isRole(UserRole.ADVISOR))
+                if (user.isRole(selectedUserRoleFilter) && user.isUsernameContains(keyword))
                     Table.getItems().add(user);
         }
     }
@@ -154,7 +154,7 @@ public class StaffListController {
             public void handle(ActionEvent e) {
                 String role = ((MenuItem)e.getSource()).getText();
 
-                selectedRoleFilter = filters.get(role);
+                selectedUserRoleFilter = filters.get(role);
                 FilterMenuButton.setText(role);
 
                 reloadUserList();
@@ -162,7 +162,7 @@ public class StaffListController {
             }
         };
 
-        for (Map.Entry<String, Role> filter : filters.entrySet()) {
+        for (Map.Entry<String, UserRole> filter : filters.entrySet()) {
             MenuItem item = new MenuItem(filter.getKey());
 
             item.setOnAction(event);

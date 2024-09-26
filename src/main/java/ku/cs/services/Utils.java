@@ -1,12 +1,10 @@
 package ku.cs.services;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.ListCell;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import ku.cs.models.users.types.Role;
+import ku.cs.models.users.enums.UserRole;
 import org.apache.commons.lang3.RandomStringUtils;
 
 import java.io.File;
@@ -40,13 +38,13 @@ public class Utils {
         imageView.setImage(new Image(file.toURI().toString()));
     }
 
-    public static String getRoleLabel(Role role) {
-        return switch (role) {
-            case Role.STUDENT -> "นิสิต";
-            case Role.ADVISOR -> "อาจารย์";
-            case Role.DEPARTMENT_STAFF -> "เจ้าหน้าที่ภาควิชา";
-            case Role.FACULTY_STAFF -> "เจ้าหน้าที่คณะ";
-            case Role.ADMIN -> "ผู้ดูแลระบบ";
+    public static String getRoleLabel(UserRole userRole) {
+        return switch (userRole) {
+            case UserRole.STUDENT -> "นิสิต";
+            case UserRole.ADVISOR -> "อาจารย์";
+            case UserRole.DEPARTMENT_STAFF -> "เจ้าหน้าที่ภาควิชา";
+            case UserRole.FACULTY_STAFF -> "เจ้าหน้าที่คณะ";
+            case UserRole.ADMIN -> "ผู้ดูแลระบบ";
             default -> "ไม่สามารระบุได้";
         };
     }

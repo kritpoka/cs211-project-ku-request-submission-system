@@ -1,0 +1,63 @@
+package ku.cs.models.users.roles;
+
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.users.enums.ApproverRole;
+
+public class Approver {
+    private String id;
+    private String firstName;
+    private String lastName;
+    private ApproverRole role;
+    private Faculty faculty;
+    private Department department;
+
+    public Approver(String id, String firstName, String lastName, ApproverRole role, Faculty faculty, Department department) {
+        this.id = id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.role = role;
+        this.faculty = faculty;
+        this.department = department;
+    }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public ApproverRole getRole() {
+        return role;
+    }
+
+    public String getRoleLabel() {
+        return switch (this.getRole()) {
+            case DEAN -> "คณบดีคณะ" + faculty.getName();
+            case DEPUTY_DEAN -> "รองคณบดีคณะ" + faculty.getName();
+            case ACTING_DEAN -> "รักษาการณ์แทนคณบดี" + faculty.getName();
+            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา" + department.getName();
+            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา" + department.getName();
+            case ACTING_DEPARTMENT_HEAD -> "รักษาการณ์แทนหัวหน้าภาควิชา" + department.getName();
+            default -> "ไม่สามารถระบุได้";
+        };
+    }
+
+    public Faculty getFaculty() {
+        return faculty;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public boolean isId(String id) {
+        return this.id.equals(id);
+    }
+}

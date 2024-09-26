@@ -1,74 +1,72 @@
 package ku.cs.controllers.departments;
 
-import javafx.beans.value.ChangeListener;
-import javafx.beans.value.ObservableValue;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import ku.cs.models.departments.DepartmentRequest;
-import ku.cs.models.departments.DepartmentRequestList;
-import ku.cs.models.users.roles.Student;
+import ku.cs.models.requests.RequestList;
+import ku.cs.models.requests.forms.Request;
+import ku.cs.models.users.roles.User;
 import ku.cs.services.FXRouter;
+import ku.cs.services.Utils;
 
-import java.io.IOException;
 
 public class RequestListController {
-    private DepartmentRequestList departmentRequestList;
+    private RequestList requestList;
 
     @FXML
-    private TableView<DepartmentRequest> requestListTableView;
+    private TableView<Request> RequestListTableView;
 
     @FXML
-    private TableColumn<DepartmentRequest, String> studentId;
+    private TableColumn<Request, String> RequestId;
 
     @FXML
-    private TableColumn<DepartmentRequest, String> name;
+    private TableColumn<Request, String> RequestType;
 
     @FXML
-    private TableColumn<DepartmentRequest, String> requestType;
+    private TableColumn<Request, String> RequestStatus;
 
     @FXML
-    private TableColumn<DepartmentRequest, String> requestStatus;
+    private TableColumn<Request, String> RequestDescription;
 
     @FXML
-    private TableColumn<DepartmentRequest, String> advisor;
+    private TableColumn<Request, String> AdvisorName;
 
     @FXML
-    private TableColumn<DepartmentRequest, String> dateTime;
+    private TableColumn<Request, String> CreatedAt;
 
     @FXML
     void initialize() {
-        departmentRequestList = new DepartmentRequestList();
-        setTableView();
+        requestList = new RequestList();
 
-        requestListTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<DepartmentRequest>() {
-            @Override
-            public void changed(ObservableValue observable, DepartmentRequest oldValue, DepartmentRequest newValue){
-                if (newValue != null) {
-                    try {
-                        // FXRouter.goTo สามารถส่งข้อมูลไปยังหน้าที่ต้องการได้ โดยกำหนดเป็น parameter ที่สอง
-                        FXRouter.goTo("department/request-detail", newValue.getName());
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            }
-        });
+        setTableView();
     }
 
-    private void setTableView(){
-        studentId.setCellValueFactory(new PropertyValueFactory<DepartmentRequest, String>("studentId"));
-        name.setCellValueFactory(new PropertyValueFactory<DepartmentRequest, String>("name"));
-        requestType.setCellValueFactory(new PropertyValueFactory<DepartmentRequest, String>("requestType"));
-        requestStatus.setCellValueFactory(new PropertyValueFactory<DepartmentRequest, String>("requestStatus"));
-        advisor.setCellValueFactory(new PropertyValueFactory<DepartmentRequest, String>("advisor"));
-        dateTime.setCellValueFactory(new PropertyValueFactory<DepartmentRequest, String>("dateTime"));
+    private void setTableView() {
+        RequestId.setCellValueFactory(new PropertyValueFactory<Request, String>("id"));
+        RequestType.setCellValueFactory(data -> {
+            return new SimpleStringProperty("-");
+        });
+        RequestStatus.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data.getValue().getStatusLabel());
+        });
+        RequestDescription.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data.getValue().getDescriptionLabel());
+        });
+        AdvisorName.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data.getValue().getAdvisor().getFullName());
+        });
+        CreatedAt.setCellValueFactory(data -> {
+            return new SimpleStringProperty(Utils.getDateTimeFormatter(data.getValue().getCreatedAt()));
+        });
 
-        DepartmentRequestList departmentRequestList = new DepartmentRequestList();
+        RequestListTableView.getItems().clear();
 
-        for(DepartmentRequest request : departmentRequestList.getRequests()){
-            requestListTableView.getItems().add(request);
+        for (Object obj : requestList.getRequests()) {
+            Request request = (Request) obj;
+
+            RequestListTableView.getItems().add(request);
         }
     }
 

@@ -5,8 +5,7 @@ import java.util.Collections;
 import java.util.Comparator;
 
 import ku.cs.models.users.roles.*;
-import ku.cs.models.users.types.Role;
-import ku.cs.models.users.types.Staff;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Utils;
 
 
@@ -131,7 +130,7 @@ public class UserList {
     public boolean setUserAdvisorCodeByUsername(String advisorCode, String username) {
         User user = (User) findByUsername(username);
 
-        if (user == null || !user.isRole(Role.ADVISOR))
+        if (user == null || !user.isRole(UserRole.ADVISOR))
             return false;
 
         ((Advisor)user).setAdvisorCode(advisorCode);
