@@ -4,6 +4,7 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+import ku.cs.models.users.enums.ApproverRole;
 import ku.cs.models.users.enums.UserRole;
 import org.apache.commons.lang3.RandomStringUtils;
 
@@ -53,5 +54,16 @@ public class Utils {
         String characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@!#$%&";
 
         return RandomStringUtils.random(length, characters);
+    }
+
+    public static String getApproveRoleLabel(ApproverRole role) {
+        return switch (role) {
+            case DEAN -> "คณะบดี";
+            case DEPUTY_DEAN -> "รองคณะบดี";
+            case ACTING_DEAN -> "รักษาการแทนคณะบดี";
+            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา";
+            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา";
+            case ACTING_DEPARTMENT_HEAD -> "รักษาการแทนหัวหน้าภาควิชา";
+        };
     }
 }
