@@ -18,11 +18,6 @@ public class StudentAddController {
     @FXML private TextField StudentEmail;
     @FXML private TextField StudentId;
 
-    @FXML private Label FirstnameErrorLabel;
-    @FXML private Label LastnameErrorLabel;
-    @FXML private Label EmailErrorLabel;
-    @FXML private Label StudentIdErrorLabel;
-
     private UserList userList;
     private StudentList studentList;
     private DepartmentStaff user;
@@ -33,45 +28,11 @@ public class StudentAddController {
         userList = new UserList();
         studentList = new StudentList();
         user = (DepartmentStaff) userList.findByUsername(Credential.getUsername());
-        clearErrorLabel();
     }
 
     @FXML
     private void onClickBack() throws Exception{
         Modal.close();
-    }
-
-    private boolean validate(String firstname, String lastname, String email, String id){
-        boolean check = false;
-
-        if(firstname.isEmpty()){
-            FirstnameErrorLabel.setText("First Name is require");
-            check = true;
-        }
-
-        if(lastname.isEmpty()){
-            LastnameErrorLabel.setText("Last Name is require");
-            check = true;
-        }
-
-        if(email.isEmpty()){
-            EmailErrorLabel.setText("Email is require");
-            check = true;
-        }
-
-        if(id.isEmpty()){
-            StudentIdErrorLabel.setText("Student id is require");
-            check = true;
-        }
-
-        return check;
-    }
-
-    private void clearErrorLabel(){
-        FirstnameErrorLabel.setText("");
-        LastnameErrorLabel.setText("");
-        EmailErrorLabel.setText("");
-        StudentIdErrorLabel.setText("");
     }
 
     @FXML
@@ -81,32 +42,34 @@ public class StudentAddController {
         String email = StudentEmail.getText();
         String id = StudentId.getText();
 
-        clearErrorLabel();
-
-        if(!validate(firstName, lastName, email, id)){
-            for(Student obj : studentList.getStudents()){
-                if(obj.getStudentId().equals(id)){
-                    FXAlert.showWarning("Student with id " + id + " already exists");
-                    return;
-                }
-            }
-            studentList.addNewStudent(new Student(
-                    null,
-                    null,
-                    email,
-                    firstName,
-                    lastName,
-                    null,
-                    0L,
-                    true,
-                    id,
-                    user.getFaculty(),
-                    user.getDepartment(),
-                    null
-            ));
-
-            Modal.close();
+        if(firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || id.isEmpty()){
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
         }
+
+        for(Student obj : studentList.getStudents()){
+            if(obj.getStudentId().equals(id)){
+                FXAlert.showWarning("รหัสนิสิต " + id + " มีอยู่ในระบบแล้ว");
+                return;
+            }
+        }
+
+        studentList.addNewStudent(new Student(
+                null,
+                null,
+                email,
+                firstName,
+                lastName,
+                null,
+                0L,
+                true,
+                id,
+                user.getFaculty(),
+                user.getDepartment(),
+                null
+        ));
+
+        Modal.close();
     }
 
 }

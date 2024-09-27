@@ -5,6 +5,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
@@ -12,13 +14,6 @@ import ku.cs.services.FXRouter;
 import java.io.IOException;
 
 public class RegisterController {
-    @FXML Label FirstNameErrorLabel;
-    @FXML Label LastNameErrorLabel;
-    @FXML Label StudentIdErrorLabel;
-    @FXML Label EmailErrorLabel;
-    @FXML Label UsernameErrorLabel;
-    @FXML Label PasswordErrorLabel;
-
     @FXML TextField FirstName;
     @FXML TextField LastName;
     @FXML TextField Id;
@@ -33,56 +28,6 @@ public class RegisterController {
     @FXML
     public void initialize() {
         userList = new UserList();
-
-        clearErrorLabel();
-    }
-
-    private void clearErrorLabel(){
-        FirstNameErrorLabel.setText("");
-        LastNameErrorLabel.setText("");
-        StudentIdErrorLabel.setText("");
-        EmailErrorLabel.setText("");
-        UsernameErrorLabel.setText("");
-        PasswordErrorLabel.setText("");
-    }
-
-    private boolean validate(String firstName, String lastName, String studentId, String email, String username, String password, String confirmPassword){
-        boolean check = false;
-
-        if(firstName.isEmpty()){
-            FirstNameErrorLabel.setText("First name is required");
-            check = true;
-        }
-
-        if(lastName.isEmpty()){
-            LastNameErrorLabel.setText("Last name is required");
-            check = true;
-        }
-
-        if(studentId.isEmpty()){
-            StudentIdErrorLabel.setText("Student ID is required");
-            check = true;
-        }
-
-        if(email.isEmpty()){
-            EmailErrorLabel.setText("Email is required");
-            check = true;
-        }
-
-        if(username.isEmpty()){
-            UsernameErrorLabel.setText("Username is required");
-            check = true;
-        }
-
-        if(password.isEmpty() || confirmPassword.isEmpty()){
-            PasswordErrorLabel.setText("Password is required");
-            check = true;
-        }else if(!password.equals(confirmPassword)){
-            PasswordErrorLabel.setText("Passwords do not match");
-            check = true;
-        }
-
-        return check;
     }
 
     @FXML
@@ -95,13 +40,17 @@ public class RegisterController {
         String password = Password.getText();
         String confirmPassword = PasswordConfirm.getText();
 
-        clearErrorLabel();
 
-        if(!validate(firstName, lastName, studentId, email, username, password, confirmPassword)){
+        if(!(firstName.isEmpty() || lastName.isEmpty() || studentId.isEmpty() || email.isEmpty() || username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty())){
             student = (Student)userList.findByStudentId(studentId);
 
+            if(!password.equals(confirmPassword)){
+                FXAlert.showWarning("รหัสผ่านไม่ตรงกัน");
+                return;
+            }
+
             if(student == null){
-                FXAlert.showError("Student not found");
+                FXAlert.showError("ไม่พบนิสิตในระบบ");
                 return;
             }
 
@@ -115,6 +64,8 @@ public class RegisterController {
             userList.saveAll();
 
             FXRouter.goTo("login");
+        }else{
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
         }
     }
 

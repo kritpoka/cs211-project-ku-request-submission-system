@@ -60,7 +60,6 @@
                         <HBox spacing="10.0">
                            <children>
                               <Label styleClass="font-medium" text="Firstname" />
-                              <Label fx:id="FirstNameErrorLabel" styleClass="text-danger" text="FirstNameErrorLabel" />
                            </children>
                         </HBox>
                         <Pane>
@@ -76,7 +75,6 @@
                         <HBox spacing="10.0">
                            <children>
                               <Label styleClass="font-medium" text="Lastname" />
-                              <Label fx:id="LastNameErrorLabel" styleClass="text-danger" text="LastNameErrorLabel" />
                            </children>
                         </HBox>
                         <Pane>
@@ -94,7 +92,6 @@
                   <HBox spacing="10.0">
                      <children>
                         <Label styleClass="font-medium" text="Student ID" />
-                        <Label fx:id="StudentIdErrorLabel" styleClass="text-danger" text="StudentIdErrorLabel" />
                      </children>
                   </HBox>
                   <Pane>
@@ -110,7 +107,6 @@
                   <HBox spacing="10.0">
                      <children>
                         <Label styleClass="font-medium" text="Email" />
-                        <Label fx:id="EmailErrorLabel" styleClass="text-danger" text="EmailErrorLabel" />
                      </children>
                   </HBox>
                   <Pane>
@@ -126,7 +122,6 @@
                   <HBox spacing="10.0">
                      <children>
                         <Label styleClass="font-medium" text="Username" />
-                        <Label fx:id="UsernameErrorLabel" styleClass="text-danger" text="UsernameErrorLabel" />
                      </children>
                   </HBox>
                   <Pane>
@@ -144,7 +139,6 @@
                         <HBox spacing="10.0">
                            <children>
                               <Label styleClass="font-medium" text="Password" />
-                              <Label fx:id="PasswordErrorLabel" styleClass="text-danger" text="PasswordErrorLabel" />
                            </children>
                         </HBox>
                         <Pane>
