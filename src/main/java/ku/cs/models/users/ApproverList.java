@@ -38,8 +38,9 @@ public class ApproverList {
     }
 
     public Approver findApproverByFullName(String fullName) {
+        String[] data = fullName.split(" ");
         for (Approver approver : approvers) {
-            if (approver.isFirstName(fullName)) {
+            if (approver.isFirstName(data[0]) && approver.isLastName(data[1])) {
                 return approver;
             }
         }
