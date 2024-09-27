@@ -43,9 +43,26 @@ public class CreateRequestFormController {
         String reason = reasonTextField.getText();
         String email = emailTextField.getText();
 
+        if (studentId.isEmpty() || firstName.isEmpty() || lastName.isEmpty() || number.isEmpty() || reason.isEmpty() || email.isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("ข้อมูลไม่ครบ");
+            alert.setHeaderText(null);
+            alert.setContentText("กรุณากรอกข้อมูลให้ครบทุกช่อง");
+            alert.showAndWait();
+            return;
+        }
+
         String selectedRequestType = requestTypeLable.getText().replace("ประเภทคำร้อง : ", "").trim();
         String filePath = "";
-        //ถ้าไม่ใส่ไม่ครบ arelt
+        if (selectedRequestType.equals("-")) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("ประเภทคำร้องไม่ถูกต้อง");
+            alert.setHeaderText(null);
+            alert.setContentText("กรุณาเลือกประเภทคำร้องที่ถูกต้อง");
+            alert.showAndWait();
+            return;
+        }
+
         switch (selectedRequestType) {
             case "ลงทะเบียนเรียนล่าช้า":
                 filePath = "data/requests/late-registration-list.csv";
@@ -64,22 +81,48 @@ public class CreateRequestFormController {
                 alert.showAndWait();
                 return;
         }
+
+        if (selectedRequestType.equals("ผ่อนผันค่าธรรมเนียมการศึกษา")) {
+            String term = TermTextfield.getText();
+            String year = YearTextField.getText();
+            if (term.isEmpty() || year.isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("ข้อมูลไม่ครบ");
+                alert.setHeaderText(null);
+                alert.setContentText("กรุณากรอกข้อมูลเทอมและปีการศึกษาให้ครบ");
+                alert.showAndWait();
+                return;
+            }
+        } else if (selectedRequestType.equals("ลาพักการศึกษา")) {
+            String address = AddressTextField.getText();
+            String sem = SemTextField.getText();
+            if (address.isEmpty() || sem.isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("ข้อมูลไม่ครบ");
+                alert.setHeaderText(null);
+                alert.setContentText("กรุณากรอกข้อมูลที่อยู่และภาคการศึกษาให้ครบ");
+                alert.showAndWait();
+                return;
+            }
+        }
+
         // เขียนข้อมูลลงไฟล์ CSV
         try (FileWriter fileWriter = new FileWriter(filePath, true)) {
             if (selectedRequestType.equals("ผ่อนผันค่าธรรมเนียมการศึกษา")) {
                 String term = TermTextfield.getText();
                 String year = YearTextField.getText();
-                fileWriter.append(String.join(",", studentId, firstName, lastName, number, reason,term,year,email));
+                fileWriter.append(String.join(",", studentId, firstName, lastName, number, reason, term, year, email));
                 fileWriter.append("\n");
             } else if (selectedRequestType.equals("ลงทะเบียนเรียนล่าช้า")) {
-                fileWriter.append(String.join(",", studentId, firstName, lastName, number, reason,email));
+                fileWriter.append(String.join(",", studentId, firstName, lastName, number, reason, email));
                 fileWriter.append("\n");
             } else if (selectedRequestType.equals("ลาพักการศึกษา")) {
                 String address = AddressTextField.getText();
                 String sem = SemTextField.getText();
-                fileWriter.append(String.join(",", studentId, firstName, lastName, number, reason,address,sem,email));
+                fileWriter.append(String.join(",", studentId, firstName, lastName, number, reason, address, sem, email));
                 fileWriter.append("\n");
             }
+
             // แสดงข้อความยืนยัน
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("สำเร็จ");
@@ -97,6 +140,7 @@ public class CreateRequestFormController {
             alert.showAndWait();
         }
     }
+
 
     @FXML
     private void handleMenuAction(javafx.event.ActionEvent event) {
