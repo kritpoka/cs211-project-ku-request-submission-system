@@ -26,7 +26,7 @@
             <center>
                 <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                     <children>
-                        <VBox layoutX="100.0" layoutY="97.0" spacing="10.0">
+                        <VBox layoutX="100.0" layoutY="167.0" spacing="10.0" styleClass="card">
                             <children>
                         <HBox spacing="20.0">
                            <children>
@@ -82,22 +82,32 @@
                                             <children>
                                                 <VBox spacing="10.0">
                                                     <children>
-                                                        <Label styleClass="font-medium" text="Firstname" />
+                                          <HBox spacing="10.0">
+                                             <children>
+                                                              <Label styleClass="font-medium" text="Firstname" />
+                                                <Label fx:id="FirstNameErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="FirstNameErrorLabel" />
+                                             </children>
+                                          </HBox>
                                                         <Pane>
                                                             <children>
                                                                 <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                                <TextField prefHeight="40.0" promptText="ชื่อจริง" />
+                                                                <TextField fx:id="StudentFirstName" prefHeight="40.0" promptText="ชื่อจริง" />
                                                             </children>
                                                         </Pane>
                                                     </children>
                                                 </VBox>
                                                 <VBox spacing="10.0">
                                                     <children>
-                                                        <Label styleClass="font-medium" text="Lastname" />
+                                          <HBox spacing="10.0">
+                                             <children>
+                                                              <Label styleClass="font-medium" text="Lastname" />
+                                                <Label fx:id="LastNameErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="LastNameErrorLabel" />
+                                             </children>
+                                          </HBox>
                                                         <Pane>
                                                             <children>
                                                                 <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                                <TextField prefHeight="40.0" promptText="นามสกุล" />
+                                                                <TextField fx:id="StudentLastName" prefHeight="40.0" promptText="นามสกุล" />
                                                             </children>
                                                         </Pane>
                                                     </children>
@@ -106,11 +116,16 @@
                                         </HBox>
                                         <VBox spacing="10.0">
                                             <children>
-                                                <Label styleClass="font-medium" text="Email" />
+                                    <HBox spacing="10.0">
+                                       <children>
+                                                      <Label styleClass="font-medium" text="Email" />
+                                          <Label fx:id="EmailErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="EmailErrorLabel" />
+                                       </children>
+                                    </HBox>
                                                 <Pane>
                                                     <children>
                                                         <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                        <TextField prefHeight="40.0" prefWidth="350.0" promptText="อีเมล" />
+                                                        <TextField fx:id="StudentEmail" prefHeight="40.0" prefWidth="350.0" promptText="อีเมล" />
                                                     </children>
                                                 </Pane>
                                             </children>
@@ -121,50 +136,24 @@
                                     <children>
                                         <VBox spacing="10.0">
                                             <children>
-                                                <Label styleClass="font-medium" text="Username" />
-                                                <Pane>
-                                                    <children>
-                                                        <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                        <TextField prefHeight="40.0" prefWidth="462.0" promptText="บัญชีผู้ใช้" />
-                                                    </children>
-                                                </Pane>
-                                            </children>
-                                        </VBox>
-                                        <VBox spacing="10.0">
-                                            <children>
-                                                <Label styleClass="font-medium" text="Student ID" />
+                                    <HBox spacing="10.0">
+                                       <children>
+                                                      <Label styleClass="font-medium" text="Student ID" />
+                                          <Label fx:id="StudentIdErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="StudentIdErrorLabel" />
+                                       </children>
+                                    </HBox>
                                                 <Pane>
                                                     <children>
                                                         <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                        <TextField prefHeight="40.0" prefWidth="350.0" promptText="รหัสนิสิต" />
+                                                        <TextField fx:id="StudentId" prefHeight="40.0" prefWidth="462.0" promptText="รหัสนิสิต" />
                                                     </children>
                                                 </Pane>
                                             </children>
                                         </VBox>
-                                    </children>
-                                </HBox>
-                                <HBox spacing="20.0">
-                                    <children>
-                                        <VBox spacing="10.0">
-                                            <children>
-                                                <Label styleClass="font-medium" text="Department" />
-                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
-                                            </children>
-                                        </VBox>
-                                        <VBox spacing="10.0">
-                                            <children>
-                                                <Label styleClass="font-medium" text="Faculty" />
-                                    <ComboBox prefHeight="40.0" prefWidth="350.0" />
-                                            </children>
-                                        </VBox>
-                                    </children>
-                                </HBox>
-                                <HBox spacing="20.0">
-                                    <children>
                                         <VBox spacing="10.0">
                                             <children>
                                                 <Label styleClass="font-medium" text="Advisor" />
-                                    <ComboBox prefHeight="40.0" prefWidth="462.0" />
+                                    <ComboBox prefHeight="40.0" prefWidth="350.0" />
                                             </children>
                                         </VBox>
                                     </children>
@@ -180,7 +169,7 @@
                                     <String fx:value="button-danger-outline" />
                                  </styleClass>
                                         </Button>
-                                        <Button mnemonicParsing="false" styleClass="bg-primary" text="บันทึกข้อมูล" textFill="WHITE">
+                                        <Button mnemonicParsing="false" onMouseClicked="#onClickSave" styleClass="bg-primary" text="บันทึกข้อมูล" textFill="WHITE">
                                             <graphic>
                                                 <FontIcon iconColor="WHITE" iconLiteral="remixal-file-add-line" iconSize="18" />
                                             </graphic>
@@ -191,6 +180,9 @@
                                     </VBox.margin>
                                 </HBox>
                             </children>
+                     <padding>
+                        <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+                     </padding>
                         </VBox>
                     </children>
                 </Pane>

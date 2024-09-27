@@ -1,19 +1,45 @@
 package ku.cs.models.users.roles;
 
-public class FacultyStaff extends User {
-    private String facultyCode;
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Staff;
 
-    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean isBanned, String facultyCode) {
-        super(username, password, email, firstName, lastName, profileImage, lastLogin, isBanned);
+public class FacultyStaff extends User implements Staff {
+    private Faculty faculty;
 
-        this.facultyCode = facultyCode;
+    public FacultyStaff(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, Faculty faculty) {
+        super(username, password, email, firstName, lastName, UserRole.FACULTY_STAFF, profileImage, lastLogin, status);
+        this.faculty = faculty;
     }
 
-    public String getFacultyCode() {
-        return facultyCode;
+    @Override
+    public Faculty getFaculty() {
+        return faculty;
     }
 
-    public void setFacultyCode(String facultyCode) {
-        this.facultyCode = facultyCode;
+    @Override
+    public Department getDepartment() {
+        return null;
+    }
+
+    @Override
+    public void setFaculty(Faculty faculty) {
+        this.faculty = faculty;
+    }
+
+    @Override
+    public void setDepartment(Department department) {
+        // no actions
+    }
+
+    @Override
+    public boolean isFaculty(Faculty faculty) {
+        return this.faculty.equals(faculty);
+    }
+
+    @Override
+    public boolean isDepartment(Department department) {
+        return false;
     }
 }

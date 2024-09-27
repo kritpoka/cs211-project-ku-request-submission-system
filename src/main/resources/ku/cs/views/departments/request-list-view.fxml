@@ -28,27 +28,18 @@
                         <Font size="30.0" />
                      </font>
                   </Label>
-                  <TableView fx:id="requestListTableView" layoutX="100.0" layoutY="148.0" prefHeight="550.0">
+                  <TableView fx:id="RequestListTableView" layoutX="100.0" layoutY="148.0" prefHeight="550.0" prefWidth="935.0">
                     <columns>
-                      <TableColumn fx:id="studentId" prefWidth="150.0">
+                      <TableColumn fx:id="RequestId" prefWidth="150.0">
                            <graphic>
-                              <Label styleClass="font-medium" text="รหัสนิสิต">
+                              <Label styleClass="font-medium" text="หมายเลขคำร้อง">
                                  <graphic>
-                                    <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" />
+                                    <FontIcon iconLiteral="remixal-hashtag" iconSize="18" />
                                  </graphic>
                               </Label>
                            </graphic>
                         </TableColumn>
-                      <TableColumn fx:id="name" prefWidth="150.0">
-                           <graphic>
-                              <Label styleClass="font-medium" text="ผู้เขียนคำร้อง">
-                                 <graphic>
-                                    <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" />
-                                 </graphic>
-                              </Label>
-                           </graphic>
-                        </TableColumn>
-                        <TableColumn fx:id="requestType" prefWidth="150.0">
+                        <TableColumn fx:id="RequestType" prefWidth="150.0">
                            <graphic>
                               <Label styleClass="font-medium" text="ประเภทคำร้อง">
                                  <graphic>
@@ -57,16 +48,25 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn fx:id="requestStatus" prefWidth="150.0">
+                        <TableColumn fx:id="RequestStatus" prefWidth="150.0">
                            <graphic>
-                              <Label styleClass="font-medium" text="สถานะคำร้อง">
+                              <Label styleClass="font-medium" text="สถานะ">
                                  <graphic>
                                     <FontIcon iconLiteral="remixmz-signal-tower-line" iconSize="18" />
                                  </graphic>
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn fx:id="advisor" prefWidth="150.0">
+                        <TableColumn fx:id="RequestDescription" prefWidth="150.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="คำบรรยาย">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-bar-chart-horizontal-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn fx:id="AdvisorName" prefWidth="160.0">
                            <graphic>
                               <Label styleClass="font-medium" text="อาจารย์ที่ปรึกษา">
                                  <graphic>
@@ -75,9 +75,9 @@
                               </Label>
                            </graphic>
                         </TableColumn>
-                        <TableColumn fx:id="dateTime" prefWidth="150.0">
+                        <TableColumn fx:id="CreatedAt" prefWidth="180.0">
                            <graphic>
-                              <Label styleClass="font-medium" text="วันที่และเวลา">
+                              <Label styleClass="font-medium" text="วันที่และเวลาที่สร้าง">
                                  <graphic>
                                     <FontIcon iconLiteral="remixmz-time-line" iconSize="18" />
                                  </graphic>

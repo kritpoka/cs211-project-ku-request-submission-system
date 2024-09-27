@@ -1,0 +1,6 @@
+.badge-blue{
+    -fx-text-fill: -fx-blue-color;
+    -fx-background-radius: 10px;
+    -fx-background-color: #EFF8FF;
+    -fx-padding: 0px 5px 0px 5px;
+}

@@ -1,5 +1,9 @@
 package ku.cs.services.datasources.users;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.DepartmentList;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.roles.DepartmentStaff;
 import ku.cs.services.Datasource;
 
@@ -14,7 +18,9 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
 
     @Override
     public ArrayList<DepartmentStaff> read() {
-        ArrayList<DepartmentStaff> students = new ArrayList<>();
+        ArrayList<DepartmentStaff> departmentStaffs = new ArrayList<>();
+        FacultyList facultyList = new FacultyList();
+        DepartmentList departmentList = new DepartmentList();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line;
@@ -31,24 +37,24 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
                 String profileImage = data[5].trim();
-                String lastLogin = data[6].trim();
-                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+                Long lastLogin = Long.parseLong(data[6].trim());
+                Boolean status = Boolean.parseBoolean(data[7].trim());
 
-                String facultyCode = data[8].trim();
-                String departmentCode = data[9].trim();
+                Faculty faculty = facultyList.findFacultyByCode(data[8].trim());
+                Department department = departmentList.findDepartmentByCode(data[9].trim());
 
-                students.add(
+                departmentStaffs.add(
                         new DepartmentStaff(
                                 username,
                                 password,
                                 email,
                                 firstName,
                                 lastName,
-                                lastLogin,
                                 profileImage,
-                                isBanned,
-                                facultyCode,
-                                departmentCode
+                                lastLogin,
+                                status,
+                                faculty,
+                                department
                         )
                 );
             }
@@ -56,7 +62,7 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
             throw new RuntimeException(e);
         }
 
-        return students;
+        return departmentStaffs;
     }
 
     @Override
@@ -71,10 +77,10 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
                                 staff.getFirstName(),
                                 staff.getLastName(),
                                 staff.getProfileImage(),
-                                staff.getLastLogin(),
-                                staff.getIsBanned().toString(),
-                                staff.getFacultyCode(),
-                                staff.getDepartmentCode()
+                                staff.getLastLogin().toString(),
+                                staff.getStatus().toString(),
+                                staff.getFaculty().getCode(),
+                                staff.getDepartment().getCode()
                         )
                 );
                 buffer.append("\n");

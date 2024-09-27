@@ -36,4 +36,9 @@ public class Faculty {
     public boolean isFacultyNameContains(String name) {
         return this.name.contains(name);
     }
+
+    @Override
+    public String toString() {
+        return String.format("%s %s", code, name);
+    }
 }

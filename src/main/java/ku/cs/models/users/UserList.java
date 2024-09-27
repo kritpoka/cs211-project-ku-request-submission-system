@@ -1,18 +1,22 @@
 package ku.cs.models.users;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 import ku.cs.models.users.roles.*;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Utils;
+
 
 public class UserList {
     private ArrayList<Object> users;
 
-    private final StudentList studentList;
-    private final AdvisorList advisorList;
-    private final DepartmentStaffList departmentStaffList;
-    private final FacultyStaffList facultyStaffList;
-    private final AdminList adminList;
+    private StudentList studentList;
+    private AdvisorList advisorList;
+    private DepartmentStaffList departmentStaffList;
+    private FacultyStaffList facultyStaffList;
+    private AdminList adminList;
 
     public UserList() {
         studentList = new StudentList();
@@ -48,6 +52,31 @@ public class UserList {
         return null;
     }
 
+    public Object findByEmail(String email) {
+        for (Object obj : users)
+            if (((User)obj).isEmail(email))
+                return obj;
+
+        return null;
+    }
+
+    public Object findByStudentId(String id) {
+        for (Object obj : users)
+            if(obj instanceof Student)
+                if (((Student)obj).isId(id))
+                    return obj;
+
+        return null;
+    }
+
+    public ArrayList<Object> getUsers() {
+        return users;
+    }
+
+    public void sort(Comparator<Object> cmp){
+        Collections.sort(users, cmp);
+    }
+
     public Object login(String username, String password) {
         Object obj = findByUsername(username);
 
@@ -58,7 +87,7 @@ public class UserList {
         boolean isValid = user.comparePassword(password);
 
         if (isValid) {
-            user.setLastLogin(Utils.getDateTimeNow());
+            user.setLastLogin(Utils.getTimestampNow());
             saveAll();
 
             return obj;
@@ -67,18 +96,45 @@ public class UserList {
         return null;
     }
 
-    public boolean setBannedUserByUsername(String username, boolean status) {
+    public void banUserByUsername(String username, boolean status) {
         User user = (User)findByUsername(username);
 
         if (user == null)
+            return;
+
+        user.setStatus(status);
+
+    }
+
+    public void setUserFullNameByUsername(String firstName, String lastName, String username) {
+        User user = (User)findByUsername(username);
+
+        if (user == null)
+            return;
+
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+    }
+
+    public boolean setUserUsernameByUsername(String newUsername, String oldUsername) {
+        User user = (User)findByUsername(oldUsername);
+
+        if (user == null || findByUsername(newUsername) != null)
             return false;
 
-        user.setIsBanned(status);
+        user.setUsername(newUsername);
 
         return true;
     }
 
-    public ArrayList<Object> getUsers() {
-        return users;
+    public boolean setUserAdvisorCodeByUsername(String advisorCode, String username) {
+        User user = (User) findByUsername(username);
+
+        if (user == null || !user.isRole(UserRole.ADVISOR))
+            return false;
+
+        ((Advisor)user).setAdvisorCode(advisorCode);
+
+        return true;
     }
 }

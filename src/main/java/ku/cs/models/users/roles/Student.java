@@ -1,39 +1,60 @@
 package ku.cs.models.users.roles;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.users.enums.UserRole;
+
 public class Student extends User {
     private String studentId;
-    private String facultyCode;
-    private String departmentCode;
+    private Faculty faculty;
+    private Department department;
+    private Advisor advisor;
 
-    public Student(String username, String password, String email, String firstName, String lastName, String profileImage, String lastLogin, Boolean isBanned, String studentId, String facultyCode, String departmentCode) {
-        super(username, password, email, firstName, lastName, profileImage, lastLogin, isBanned);
-
+    public Student(String username, String password, String email, String firstName, String lastName, String profileImage, Long lastLogin, Boolean status, String studentId, Faculty faculty, Department department, Advisor advisor) {
+        super(username, password, email, firstName, lastName, UserRole.STUDENT, profileImage, lastLogin, status);
         this.studentId = studentId;
-        this.facultyCode = facultyCode;
-        this.departmentCode = departmentCode;
+        this.faculty = faculty;
+        this.department = department;
+        this.advisor = advisor;
+    }
+
+    public boolean isId(String id) {
+        return this.studentId.equals(id);
+    }
+
+    public boolean isIdContain(String id) {
+        return this.studentId.contains(id);
     }
 
     public String getStudentId() {
         return studentId;
     }
 
-    public String getFacultyCode() {
-        return facultyCode;
+    public Faculty getFaculty() {
+        return faculty;
     }
 
-    public String getDepartmentCode() {
-        return departmentCode;
+    public Department getDepartment() {
+        return department;
     }
 
-    public void setDepartmentCode(String departmentCode) {
-        this.departmentCode = departmentCode;
-    }
-
-    public void setFacultyCode(String facultyCode) {
-        this.facultyCode = facultyCode;
+    public Advisor getAdvisor() {
+        return advisor;
     }
 
     public void setStudentId(String studentId) {
         this.studentId = studentId;
+    }
+
+    public void setFaculty(Faculty faculty) {
+        this.faculty = faculty;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
+    public void setAdvisor(Advisor advisor) {
+        this.advisor = advisor;
     }
 }

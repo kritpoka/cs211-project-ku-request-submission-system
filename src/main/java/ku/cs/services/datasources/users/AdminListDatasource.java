@@ -31,10 +31,10 @@ public class AdminListDatasource extends Datasource<Admin> {
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
                 String profileImage = data[5].trim();
-                String lastLogin = data[6].trim();
-                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+                Long lastLogin = Long.parseLong(data[6].trim());
+                Boolean status = Boolean.parseBoolean(data[7].trim());
 
-                admins.add(new Admin(username, password, email, firstName, lastName, profileImage, lastLogin, isBanned));
+                admins.add(new Admin(username, password, email, firstName, lastName, profileImage, lastLogin, status));
             }
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -55,8 +55,8 @@ public class AdminListDatasource extends Datasource<Admin> {
                                 admin.getFirstName(),
                                 admin.getLastName(),
                                 admin.getProfileImage(),
-                                admin.getLastLogin(),
-                                admin.getIsBanned().toString()
+                                admin.getLastLogin().toString(),
+                                admin.getStatus().toString()
                         )
                 );
                 buffer.append("\n");

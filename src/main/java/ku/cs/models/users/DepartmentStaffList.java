@@ -21,6 +21,10 @@ public class DepartmentStaffList {
         datasource.write(departmentStaffs);
     }
 
+    public void addNewDepartmentStaff(DepartmentStaff departmentStaff) {
+        departmentStaffs.add(departmentStaff);
+    }
+
     public ArrayList<DepartmentStaff> getDepartmentStaffs() {
         return departmentStaffs;
     }

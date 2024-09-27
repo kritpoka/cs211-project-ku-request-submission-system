@@ -51,6 +51,25 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
+            <BorderPane id="department/student-list" onMouseClicked="#onClickApproverList" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+               <left>
+                  <Label graphicTextGap="6.0" text="จัดการผู้อนุมัติ" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <styleClass>
+                        <String fx:value="font-medium" />
+                        <String fx:value="item-menu" />
+                     </styleClass>
+                     <graphic>
+                        <FontIcon iconLiteral="remixmz-user-follow-line" iconSize="18" />
+                     </graphic>
+                  </Label>
+               </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </BorderPane>
          </children>
       </VBox>
    </children>

@@ -39,11 +39,20 @@ public class Department {
         return this.code.equals(code);
     }
 
+    public boolean isName(String name){
+        return this.name.equals(name);
+    }
+
     public boolean isFacultyCode(String facultyCode) {
         return this.facultyCode.equals(facultyCode);
     }
 
     public boolean isDepartmentNameContains(String name) {
         return this.name.contains(name);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s %s %s", code, name, facultyCode);
     }
 }

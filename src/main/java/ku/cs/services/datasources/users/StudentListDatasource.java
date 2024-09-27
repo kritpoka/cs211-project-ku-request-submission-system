@@ -1,5 +1,9 @@
 package ku.cs.services.datasources.users;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.DepartmentList;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Datasource;
 
@@ -15,6 +19,8 @@ public class StudentListDatasource extends Datasource<Student> {
     @Override
     public ArrayList<Student> read() {
         ArrayList<Student> students = new ArrayList<>();
+        FacultyList facultyList = new FacultyList();
+        DepartmentList departmentList = new DepartmentList();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line;
@@ -31,12 +37,12 @@ public class StudentListDatasource extends Datasource<Student> {
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
                 String profileImage = data[5].trim();
-                String lastLogin = data[6].trim();
-                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+                Long lastLogin = Long.parseLong(data[6].trim());
+                Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String studentId = data[8].trim();
-                String facultyCode = data[9].trim();
-                String departmentCode = data[10].trim();
+                Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
+                Department department = departmentList.findDepartmentByCode(data[10].trim());
 
                 students.add(
                         new Student(
@@ -47,10 +53,11 @@ public class StudentListDatasource extends Datasource<Student> {
                                 lastName,
                                 profileImage,
                                 lastLogin,
-                                isBanned,
+                                status,
                                 studentId,
-                                facultyCode,
-                                departmentCode
+                                faculty,
+                                department,
+                                null
                         )
                 );
             }
@@ -73,11 +80,12 @@ public class StudentListDatasource extends Datasource<Student> {
                                 student.getFirstName(),
                                 student.getLastName(),
                                 student.getProfileImage(),
-                                student.getLastLogin(),
-                                student.getIsBanned().toString(),
+                                student.getLastLogin().toString(),
+                                student.getStatus().toString(),
                                 student.getStudentId(),
-                                student.getFacultyCode(),
-                                student.getDepartmentCode()
+                                student.getFaculty().getCode(),
+                                student.getDepartment().getCode(),
+                                null
                         )
                 );
                 buffer.append("\n");

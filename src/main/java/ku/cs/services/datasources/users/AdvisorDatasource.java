@@ -1,5 +1,9 @@
 package ku.cs.services.datasources.users;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.DepartmentList;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.services.Datasource;
 
@@ -14,7 +18,9 @@ public class AdvisorDatasource extends Datasource<Advisor> {
 
     @Override
     public ArrayList<Advisor> read() {
-        ArrayList<Advisor> students = new ArrayList<>();
+        FacultyList facultyList = new FacultyList();
+        DepartmentList departmentList = new DepartmentList();
+        ArrayList<Advisor> advisors = new ArrayList<>();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line;
@@ -30,15 +36,15 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 String email = data[2].trim();
                 String firstName = data[3].trim();
                 String lastName = data[4].trim();
-                String lastLogin = data[5].trim();
-                String profileImage = data[6].trim();
-                Boolean isBanned = Boolean.parseBoolean(data[7].trim());
+                String profileImage = data[5].trim();
+                Long lastLogin = Long.parseLong(data[6].trim());
+                Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String advisorCode = data[8].trim();
-                String facultyCode = data[9].trim();
-                String departmentCode = data[10].trim();
+                Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
+                Department department = departmentList.findDepartmentByCode(data[10].trim());
 
-                students.add(
+                advisors.add(
                         new Advisor(
                                 username,
                                 password,
@@ -47,10 +53,10 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 lastName,
                                 profileImage,
                                 lastLogin,
-                                isBanned,
+                                status,
                                 advisorCode,
-                                facultyCode,
-                                departmentCode
+                                faculty,
+                                department
                         )
                 );
             }
@@ -58,7 +64,7 @@ public class AdvisorDatasource extends Datasource<Advisor> {
             throw new RuntimeException(e);
         }
 
-        return students;
+        return advisors;
     }
 
     @Override
@@ -73,11 +79,11 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                                 advisor.getFirstName(),
                                 advisor.getLastName(),
                                 advisor.getProfileImage(),
-                                advisor.getLastLogin(),
-                                advisor.getIsBanned().toString(),
+                                advisor.getLastLogin().toString(),
+                                advisor.getStatus().toString(),
                                 advisor.getAdvisorCode(),
-                                advisor.getFacultyCode(),
-                                advisor.getDepartmentCode()
+                                advisor.getFaculty().getCode(),
+                                advisor.getDepartment().getCode()
                         )
                 );
                 buffer.append("\n");

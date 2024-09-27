@@ -15,4 +15,9 @@ public class DepartmentStaffMenuController {
     private void onClickManageStudentData() throws IOException {
         FXRouter.goTo("department/student-list");
     }
+
+    @FXML
+    private void onClickApproverList() throws IOException {
+        FXRouter.goTo("department/approver-list");
+    }
 }
