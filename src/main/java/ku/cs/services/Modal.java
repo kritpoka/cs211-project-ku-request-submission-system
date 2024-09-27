@@ -25,7 +25,7 @@ public class Modal {
     public static void create(String path) {
         modal = new AlertBuilder(Alert.AlertType.NONE);
 
-        modal.withStageStyle(StageStyle.UNIFIED);
+        modal.withStageStyle(StageStyle.DECORATED);
         modal.getAlert().getDialogPane().getChildren().clear();
 
         try {
