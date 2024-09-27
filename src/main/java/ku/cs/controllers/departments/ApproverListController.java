@@ -1,6 +1,7 @@
 package ku.cs.controllers.departments;
 
 import com.dustinredmond.fxalert.FXAlert;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
@@ -9,11 +10,16 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import ku.cs.models.faculties.Department;
 import ku.cs.models.users.ApproverList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.ApproverRole;
 import ku.cs.models.users.interfaces.Staff;
 import ku.cs.models.users.roles.Approver;
+import ku.cs.models.users.roles.User;
+import ku.cs.services.Credential;
 import ku.cs.services.Modal;
+import ku.cs.services.converters.ApproverRoleConverter;
 
 public class ApproverListController {
     @FXML private TextField SearchTextField;
@@ -24,15 +30,20 @@ public class ApproverListController {
 
     @FXML private TextField FirstnameTextField;
     @FXML private TextField LastnameTextField;
-    @FXML private ComboBox<String> RoleComboBox;
+    @FXML private ComboBox<ApproverRole> RoleComboBox;
 
     private Approver selectedApprover;
     private ApproverList approverList;
+    private UserList userList;
+    private Staff user;
 
     @FXML
     void initialize() {
         approverList = new ApproverList();
+        userList = new UserList();
+        user = (Staff) userList.findByUsername(Credential.getUsername());
 
+        setPositionListComboBox();
         setTableView();
         clearSelectedApprover();
 
@@ -44,8 +55,18 @@ public class ApproverListController {
         approverList = new ApproverList();
 
         FullnameApproverColumn.setCellValueFactory(new PropertyValueFactory<>("fullName"));
-        RoleApproverColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
-        DepartmentApproverColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
+        RoleApproverColumn.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data.getValue().getRoleLabel());
+        });
+        DepartmentApproverColumn.setCellValueFactory(data -> {
+            Department department = data.getValue().getDepartment();
+
+            if (department == null) {
+                return new SimpleStringProperty("");
+            }
+
+            return new SimpleStringProperty(department.getName());
+        });
 
         Table.getItems().clear();
 
@@ -93,11 +114,19 @@ public class ApproverListController {
         });
     }
 
-    private void setSelectedApprover(){
-        Approver approver = approverList.findApproverByFullName(selectedApprover.getFullName());
+    private void setPositionListComboBox(){
+        RoleComboBox.setConverter(new ApproverRoleConverter(user.getDepartment().getName()));
 
-        FirstnameTextField.setText(approver.getFirstName());
-        LastnameTextField.setText(approver.getLastName());
+        for(ApproverRole role : ApproverRole.values()){
+            if(role.toString().contains("DEPARTMENT"))
+                RoleComboBox.getItems().add(role);
+        }
+    }
+
+    private void setSelectedApprover(){
+        FirstnameTextField.setText(selectedApprover.getFirstName());
+        LastnameTextField.setText(selectedApprover.getLastName());
+        RoleComboBox.getSelectionModel().select(selectedApprover.getRole());
     }
 
     private void clearSelectedApprover(){
@@ -120,6 +149,7 @@ public class ApproverListController {
 
         String firstName = FirstnameTextField.getText();
         String lastName = LastnameTextField.getText();
+        ApproverRole role = RoleComboBox.getSelectionModel().getSelectedItem();
 
         if(firstName.isEmpty() || lastName.isEmpty()){
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
@@ -140,6 +170,7 @@ public class ApproverListController {
 
         selectedApprover.setFirstName(firstName);
         selectedApprover.setLastName(lastName);
+        selectedApprover.setRole(role);
 
         approverList.save();
 
