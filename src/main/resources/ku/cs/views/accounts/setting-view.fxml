@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -14,20 +14,25 @@
             <fx:include source="../../components/navbar/navbar.fxml" />
          </left>
          <center>
-            <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-               <children>
-                  <VBox layoutX="155.0" layoutY="121.0" spacing="20.0">
+            <ScrollPane BorderPane.alignment="CENTER">
+              <content>
+                <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="765.0" prefWidth="1077.0">
                      <children>
-                        <fx:include source="../../components/settings/change-password-view.fxml" />
+                        <VBox layoutX="155.0" layoutY="50.0" spacing="20.0">
+                           <children>
+                              <Label styleClass="font-semibold" text="ตั้งค่าบัญชี">
+                                 <font>
+                                    <Font size="26.0" />
+                                 </font>
+                              </Label>
+                              <fx:include source="../../components/settings/upload-user-profile-view.fxml" />
+                              <fx:include source="../../components/settings/change-password-view.fxml" />
+                           </children>
+                        </VBox>
                      </children>
-                  </VBox>
-                  <Label layoutX="155.0" layoutY="50.0" styleClass="font-semibold" text="ตั้งค่าบัญชี">
-                     <font>
-                        <Font size="26.0" />
-                     </font>
-                  </Label>
-               </children>
-            </Pane>
+                  </AnchorPane>
+              </content>
+            </ScrollPane>
          </center>
       </BorderPane>
    </children>

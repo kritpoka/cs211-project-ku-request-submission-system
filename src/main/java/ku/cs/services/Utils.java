@@ -4,6 +4,7 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.FileChooser;
 import ku.cs.models.users.enums.ApproverRole;
 import ku.cs.models.users.enums.UserRole;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -36,6 +37,7 @@ public class Utils {
         clip.setArcWidth(radius);
 
         imageView.setClip(clip);
+        imageView.setPreserveRatio(true);
         imageView.setImage(new Image(file.toURI().toString()));
     }
 
