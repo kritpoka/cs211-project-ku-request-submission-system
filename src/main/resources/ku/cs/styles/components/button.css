@@ -6,6 +6,7 @@
 
 .button:hover {
     -fx-opacity: 0.95;
+    -fx-cursor: hand;
 }
 
 .button:disabled {

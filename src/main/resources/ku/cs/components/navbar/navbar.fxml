@@ -51,9 +51,9 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane prefHeight="40.0" prefWidth="220.0">
+            <BorderPane onMouseClicked="#onClickLogout" prefHeight="40.0" prefWidth="220.0" styleClass="nav-logout">
                <left>
-                  <Label graphicTextGap="6.0" onMouseClicked="#onClickLogout" styleClass="font-medium" text="ออกจากระบบ" textFill="#f13e3e" BorderPane.alignment="CENTER">
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="ออกจากระบบ" textFill="#f13e3e" BorderPane.alignment="CENTER">
                      <font>
                         <Font size="16.0" />
                      </font>

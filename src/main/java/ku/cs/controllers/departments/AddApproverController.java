@@ -46,7 +46,7 @@ public class AddApproverController {
         String lastname = ApproverLastname.getText().trim();
         ApproverRole position = PositionListComboBox.getSelectionModel().getSelectedItem();
 
-        if(firstname.isEmpty() || lastname.isEmpty()){
+        if(firstname.isEmpty() || lastname.isEmpty() || position == null){
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
             return;
         }

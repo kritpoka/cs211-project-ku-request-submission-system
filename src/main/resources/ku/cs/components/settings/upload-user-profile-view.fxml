@@ -18,12 +18,12 @@
                <children>
                   <VBox prefHeight="150.0" prefWidth="630.0">
                      <children>
-                        <Label styleClass="font-semibold" text="Avatar">
+                        <Label style="-fx-font-size: 24;" styleClass="font-semibold" text="Avatar">
                            <font>
                               <Font size="24.0" />
                            </font>
                         </Label>
-                        <Label styleClass="font-regular" text="เปลี่ยนรูปภาพโปรไฟล์ของคุณได้ตรงนี้">
+                        <Label style="-fx-font-size: 16;" styleClass="font-regular" text="เปลี่ยนรูปภาพโปรไฟล์ของคุณได้ตรงนี้">
                            <font>
                               <Font size="16.0" />
                            </font>
@@ -40,7 +40,7 @@
                <children>
                   <HBox alignment="CENTER_LEFT" spacing="30.0">
                      <children>
-                        <Label prefHeight="26.0" prefWidth="581.0" styleClass="font-regular" text="คุณสามารถกดปุ่มอัพโหลดไฟล์เพื่อแก้ไขรูปโปรไฟล์ขอคุณ">
+                        <Label prefHeight="26.0" prefWidth="581.0" style="-fx-font-size: 16;" styleClass="font-regular" text="คุณสามารถกดปุ่มอัพโหลดไฟล์เพื่อแก้ไขรูปโปรไฟล์ขอคุณ">
                            <font>
                               <Font size="16.0" />
                            </font>
