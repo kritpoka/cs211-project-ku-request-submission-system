@@ -45,15 +45,8 @@ public class Approver {
     }
 
     public String getRoleLabel() {
-        return switch (this.getRole()) {
-            case DEAN -> "คณบดีคณะ" + faculty.getName();
-            case DEPUTY_DEAN -> "รองคณบดีคณะ" + faculty.getName();
-            case ACTING_DEAN -> "รักษาการณ์แทนคณบดี" + faculty.getName();
-            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา" + department.getName();
-            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา" + department.getName();
-            case ACTING_DEPARTMENT_HEAD -> "รักษาการณ์แทนหัวหน้าภาควิชา" + department.getName();
-            default -> "ไม่สามารถระบุได้";
-        };
+        String suffix = this.getRole().toString().contains("DEAN") ? faculty.getName() : department.getName();
+        return Utils.getApproveRoleLabel(this.getRole(), suffix);
     }
 
     public Faculty getFaculty() {

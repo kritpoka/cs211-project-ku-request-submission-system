@@ -58,14 +58,14 @@ public class Utils {
         return RandomStringUtils.random(length, characters);
     }
 
-    public static String getApproveRoleLabel(ApproverRole role) {
+    public static String getApproveRoleLabel(ApproverRole role, String suffix) {
         return switch (role) {
-            case DEAN -> "คณะบดี";
-            case DEPUTY_DEAN -> "รองคณะบดี";
-            case ACTING_DEAN -> "รักษาการแทนคณะบดี";
-            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา";
-            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา";
-            case ACTING_DEPARTMENT_HEAD -> "รักษาการแทนหัวหน้าภาควิชา";
+            case DEAN -> "คณะบดี" + suffix;
+            case DEPUTY_DEAN -> "รองคณะบดี" + suffix;
+            case ACTING_DEAN -> "รักษาการแทนคณะบดี" + suffix;
+            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา" + suffix;
+            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา" + suffix;
+            case ACTING_DEPARTMENT_HEAD -> "รักษาการแทนหัวหน้าภาควิชา" + suffix;
         };
     }
 }

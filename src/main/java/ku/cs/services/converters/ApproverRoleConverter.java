@@ -19,6 +19,6 @@ public class ApproverRoleConverter extends StringConverter<ApproverRole> {
 
     @Override
     public String toString(ApproverRole approverRole) {
-        return Utils.getApproveRoleLabel(approverRole) + suffix;
+        return Utils.getApproveRoleLabel(approverRole, suffix);
     }
 }
