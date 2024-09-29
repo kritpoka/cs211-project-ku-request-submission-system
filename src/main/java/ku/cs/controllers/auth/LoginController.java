@@ -14,6 +14,8 @@ import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import ku.cs.services.Modal;
+import ku.cs.services.Utils;
 
 import java.io.IOException;
 
@@ -65,7 +67,7 @@ public class LoginController {
     }
 
     @FXML
-    private void onClickLogin() throws InterruptedException {
+    private void onClickLogin() {
         new Timeline(
                 new KeyFrame(Duration.ZERO, e -> {
                     onStartQuerying();
@@ -94,11 +96,13 @@ public class LoginController {
 
                     try {
                         switch (user.getRole()) {
-                            case UserRole.STUDENT -> FXRouter.goTo("student/request-list");
-                            case UserRole.ADVISOR -> FXRouter.goTo("advisor/request-approve-list");
-                            case UserRole.DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
-                            case UserRole.FACULTY_STAFF -> FXRouter.goTo("faculty/request-list");
-                            case UserRole.ADMIN -> FXRouter.goTo("admin/dashboard");
+                            case STUDENT -> FXRouter.goTo("student/request-list");
+                            case ADVISOR, FACULTY_STAFF, DEPARTMENT_STAFF -> {
+                                if (user.getLastLogin() == 0)
+                                    FXRouter.goTo("setup-new-password");
+                                else
+                                    Utils.goToMainPageOfRole(user.getRole());
+                            }
                         }
                     } catch (Exception e) {
                         throw new RuntimeException(e);

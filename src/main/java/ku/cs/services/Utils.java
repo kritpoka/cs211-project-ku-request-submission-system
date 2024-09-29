@@ -10,6 +10,7 @@ import ku.cs.models.users.enums.UserRole;
 import org.apache.commons.lang3.RandomStringUtils;
 
 import java.io.File;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -67,5 +68,14 @@ public class Utils {
             case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา" + suffix;
             case ACTING_DEPARTMENT_HEAD -> "รักษาการแทนหัวหน้าภาควิชา" + suffix;
         };
+    }
+
+    public static void goToMainPageOfRole(UserRole role) throws IOException {
+        switch (role) {
+            case STUDENT -> FXRouter.goTo("student/request-list");
+            case ADVISOR -> FXRouter.goTo("advisor/request-approve-list");
+            case FACULTY_STAFF -> FXRouter.goTo("faculty/request-list");
+            case DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
+        }
     }
 }

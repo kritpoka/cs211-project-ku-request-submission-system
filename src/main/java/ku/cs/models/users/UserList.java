@@ -86,12 +86,8 @@ public class UserList {
         User user = (User) obj;
         boolean isValid = user.comparePassword(password);
 
-        if (isValid) {
-            user.setLastLogin(Utils.getTimestampNow());
-            saveAll();
-
+        if (isValid)
             return obj;
-        }
 
         return null;
     }
