@@ -5,8 +5,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
-import ku.cs.models.requests.forms.RequestList;
-import ku.cs.models.requests.forms.types.Request;
+import ku.cs.models.requests.RequestList;
+import ku.cs.models.requests.types.Request;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 

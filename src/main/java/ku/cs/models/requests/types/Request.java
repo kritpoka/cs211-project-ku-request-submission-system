@@ -1,8 +1,8 @@
-package ku.cs.models.requests.forms.types;
+package ku.cs.models.requests.types;
 
 import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.forms.enums.RequestDescription;
-import ku.cs.models.requests.forms.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestDescription;
+import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 

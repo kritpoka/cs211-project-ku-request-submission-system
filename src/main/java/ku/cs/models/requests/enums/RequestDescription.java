@@ -1,4 +1,4 @@
-package ku.cs.models.requests.forms.enums;
+package ku.cs.models.requests.enums;
 
 public enum RequestDescription {
     PENDING_TO_ADVISOR,
