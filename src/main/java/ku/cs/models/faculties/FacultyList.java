@@ -46,14 +46,4 @@ public class FacultyList {
     public ArrayList<Faculty> getFaculties() {
         return faculties;
     }
-
-    public void setFacultyByCode(Faculty data, String facultyCode) {
-        Faculty faculty = findFacultyByCode(facultyCode);
-
-        if (faculty == null)
-            return;
-
-        faculty.setCode(data.getCode());
-        faculty.setName(data.getName());
-    }
 }

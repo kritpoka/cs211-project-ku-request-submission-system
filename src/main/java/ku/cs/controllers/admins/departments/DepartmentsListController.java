@@ -26,7 +26,6 @@ public class DepartmentsListController {
     @FXML TextField DepartmentNameTextField;
     @FXML ComboBox<Faculty> FacultyListComboBox;
 
-    private UserList userList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Department selectedDepartment;
@@ -34,7 +33,6 @@ public class DepartmentsListController {
 
     @FXML
     public void initialize() {
-        userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
@@ -89,6 +87,8 @@ public class DepartmentsListController {
     }
 
     private void setFacultiesComboBox() {
+        FacultyListComboBox.setConverter(new FacultyConverter());
+
         for (Faculty faculty : facultyList.getFaculties()) {
             FacultyListComboBox.getItems().add(faculty);
         }
@@ -162,14 +162,8 @@ public class DepartmentsListController {
             }
         }
 
-        departmentList.setDepartmentByCode(
-                new Department(
-                        code,
-                        name,
-                        faculty.getCode()
-                ),
-                selectedDepartment.getCode()
-        );
+        selectedDepartment.setCode(code);
+        selectedDepartment.setName(name);
         departmentList.save();
 
         reloadDepartmentList();

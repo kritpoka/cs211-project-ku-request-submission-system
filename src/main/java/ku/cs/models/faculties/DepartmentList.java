@@ -46,22 +46,4 @@ public class DepartmentList {
 
         return null;
     }
-
-    public void setDepartmentByCode(Department newDepartment, String DepartmentCode) {
-        Department department = findDepartmentByCode(DepartmentCode);
-
-        if (department == null)
-            return;
-
-        department.setCode(newDepartment.getCode());
-        department.setName(newDepartment.getName());
-        department.setFacultyCode(newDepartment.getFacultyCode());
-    }
-
-    public void setNewFacultyByFacultyCode(String newFacultyCode, String facultyCode) {
-        for (Department department : departments)
-            if (department.isFacultyCode(facultyCode))
-                department.setFacultyCode(newFacultyCode);
-    }
-
 }

@@ -39,7 +39,6 @@ public class SetupNewPasswordController {
         }
 
         user.setPassword(newPassword);
-        user.setLastLogin(Utils.getTimestampNow());
         userList.saveAll();
 
         Utils.goToMainPageOfRole(user.getRole());

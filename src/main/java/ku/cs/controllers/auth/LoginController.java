@@ -27,8 +27,12 @@ public class LoginController {
     @FXML private Label usernameErrorLabel;
     @FXML private Label passwordErrorLabel;
 
+    UserList userList;
+
     @FXML
     public void initialize() {
+        userList = new UserList();
+
         clearErrorsLabel();
     }
 
@@ -80,7 +84,7 @@ public class LoginController {
                     String username = usernameTextField.getText().trim().toLowerCase();
                     String password = passwordTextField.getText().trim();
 
-                    User user = (User)(new UserList().login(username, password));
+                    User user = (User)(userList.login(username, password));
 
                     if (user == null) {
                         FXAlert.showError( "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง");
@@ -94,10 +98,15 @@ public class LoginController {
 
                     Credential.set(username);
 
+                    boolean isNeverLogin = user.getLastLogin() == 0;
+
                     try {
+                        user.setLastLogin(Utils.getTimestampNow());
+                        userList.saveAll();
+
                         switch (user.getRole()) {
                             case ADVISOR, FACULTY_STAFF, DEPARTMENT_STAFF:
-                                if (user.getLastLogin() == 0) {
+                                if (isNeverLogin) {
                                     FXRouter.goTo("setup-new-password");
                                     break;
                                 }

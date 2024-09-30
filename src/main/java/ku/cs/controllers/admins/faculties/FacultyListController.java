@@ -151,12 +151,9 @@ public class FacultyListController {
             }
         }
 
-        facultyList.setFacultyByCode(
-                new Faculty(code, name),
-                selectedFaculty.getCode()
-        );
+        selectedFaculty.setCode(code);
+        selectedFaculty.setName(name);
         facultyList.save();
-        userList.saveAll();
 
         reloadFacultyList();
         setTableViewData();

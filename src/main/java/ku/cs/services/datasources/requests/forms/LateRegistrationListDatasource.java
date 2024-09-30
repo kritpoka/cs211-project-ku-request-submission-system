@@ -24,7 +24,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
 
     @Override
     public ArrayList<LateRegistration> read() {
-        ArrayList<LateRegistration> approvers = new ArrayList<>();
+        ArrayList<LateRegistration> requests = new ArrayList<>();
 
         StudentList studentList = new StudentList();
         AdvisorList advisorList = new AdvisorList();
@@ -63,7 +63,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
 
                 String attachFile = data[13].trim();
 
-                approvers.add(new LateRegistration(
+                requests.add(new LateRegistration(
                         id,
                         status,
                         description,
@@ -84,7 +84,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
             throw new RuntimeException(e);
         }
 
-        return approvers;
+        return requests;
     }
 
     @Override
