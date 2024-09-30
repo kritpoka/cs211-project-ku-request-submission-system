@@ -96,13 +96,14 @@ public class LoginController {
 
                     try {
                         switch (user.getRole()) {
-                            case STUDENT -> FXRouter.goTo("student/request-list");
-                            case ADVISOR, FACULTY_STAFF, DEPARTMENT_STAFF -> {
-                                if (user.getLastLogin() == 0)
+                            case ADVISOR, FACULTY_STAFF, DEPARTMENT_STAFF:
+                                if (user.getLastLogin() == 0) {
                                     FXRouter.goTo("setup-new-password");
-                                else
-                                    Utils.goToMainPageOfRole(user.getRole());
-                            }
+                                    break;
+                                }
+
+                            default:
+                                Utils.goToMainPageOfRole(user.getRole());
                         }
                     } catch (Exception e) {
                         throw new RuntimeException(e);
