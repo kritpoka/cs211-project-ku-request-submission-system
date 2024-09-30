@@ -12,9 +12,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import ku.cs.models.faculties.Department;
-import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
-import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
@@ -51,14 +49,10 @@ public class StaffListController {
     private UserRole selectedUserRoleFilter;
 
     private UserList userList;
-    private FacultyList facultyList;
-    private DepartmentList departmentList;
 
     @FXML
     public void initialize() {
         userList = new UserList();
-        facultyList = new FacultyList();
-        departmentList = new DepartmentList();
 
         // inits
         setTableViewData();
@@ -113,12 +107,14 @@ public class StaffListController {
 
         String keyword = SearchTextField.getText().trim();
 
-        for (Object obj : userList.getUsers())  {
-            User user = (User)obj;
+        for (Object obj : userList.getUsers()) {
+            User user = (User) obj;
 
-            if (user.isRole(UserRole.FACULTY_STAFF) || user.isRole(UserRole.DEPARTMENT_STAFF) || user.isRole(UserRole.ADVISOR))
-                if (user.isRole(selectedUserRoleFilter) && user.isUsernameContains(keyword))
-                    Table.getItems().add(user);
+            switch (user.getRole()) {
+                case FACULTY_STAFF, DEPARTMENT_STAFF, ADVISOR:
+                   if (user.isRole(selectedUserRoleFilter) && user.isUsernameContains(keyword))
+                       Table.getItems().add(user);
+            }
         }
     }
 

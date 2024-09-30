@@ -130,29 +130,27 @@ public class FacultyListController {
             return;
         }
 
-        boolean isCodeChanged = !selectedFaculty.getCode().equals(code);
-        boolean isNameChanged = !selectedFaculty.getName().equals(name);
+        boolean isCodeChanged = !selectedFaculty.isCode(code);
+        boolean isNameChanged = !selectedFaculty.isName(name);
 
         if (isCodeChanged) {
-            boolean isFacultyCodeExist = facultyList.findFacultyByCode(code) != null;
-
-            if (isFacultyCodeExist) {
+            if (facultyList.findFacultyByCode(code) != null) {
                 FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
                 return;
             }
+
+            selectedFaculty.setCode(code);
         }
 
         if (isNameChanged) {
-            boolean isFacultyNameExist = facultyList.findFacultyByName(name) != null;
-
-            if (isFacultyNameExist) {
+            if (facultyList.findFacultyByName(name) != null) {
                 FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
                 return;
             }
+
+            selectedFaculty.setName(name);
         }
 
-        selectedFaculty.setCode(code);
-        selectedFaculty.setName(name);
         facultyList.save();
 
         reloadFacultyList();

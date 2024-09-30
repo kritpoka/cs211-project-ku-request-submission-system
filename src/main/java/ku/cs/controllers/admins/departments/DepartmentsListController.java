@@ -141,29 +141,27 @@ public class DepartmentsListController {
             return;
         }
 
-        boolean isCodeChanged = !selectedDepartment.getCode().equals(code);
-        boolean isNameChanged = !selectedDepartment.getName().equals(name);
+        boolean isCodeChanged = !selectedDepartment.isCode(code);
+        boolean isNameChanged = !selectedDepartment.isName(name);
 
         if (isCodeChanged) {
-            boolean isDepartmentCodeExist = departmentList.findDepartmentByCode(code) != null;
-
-            if (isDepartmentCodeExist) {
+            if (departmentList.findDepartmentByCode(code) != null) {
                 FXAlert.showWarning("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
                 return;
             }
+
+            selectedDepartment.setCode(code);
         }
 
         if (isNameChanged) {
-            boolean isDepartmentNameExist = departmentList.findDepartmentByName(name) != null;
-
-            if (isDepartmentNameExist) {
+            if (departmentList.findDepartmentByName(name) != null) {
                 FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
                 return;
             }
+
+            selectedDepartment.setName(name);
         }
 
-        selectedDepartment.setCode(code);
-        selectedDepartment.setName(name);
         departmentList.save();
 
         reloadDepartmentList();

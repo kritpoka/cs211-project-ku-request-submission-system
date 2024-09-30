@@ -93,9 +93,9 @@ public class UserList {
         return null;
     }
 
-    public boolean isUsernameExist(String username) {
+    public boolean isFullNameExist(String fullName) {
         for (Object obj : users)
-            if (((User)obj).isUsername(username))
+            if (((User)obj).isFullName(fullName))
                 return true;
 
         return false;

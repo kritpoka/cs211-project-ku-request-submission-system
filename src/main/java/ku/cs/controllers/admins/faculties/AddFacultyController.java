@@ -33,16 +33,12 @@ public class AddFacultyController {
             return;
         }
 
-        boolean isFacultyCodeExist = facultyList.findFacultyByCode(code) != null;
-
-        if (isFacultyCodeExist) {
+        if (facultyList.findFacultyByCode(code) != null) {
             FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }
 
-        boolean isFacultyNameExist = facultyList.findFacultyByName(name) != null;
-
-        if (isFacultyNameExist) {
+        if (facultyList.findFacultyByName(name) != null) {
             FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }

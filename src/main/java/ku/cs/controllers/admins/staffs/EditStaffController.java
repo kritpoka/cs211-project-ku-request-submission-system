@@ -145,7 +145,6 @@ public class EditStaffController {
         if (!isConfirm)
             return;
 
-        // inputs
         String firstName = FirstNameTextField.getText().trim();
         String lastName = LastNameTextField.getText().trim();
         String fullName = firstName + " " + lastName;
@@ -154,7 +153,6 @@ public class EditStaffController {
         Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
         Department department = DepartmentListComboBox.getSelectionModel().getSelectedItem();
 
-        // validators
         if (firstName.isEmpty() || lastName.isEmpty() || fullName.equals(" ") || username.isEmpty()) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
             return;
@@ -171,12 +169,17 @@ public class EditStaffController {
         }
 
         if (!user.isFullName(fullName)) {
+            if (userList.isFullNameExist(fullName)) {
+                FXAlert.showWarning("ชื่อจริงหรืิิอนามสกุลนี้มีอยู่ในระบบอยู่แล้ว");
+                return;
+            }
+
             user.setFirstName(firstName);
             user.setLastName(lastName);
         }
 
         if (!user.isUsername(username)) {
-           if (userList.isUsernameExist(username)) {
+           if (userList.findByUsername(username) != null) {
                FXAlert.showWarning("บัญชีผู้ใช้งานนี้มีอยู่ในระบบอยู่แล้ว");
                return;
            }

@@ -52,16 +52,12 @@ public class AddDepartmentController {
             return;
         }
 
-        boolean isDepartmentCodeExist = departmentList.findDepartmentByCode(code) != null;
-
-        if (isDepartmentCodeExist) {
+        if (departmentList.findDepartmentByCode(code) != null) {
             FXAlert.showWarning("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }
 
-        boolean isDepartmentNameExist = departmentList.findDepartmentByName(name) != null;
-
-        if (isDepartmentNameExist) {
+        if (departmentList.findDepartmentByName(name) != null) {
             FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }

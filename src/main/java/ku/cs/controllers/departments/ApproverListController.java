@@ -158,7 +158,7 @@ public class ApproverListController {
 
         String fullName = firstName + " " + lastName;
 
-        boolean isFullNameChanged = !selectedApprover.getFullName().equals(fullName);
+        boolean isFullNameChanged = !selectedApprover.isFullNameContain(fullName);
 
         if(isFullNameChanged){
             boolean isFullNameExist = approverList.findApproverByFullName(fullName) != null;
