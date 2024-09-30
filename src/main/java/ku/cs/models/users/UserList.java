@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 
+import ku.cs.models.users.interfaces.Staff;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Utils;
@@ -92,45 +93,20 @@ public class UserList {
         return null;
     }
 
-    public void banUserByUsername(String username, boolean status) {
-        User user = (User)findByUsername(username);
+    public boolean isUsernameExist(String username) {
+        for (Object obj : users)
+            if (((User)obj).isUsername(username))
+                return true;
 
-        if (user == null)
-            return;
-
-        user.setStatus(status);
-
+        return false;
     }
 
-    public void setUserFullNameByUsername(String firstName, String lastName, String username) {
-        User user = (User)findByUsername(username);
+    public boolean isAdvisorCodeExist(String advisorCode) {
+        for (Object obj : users)
+            if (obj instanceof Advisor)
+                if (((Advisor)obj).isAdvisorCode(advisorCode))
+                    return true;
 
-        if (user == null)
-            return;
-
-        user.setFirstName(firstName);
-        user.setLastName(lastName);
-    }
-
-    public boolean setUserUsernameByUsername(String newUsername, String oldUsername) {
-        User user = (User)findByUsername(oldUsername);
-
-        if (user == null || findByUsername(newUsername) != null)
-            return false;
-
-        user.setUsername(newUsername);
-
-        return true;
-    }
-
-    public boolean setUserAdvisorCodeByUsername(String advisorCode, String username) {
-        User user = (User) findByUsername(username);
-
-        if (user == null || !user.isRole(UserRole.ADVISOR))
-            return false;
-
-        ((Advisor)user).setAdvisorCode(advisorCode);
-
-        return true;
+        return false;
     }
 }

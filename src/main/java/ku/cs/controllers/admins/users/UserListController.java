@@ -196,9 +196,9 @@ public class UserListController {
         if (!isConfirm)
             return;
 
-        boolean isSuspended = SuspendComboBox.getSelectionModel().getSelectedItem().equals("ระงับ");
+        boolean isSuspended = !SuspendComboBox.getSelectionModel().getSelectedItem().equals("ระงับ");
 
-        userList.banUserByUsername(selectedUser.getUsername(), !isSuspended);
+        selectedUser.setStatus(isSuspended);
         userList.saveAll();
 
         reloadUserList();

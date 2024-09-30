@@ -170,25 +170,22 @@ public class EditStaffController {
             return;
         }
 
-        // running code
         if (!user.isFullName(fullName)) {
-            userList.setUserFullNameByUsername(
-                    firstName,
-                    lastName,
-                    user.getUsername()
-            );
+            user.setFirstName(firstName);
+            user.setLastName(lastName);
         }
 
         if (!user.isUsername(username)) {
-           boolean result = userList.setUserUsernameByUsername(username, user.getUsername());
-
-           if (!result) {
+           if (userList.isUsernameExist(username)) {
                FXAlert.showWarning("บัญชีผู้ใช้งานนี้มีอยู่ในระบบอยู่แล้ว");
                return;
            }
+
+           user.setUsername(username);
         }
 
         if (user.isRole(UserRole.ADVISOR)) {
+
             if (advisorCode.isEmpty()) {
                 FXAlert.showWarning("กรุณากรอกรหัสอาจารย์");
                 return;
@@ -197,12 +194,12 @@ public class EditStaffController {
             Advisor advisor = (Advisor) user;
 
             if (!advisor.isAdvisorCode(advisorCode)) {
-                boolean result = userList.setUserAdvisorCodeByUsername(advisorCode, user.getUsername());
-
-                if (!result) {
+                if (userList.isAdvisorCodeExist(advisorCode)) {
                     FXAlert.showWarning("รหัสอาจารย์นี้มีอยู่ในระบบอยู่แล้ว");
                     return;
                 }
+
+                advisor.setAdvisorCode(advisorCode);
             }
         }
 
@@ -210,6 +207,7 @@ public class EditStaffController {
         ((Staff)user).setDepartment(department);
 
         userList.saveAll();
+
         setUserInfo();
         reloadUser();
 

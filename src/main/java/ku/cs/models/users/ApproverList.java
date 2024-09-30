@@ -74,15 +74,4 @@ public class ApproverList {
     public ArrayList<Approver> getApprovers() {
         return approvers;
     }
-
-    public void setApproverById(Approver data, String id) {
-        Approver approver = findApproverById(id);
-
-        if (approver == null)
-            return;
-
-        approver.setFirstName(data.getFirstName());
-        approver.setLastName(data.getLastName());
-        approver.setRole(data.getRole());
-    }
 }

@@ -161,17 +161,9 @@ public class ApproverListController {
             }
         }
 
-        approverList.setApproverById(
-                new Approver(
-                        selectedApprover.getId(),
-                        firstName,
-                        lastName,
-                        role,
-                        selectedApprover.getFaculty(),
-                        selectedApprover.getDepartment()
-                ),
-                selectedApprover.getId()
-        );
+        selectedApprover.setFirstName(firstName);
+        selectedApprover.setLastName(lastName);
+        selectedApprover.setRole(role);
         approverList.save();
 
         reloadApproverList();
