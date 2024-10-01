@@ -35,6 +35,7 @@
     -fx-danger-color: #F13E3E;
     -fx-secondary-color: #3F3F3F;
     -fx-blue-color: #175CD3;
+    -fx-orange-color: #fd8036;
 }
 
 .root {
@@ -71,6 +72,14 @@ AnchorPane {
 
 .bg-danger {
     -fx-background-color: -fx-danger-color;
+}
+
+.bg-blue {
+    -fx-background-color: -fx-blue-color;
+}
+
+.bg-orange {
+    -fx-background-color: -fx-orange-color;
 }
 
 .stroke-primary {

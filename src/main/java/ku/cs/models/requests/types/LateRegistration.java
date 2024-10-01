@@ -1,7 +1,9 @@
 package ku.cs.models.requests.types;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
 import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.enums.RequestDescription;
+import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
@@ -11,8 +13,9 @@ import java.util.ArrayList;
 public class LateRegistration extends Request {
     private String attachFile;
 
-    public LateRegistration(String id, RequestStatus status, RequestDescription description, String rejectReason, Student student, Integer academicYear, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, Long createdAt, Long updatedAt, String attachFile) {
-        super(id, status, description, rejectReason, student, academicYear, email, phoneNumber, reason, advisor, approvers, createdAt, updatedAt);
+
+    public LateRegistration(String id, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicYear, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, Long createdAt, Long updatedAt, String attachFile) {
+        super(id, status, statusDetail, rejectReason, student, academicYear, email, phoneNumber, reason, advisor, approvers, createdAt, updatedAt);
         this.attachFile = attachFile;
     }
 

@@ -3,7 +3,7 @@ package ku.cs.services.datasources.requests;
 
 import ku.cs.models.requests.approvers.RequestApprover;
 import ku.cs.models.requests.approvers.RequestApproverList;
-import ku.cs.models.requests.enums.RequestDescription;
+import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.types.LateRegistration;
 import ku.cs.models.users.AdvisorList;
@@ -40,7 +40,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
 
                 String id = data[0].trim();
                 RequestStatus status = RequestStatus.values()[Integer.parseInt(data[1].trim())];
-                RequestDescription description = RequestDescription.values()[Integer.parseInt(data[2].trim())];
+                RequestStatusDetail statusDetail = RequestStatusDetail.values()[Integer.parseInt(data[2].trim())];
                 String rejectReason = data[3].trim();
                 Student student = studentList.findStudentById(data[4].trim());
                 Integer academicYear = Integer.parseInt(data[5].trim());
@@ -65,7 +65,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                 requests.add(new LateRegistration(
                         id,
                         status,
-                        description,
+                        statusDetail,
                         rejectReason,
                         student,
                         academicYear,
@@ -100,7 +100,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                         String.join(",",
                                 request.getId(),
                                 String.valueOf(request.getStatus().ordinal()),
-                                String.valueOf(request.getDescription().ordinal()),
+                                String.valueOf(request.getStatusDetail().ordinal()),
                                 request.getRejectReason(),
                                 request.getStudent().getStudentId(),
                                 request.getAcademicYear().toString(),

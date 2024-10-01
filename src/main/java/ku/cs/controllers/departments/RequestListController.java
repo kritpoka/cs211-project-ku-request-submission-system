@@ -50,7 +50,7 @@ public class RequestListController {
             return new SimpleStringProperty(data.getValue().getStatusLabel());
         });
         RequestDescription.setCellValueFactory(data -> {
-            return new SimpleStringProperty(data.getValue().getDescriptionLabel());
+            return new SimpleStringProperty(data.getValue().getStatusDetailLabel());
         });
         AdvisorName.setCellValueFactory(data -> {
             return new SimpleStringProperty(data.getValue().getAdvisor().getFullName());

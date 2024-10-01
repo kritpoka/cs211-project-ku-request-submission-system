@@ -3,11 +3,11 @@ package ku.cs.models.users;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.List;
+import java.util.function.Predicate;
 
-import ku.cs.models.users.interfaces.Staff;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
-import ku.cs.services.Utils;
 
 
 public class UserList {
@@ -72,6 +72,10 @@ public class UserList {
 
     public ArrayList<Object> getUsers() {
         return users;
+    }
+
+    public List<Object> getUsers(Predicate<Object> predicate) {
+        return users.stream().filter(predicate).toList();
     }
 
     public void sort(Comparator<Object> cmp){

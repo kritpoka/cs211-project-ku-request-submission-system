@@ -104,6 +104,10 @@ public class User {
         this.status = status;
     }
 
+    public boolean comparePassword(String password) {
+        return BCrypt.verifyer().verify(password.toCharArray(), this.password).verified;
+    }
+
     public boolean isRole(UserRole userRole) {
         if (userRole == null)
             return true;
@@ -125,7 +129,7 @@ public class User {
 
     public boolean isEmail(String email) { return email.equals(this.email); }
 
-    public boolean comparePassword(String password) {
-        return BCrypt.verifyer().verify(password.toCharArray(), this.password).verified;
+    public boolean isLoggedIn() {
+        return this.getLastLogin() != 0;
     }
 }

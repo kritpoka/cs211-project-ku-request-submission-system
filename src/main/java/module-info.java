@@ -18,7 +18,7 @@ module ku.cs {
     exports ku.cs.controllers.auth;
     exports ku.cs.controllers.students;
     exports ku.cs.controllers.accounts;
-    exports ku.cs.controllers.admins.dasboards;
+    exports ku.cs.controllers.admins.dashboards;
     exports ku.cs.controllers.admins.users;
     exports ku.cs.controllers.admins.faculties;
     exports ku.cs.controllers.admins.departments;
@@ -35,6 +35,7 @@ module ku.cs {
     exports ku.cs.models.requests.types;
     exports ku.cs.models.requests.enums;
     exports ku.cs.models.requests.approvers;
+    exports  ku.cs.models.admins;
 
     // Open Bases
     opens ku.cs.models.users.roles to javafx.base;
@@ -51,7 +52,7 @@ module ku.cs {
     opens ku.cs.controllers.accounts to javafx.fxml;
     opens ku.cs.controllers.advisors to javafx.fxml;
     opens ku.cs.controllers.admins.users to javafx.fxml;
-    opens ku.cs.controllers.admins.dasboards to javafx.fxml;
+    opens ku.cs.controllers.admins.dashboards to javafx.fxml;
     opens ku.cs.controllers.admins.faculties to javafx.fxml;
     opens ku.cs.controllers.admins.departments to javafx.fxml;
     opens ku.cs.controllers.admins.staffs to javafx.fxml;

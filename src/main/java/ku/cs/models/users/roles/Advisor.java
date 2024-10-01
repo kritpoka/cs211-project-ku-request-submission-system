@@ -56,6 +56,6 @@ public class Advisor extends User implements Staff {
 
     @Override
     public boolean isDepartment(Department department) {
-        return false;
+        return this.department.equals(department);
     }
 }

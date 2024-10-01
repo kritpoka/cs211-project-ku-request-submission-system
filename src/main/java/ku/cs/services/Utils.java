@@ -5,6 +5,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.FileChooser;
+import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.users.enums.ApproverRole;
 import ku.cs.models.users.enums.UserRole;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -78,5 +80,27 @@ public class Utils {
             case DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
             case ADMIN -> FXRouter.goTo("admin/dashboard");
         }
+    }
+
+    public static String getRequestStatusLabel(RequestStatus status) {
+        return switch (status) {
+            case NEW_REQUEST -> "ใบคำร้องใหม่";
+            case ADVISOR_ACCEPTED -> "อนุมัติโดยอาจารย์ที่ปรึกษา";
+            case ADVISOR_REJECTED -> "ปฏิเสธโดยอาจารย์ที่ปรึกษา";
+            case DEPARTMENT_HEAD_ACCEPT -> "อนุมัติโดยหัวหน้าภาควิชา";
+            case DEPARTMENT_HEAD_REJECTED -> "ปฏิเสธโดยหัวหน้าภาควิชา";
+            case DEAN_ACCEPTED -> "อนุมัติโดยคณบดี";
+            case DEAN_REJECTED -> "ปฏิเสธโดยคณบดี";
+        };
+    }
+
+    public static String getRequestStatusDetailLabel(RequestStatusDetail statusDetail) {
+        return switch (statusDetail) {
+            case PENDING_TO_ADVISOR -> "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา";
+            case PENDING_TO_DEPARTMENT_HEAD -> "คำร้องส่งต่อให้หัวหน้าภาควิชา";
+            case PENDING_TO_DEAN -> "คำร้องส่งต่อให้คณบดี";
+            case DONE -> "คำร้องดำเนินการครบถ้วน";
+            case REJECTED -> "คำร้องถูกปฏิเสธ";
+        };
     }
 }

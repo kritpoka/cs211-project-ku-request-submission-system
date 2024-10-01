@@ -57,4 +57,24 @@ public class Student extends User {
     public void setAdvisor(Advisor advisor) {
         this.advisor = advisor;
     }
+
+    public boolean isFaculty(Faculty faculty) {
+        return this.faculty.equals(faculty);
+    }
+
+    public boolean isDepartment(Department department) {
+        return this.department.equals(department);
+    }
+
+    public boolean isAdvisor(Advisor advisor) {
+        return this.advisor.equals(advisor);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Student other))
+            return false;
+
+        return this.studentId.equals(other.getStudentId());
+    }
 }

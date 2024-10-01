@@ -2,5 +2,19 @@
     -fx-text-fill: -fx-blue-color;
     -fx-background-radius: 10px;
     -fx-background-color: #EFF8FF;
-    -fx-padding: 0px 5px 0px 5px;
+    -fx-padding: 0px 10px 0px 10px;
+}
+
+.badge-red {
+    -fx-text-fill: -fx-danger-color;
+    -fx-background-radius: 10px;
+    -fx-background-color: #ffefef;
+    -fx-padding: 0px 10px 0px 10px;
+}
+
+.badge-orange {
+    -fx-text-fill: -fx-orange-color;
+    -fx-background-radius: 10px;
+    -fx-background-color: #fff5ef;
+    -fx-padding: 0px 10px 0px 10px;
 }
