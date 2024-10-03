@@ -16,12 +16,12 @@
          <children>
             <VBox spacing="5.0">
                <children>
-                  <Label styleClass="font-semibold" text="รายการคำร้อง">
+                  <Label style="-fx-font-size: 20;" styleClass="font-semibold" text="รายการคำร้อง">
                      <font>
                         <Font size="20.0" />
                      </font>
                   </Label>
-                  <HBox alignment="CENTER_LEFT" spacing="5.0">
+                  <HBox alignment="CENTER_LEFT" spacing="5.0" style="-fx-font-size: 14;">
                      <children>
                         <Label styleClass="font-medium" text="ทั้งหมด">
                            <font>

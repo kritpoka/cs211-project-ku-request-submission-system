@@ -15,7 +15,7 @@
          <children>
             <Pane prefHeight="150.0" prefWidth="220.0" styleClass="badge-red">
                <children>
-                  <Label fx:id="AllUserCountLabel" layoutX="20.0" layoutY="95.0" styleClass="font-bold" text="0">
+                  <Label fx:id="AllUserCountLabel" layoutX="20.0" layoutY="95.0" style="-fx-font-size: 24;" styleClass="font-bold" text="0">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -25,7 +25,7 @@
                         <FontIcon iconColor="WHITE" iconLiteral="remixmz-user-3-line" />
                      </graphic>
                   </Button>
-                  <Label layoutX="20.0" layoutY="70.0" styleClass="font-medium" text="จำนวนบัญชีทั้งหมด">
+                  <Label layoutX="20.0" layoutY="70.0" style="-fx-font-size: 18;" styleClass="font-medium" text="จำนวนบัญชีทั้งหมด">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -37,7 +37,7 @@
             </Pane>
             <Pane prefHeight="150.0" prefWidth="220.0" styleClass="badge-blue">
                <children>
-                  <Label fx:id="AllRequestCountLabel" layoutX="20.0" layoutY="95.0" styleClass="font-bold" text="0">
+                  <Label fx:id="AllRequestCountLabel" layoutX="20.0" layoutY="95.0" style="-fx-font-size: 24;" styleClass="font-bold" text="0">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -47,7 +47,7 @@
                         <FontIcon iconColor="WHITE" iconLiteral="remixal-file-text-line" />
                      </graphic>
                   </Button>
-                  <Label layoutX="20.0" layoutY="70.0" styleClass="font-medium" text="จำนวนคำร้องทั้งหมด">
+                  <Label layoutX="20.0" layoutY="70.0" style="-fx-font-size: 18;" styleClass="font-medium" text="จำนวนคำร้องทั้งหมด">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -56,7 +56,7 @@
             </Pane>
             <Pane prefHeight="150.0" prefWidth="220.0" styleClass="badge-orange">
                <children>
-                  <Label fx:id="AllFacultyCountLabel" layoutX="20.0" layoutY="95.0" styleClass="font-bold" text="0">
+                  <Label fx:id="AllFacultyCountLabel" layoutX="20.0" layoutY="95.0" style="-fx-font-size: 24;" styleClass="font-bold" text="0">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -66,7 +66,7 @@
                         <FontIcon iconColor="WHITE" iconLiteral="remixal-building-2-line" />
                      </graphic>
                   </Button>
-                  <Label layoutX="20.0" layoutY="70.0" styleClass="font-medium" text="จำนวนคณะทั้งหมด">
+                  <Label layoutX="20.0" layoutY="70.0" style="-fx-font-size: 18;" styleClass="font-medium" text="จำนวนคณะทั้งหมด">
                      <font>
                         <Font size="18.0" />
                      </font>
@@ -75,7 +75,7 @@
             </Pane>
             <Pane prefHeight="150.0" prefWidth="220.0" styleClass="badge-orange">
                <children>
-                  <Label fx:id="AllDepartmentCountLabel" layoutX="20.0" layoutY="95.0" styleClass="font-bold" text="0">
+                  <Label fx:id="AllDepartmentCountLabel" layoutX="20.0" layoutY="95.0" style="-fx-font-size: 24;" styleClass="font-bold" text="0">
                      <font>
                         <Font size="24.0" />
                      </font>
@@ -85,7 +85,7 @@
                         <FontIcon iconColor="WHITE" iconLiteral="remixal-briefcase-4-line" />
                      </graphic>
                   </Button>
-                  <Label layoutX="20.0" layoutY="70.0" styleClass="font-medium" text="จำนวนภาควิชาทั้งหมด">
+                  <Label layoutX="20.0" layoutY="70.0" style="-fx-font-size: 18;" styleClass="font-medium" text="จำนวนภาควิชาทั้งหมด">
                      <font>
                         <Font size="18.0" />
                      </font>

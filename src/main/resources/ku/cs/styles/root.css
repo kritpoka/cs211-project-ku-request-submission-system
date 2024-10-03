@@ -7,7 +7,8 @@
 @import url("./components/badge.css");
 @import url("./components/scrollbar.css");
 @import url("./components/dialog.css");
-@import url("./components/text.css");
+@import url("components/text-size.css");
+@import url("./components/text-area.css");
 
 @font-face{
     -fx-font-family: "Noto Sans Thai";
@@ -96,4 +97,8 @@ AnchorPane {
 
 .text-small {
     -fx-font-size: 15px;
+}
+
+.text-danger {
+    -fx-text-fill: -fx-danger-color;
 }

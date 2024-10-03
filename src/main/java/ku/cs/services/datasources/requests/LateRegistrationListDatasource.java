@@ -43,7 +43,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                 RequestStatusDetail statusDetail = RequestStatusDetail.values()[Integer.parseInt(data[2].trim())];
                 String rejectReason = data[3].trim();
                 Student student = studentList.findStudentById(data[4].trim());
-                Integer academicYear = Integer.parseInt(data[5].trim());
+                Integer academicLevel = Integer.parseInt(data[5].trim());
                 String email = data[6].trim();
                 String phoneNumber = data[7].trim();
                 String reason = data[8].trim();
@@ -68,7 +68,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                         statusDetail,
                         rejectReason,
                         student,
-                        academicYear,
+                        academicLevel,
                         email,
                         phoneNumber,
                         reason,
@@ -92,8 +92,9 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
             for (LateRegistration request : data) {
                 ArrayList<String> approversId = new ArrayList<>();
 
-                for (RequestApprover approver : request.getApprovers()) {
-                    approversId.add(approver.getId());
+                if (request.getApprovers() != null) {
+                    for (RequestApprover approver : request.getApprovers())
+                        approversId.add(approver.getId());
                 }
 
                 buffer.append(
@@ -103,7 +104,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                                 String.valueOf(request.getStatusDetail().ordinal()),
                                 request.getRejectReason(),
                                 request.getStudent().getStudentId(),
-                                request.getAcademicYear().toString(),
+                                request.getAcademicLevel().toString(),
                                 request.getEmail().toString(),
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),

@@ -21,6 +21,10 @@ public class LateRegistrationList {
         datasource.write(requests);
     }
 
+    public void add(LateRegistration request) {
+        requests.add(request);
+    }
+
     public ArrayList<LateRegistration> getRequests() {
         return requests;
     }

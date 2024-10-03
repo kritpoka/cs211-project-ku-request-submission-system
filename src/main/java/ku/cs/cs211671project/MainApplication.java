@@ -28,8 +28,8 @@ public class MainApplication extends Application {
 
         // student
         FXRouter.when("student/create-request-form", viewPath + "students/create-request-form-view.fxml");
-        FXRouter.when("student/request-list", viewPath + "students/request-follow-list-view.fxml");
-        FXRouter.when("student/request-list-detail", viewPath + "students/request-follow-detail-view.fxml");
+        FXRouter.when("student/request-list", viewPath + "students/request-list-view.fxml");
+        FXRouter.when("student/request-detail", viewPath + "students/request-detail-view.fxml");
 
         // advisor
         FXRouter.when("advisor/request-approve-list", viewPath + "advisors/request-approve-list-view.fxml");

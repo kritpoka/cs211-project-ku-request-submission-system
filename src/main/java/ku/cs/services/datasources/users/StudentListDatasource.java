@@ -4,6 +4,8 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
+import ku.cs.models.users.AdvisorList;
+import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Datasource;
 
@@ -21,6 +23,7 @@ public class StudentListDatasource extends Datasource<Student> {
         ArrayList<Student> students = new ArrayList<>();
         FacultyList facultyList = new FacultyList();
         DepartmentList departmentList = new DepartmentList();
+        AdvisorList advisorList = new AdvisorList();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line;
@@ -43,6 +46,7 @@ public class StudentListDatasource extends Datasource<Student> {
                 String studentId = data[8].trim();
                 Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
                 Department department = departmentList.findDepartmentByCode(data[10].trim());
+                Advisor advisor = advisorList.findAdvisorByCode(data[11].trim());
 
                 students.add(
                         new Student(
@@ -57,7 +61,7 @@ public class StudentListDatasource extends Datasource<Student> {
                                 studentId,
                                 faculty,
                                 department,
-                                null
+                                advisor
                         )
                 );
             }
@@ -85,7 +89,7 @@ public class StudentListDatasource extends Datasource<Student> {
                                 student.getStudentId(),
                                 student.getFaculty().getCode(),
                                 student.getDepartment().getCode(),
-                                null
+                                student.getAdvisor().getAdvisorCode()
                         )
                 );
                 buffer.append("\n");

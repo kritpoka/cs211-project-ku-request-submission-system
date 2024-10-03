@@ -4,9 +4,10 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.FileChooser;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
+import ku.cs.models.requests.enums.RequestType;
+import ku.cs.models.requests.types.LateRegistration;
 import ku.cs.models.users.enums.ApproverRole;
 import ku.cs.models.users.enums.UserRole;
 import org.apache.commons.lang3.RandomStringUtils;
@@ -101,6 +102,12 @@ public class Utils {
             case PENDING_TO_DEAN -> "คำร้องส่งต่อให้คณบดี";
             case DONE -> "คำร้องดำเนินการครบถ้วน";
             case REJECTED -> "คำร้องถูกปฏิเสธ";
+        };
+    }
+
+    public static String getRequestTypeLabel(RequestType type) {
+        return switch (type) {
+            case LATE_REGISTRATION -> "ลงทะเบียนเรียนล่าช้า";
         };
     }
 }

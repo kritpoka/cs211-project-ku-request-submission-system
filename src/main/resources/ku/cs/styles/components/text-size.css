@@ -1,0 +1,27 @@
+.text-xs {
+   -fx-font-size: 13px;
+}
+
+.text-sm {
+    -fx-font-size: 14px;
+}
+
+.text-md {
+    -fx-font-size: 16px
+}
+
+.text-lg {
+    -fx-font-size: 18px
+}
+
+.text-xl {
+    -fx-font-size: 20px;
+}
+
+.text-2xl {
+    -fx-font-size: 22px;
+}
+
+.text-3xl {
+    -fx-font-size: 24px;
+}

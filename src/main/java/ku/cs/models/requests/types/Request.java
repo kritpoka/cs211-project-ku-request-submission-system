@@ -1,10 +1,9 @@
 package ku.cs.models.requests.types;
 
-import ku.cs.models.faculties.Department;
-import ku.cs.models.faculties.Faculty;
 import ku.cs.models.requests.approvers.RequestApprover;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestType;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Utils;
@@ -13,12 +12,13 @@ import java.util.ArrayList;
 
 public class Request {
     private String id;
+    private RequestType type;
     private RequestStatus status;
     private RequestStatusDetail statusDetail;
     private String rejectReason;
 
     private Student student;
-    private Integer academicYear;
+    private Integer academicLevel;
     private String email;
     private String phoneNumber;
     private String reason;
@@ -29,13 +29,14 @@ public class Request {
     private Long createdAt;
     private Long updatedAt;
 
-    public Request(String id, RequestStatus status, RequestStatusDetail description, String rejectReason, Student student, Integer academicYear, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, Long createdAt, Long updatedAt) {
+    public Request(String id, RequestType type, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, Long createdAt, Long updatedAt) {
         this.id = id;
+        this.type = type;
         this.status = status;
-        this.statusDetail = description;
+        this.statusDetail = statusDetail;
         this.rejectReason = rejectReason;
         this.student = student;
-        this.academicYear = academicYear;
+        this.academicLevel = academicLevel;
         this.email = email;
         this.phoneNumber = phoneNumber;
         this.reason = reason;
@@ -47,6 +48,14 @@ public class Request {
 
     public String getId() {
         return id;
+    }
+
+    public RequestType getType() {
+        return type;
+    }
+
+    public String getTypeLabel() {
+        return Utils.getRequestTypeLabel(this.type);
     }
 
     public RequestStatus getStatus() {
@@ -73,8 +82,8 @@ public class Request {
         return student;
     }
 
-    public Integer getAcademicYear() {
-        return academicYear;
+    public Integer getAcademicLevel() {
+        return academicLevel;
     }
 
     public String getEmail() {
