@@ -21,10 +21,14 @@
             <center>
                 <Pane BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="50.0" layoutY="50.0" styleClass="font-semibold" text="แก้ไขข้อมูลบัญชีอาจารย์และเจ้าหน้าที่">
+                  <Label layoutX="50.0" layoutY="50.0" text="แก้ไขข้อมูลบัญชีอาจารย์และเจ้าหน้าที่">
                      <font>
                         <Font size="26.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-semibold" />
+                        <String fx:value="text-4xl" />
+                     </styleClass>
                   </Label>
                   <VBox layoutX="50.0" layoutY="125.0" prefHeight="600.0" prefWidth="991.0" spacing="30.0" styleClass="card">
                      <children>
@@ -33,15 +37,23 @@
                               <ImageView fx:id="ProfileImage" fitHeight="128.0" fitWidth="128.0" pickOnBounds="true" preserveRatio="true" />
                               <VBox>
                                  <children>
-                                    <Label fx:id="UsernameLabel" styleClass="font-semibold" text="UsernameLabel">
+                                    <Label fx:id="UsernameLabel" text="UsernameLabel">
                                        <font>
                                           <Font size="18.0" />
                                        </font>
+                                       <styleClass>
+                                          <String fx:value="font-semibold" />
+                                          <String fx:value="text-lg" />
+                                       </styleClass>
                                     </Label>
-                                    <Label fx:id="FullNameLabel" styleClass="font-bold" text="FullNameLabel">
+                                    <Label fx:id="FullNameLabel" text="FullNameLabel">
                                        <font>
                                           <Font size="24.0" />
                                        </font>
+                                       <styleClass>
+                                          <String fx:value="font-bold" />
+                                          <String fx:value="text-3xl" />
+                                       </styleClass>
                                     </Label>
                                     <Label fx:id="RoleLabel" text="RoleLabel">
                                        <styleClass>
@@ -54,18 +66,26 @@
                                     </Label>
                                     <HBox spacing="10.0">
                                        <children>
-                                          <Label styleClass="font-medium" text="เข้าสู่ระบบล่าสุด :">
+                                          <Label text="เข้าสู่ระบบล่าสุด :">
                                              <font>
                                                 <Font size="14.0" />
                                              </font>
                                              <graphic>
                                                 <FontIcon iconLiteral="remixmz-time-line" iconSize="16" />
                                              </graphic>
+                                             <styleClass>
+                                                <String fx:value="font-medium" />
+                                                <String fx:value="text-sm" />
+                                             </styleClass>
                                           </Label>
-                                          <Label fx:id="LastLoginLabel" styleClass="font-regular" text="LastLoginLabel">
+                                          <Label fx:id="LastLoginLabel" text="LastLoginLabel">
                                              <font>
                                                 <Font size="14.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="font-regular" />
+                                                <String fx:value="text-sm" />
+                                             </styleClass>
                                           </Label>
                                        </children>
                                        <VBox.margin>
@@ -87,10 +107,14 @@
                                        <children>
                                           <VBox spacing="5.0">
                                              <children>
-                                                <Label styleClass="font-medium" text="Firstname">
+                                                <Label text="Firstname">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-medium" />
+                                                      <String fx:value="text-md" />
+                                                   </styleClass>
                                                 </Label>
                                                 <Pane>
                                                    <children>
@@ -102,10 +126,14 @@
                                           </VBox>
                                           <VBox spacing="5.0">
                                              <children>
-                                                <Label styleClass="font-medium" text="Lastname">
+                                                <Label text="Lastname">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-medium" />
+                                                      <String fx:value="text-md" />
+                                                   </styleClass>
                                                 </Label>
                                                 <Pane>
                                                    <children>
@@ -119,10 +147,14 @@
                                     </HBox>
                                     <VBox spacing="5.0">
                                        <children>
-                                          <Label styleClass="font-medium" text="Username">
+                                          <Label text="Username">
                                              <font>
                                                 <Font size="16.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="font-medium" />
+                                                <String fx:value="text-md" />
+                                             </styleClass>
                                           </Label>
                                           <Pane>
                                              <children>
@@ -134,10 +166,14 @@
                                     </VBox>
                                     <VBox spacing="5.0">
                                        <children>
-                                          <Label styleClass="font-medium" text="Advisor Code">
+                                          <Label text="Advisor Code">
                                              <font>
                                                 <Font size="16.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="font-medium" />
+                                                <String fx:value="text-md" />
+                                             </styleClass>
                                           </Label>
                                           <Pane>
                                              <children>
@@ -153,20 +189,28 @@
                                  <children>
                                     <VBox spacing="5.0">
                                        <children>
-                                          <Label styleClass="font-medium" text="Faculty">
+                                          <Label text="Faculty">
                                              <font>
                                                 <Font size="16.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="font-medium" />
+                                                <String fx:value="text-md" />
+                                             </styleClass>
                                           </Label>
                                           <ComboBox fx:id="FacultyListComboBox" prefHeight="40.0" prefWidth="420.0" promptText="คณะที่สังกัด" />
                                        </children>
                                     </VBox>
                                     <VBox spacing="5.0">
                                        <children>
-                                          <Label styleClass="font-medium" text="Department">
+                                          <Label text="Department">
                                              <font>
                                                 <Font size="16.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="font-medium" />
+                                                <String fx:value="text-md" />
+                                             </styleClass>
                                           </Label>
                                           <ComboBox fx:id="DepartmentListComboBox" prefHeight="40.0" prefWidth="420.0" promptText="ภาควิชาที่สังกัด" />
                                        </children>

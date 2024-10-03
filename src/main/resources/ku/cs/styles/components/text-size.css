@@ -25,3 +25,7 @@
 .text-3xl {
     -fx-font-size: 24px;
 }
+
+.text-4xl {
+    -fx-font-size: 26px;
+}

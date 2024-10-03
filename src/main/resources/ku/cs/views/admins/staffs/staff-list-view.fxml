@@ -25,10 +25,14 @@
          <center>
             <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="50.0" layoutY="50.0" styleClass="font-semibold" text="จัดการบัญชีอาจารย์และเจ้าหน้าที่">
+                  <Label layoutX="50.0" layoutY="50.0" text="จัดการบัญชีอาจารย์และเจ้าหน้าที่">
                      <font>
                         <Font size="26.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-semibold" />
+                        <String fx:value="text-4xl" />
+                     </styleClass>
                   </Label>
                   <VBox layoutX="50.0" layoutY="125.0" prefHeight="596.0" prefWidth="981.0" spacing="20.0">
                      <children>
@@ -44,10 +48,14 @@
                                  <children>
                                     <HBox alignment="CENTER_RIGHT" prefHeight="41.0" prefWidth="389.0" spacing="10.0">
                                        <children>
-                                          <Label styleClass="font-semibold" text="ฟิลเตอร์ :">
+                                          <Label text="ฟิลเตอร์ :">
                                              <font>
                                                 <Font size="16.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="font-semibold" />
+                                                <String fx:value="text-md" />
+                                             </styleClass>
                                           </Label>
                                           <MenuButton fx:id="FilterMenuButton" minWidth="100.0" mnemonicParsing="false" prefHeight="40.0" styleClass="font-medium" text="ทั้งหมด" textFill="WHITE" wrapText="true" />
                                        </children>

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
@@ -24,15 +25,23 @@
             </Button>
             <VBox>
                <children>
-                  <Label styleClass="font-bold" text="Create New Staff">
+                  <Label text="Create New Staff">
                      <font>
                         <Font size="20.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-bold" />
+                        <String fx:value="text-xl" />
+                     </styleClass>
                   </Label>
-                  <Label styleClass="font-regular" text="เพิ่มข้อมูลเจ้าหน้าที่และอาจารย์">
+                  <Label text="เพิ่มข้อมูลเจ้าหน้าที่และอาจารย์">
                      <font>
                         <Font size="16.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-regular" />
+                        <String fx:value="text-md" />
+                     </styleClass>
                   </Label>
                </children>
             </VBox>
@@ -46,10 +55,14 @@
                      <children>
                         <VBox spacing="5.0">
                            <children>
-                              <Label styleClass="font-medium" text="ตำแหน่ง">
+                              <Label text="ตำแหน่ง">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
                               </Label>
                               <ComboBox fx:id="RoleListComboBox" prefHeight="40.0" prefWidth="400.0" promptText="เลือกตำแหน่ง" />
                            </children>
@@ -58,10 +71,14 @@
                            <children>
                               <VBox spacing="5.0">
                                  <children>
-                                    <Label styleClass="font-medium" text="Firstname">
+                                    <Label text="Firstname">
                                        <font>
                                           <Font size="16.0" />
                                        </font>
+                                       <styleClass>
+                                          <String fx:value="font-medium" />
+                                          <String fx:value="text-md" />
+                                       </styleClass>
                                     </Label>
                                     <Pane>
                                        <children>
@@ -73,10 +90,14 @@
                               </VBox>
                               <VBox spacing="5.0">
                                  <children>
-                                    <Label styleClass="font-medium" text="Lastname">
+                                    <Label text="Lastname">
                                        <font>
                                           <Font size="16.0" />
                                        </font>
+                                       <styleClass>
+                                          <String fx:value="font-medium" />
+                                          <String fx:value="text-md" />
+                                       </styleClass>
                                     </Label>
                                     <Pane>
                                        <children>
@@ -90,10 +111,14 @@
                         </HBox>
                         <VBox spacing="5.0">
                            <children>
-                              <Label styleClass="font-medium" text="Username">
+                              <Label text="Username">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
                               </Label>
                               <Pane>
                                  <children>
@@ -105,10 +130,14 @@
                         </VBox>
                         <VBox spacing="5.0">
                            <children>
-                              <Label styleClass="font-medium" text="Password">
+                              <Label text="Password">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
                               </Label>
                               <HBox spacing="10.0">
                                  <children>
@@ -137,30 +166,42 @@
                      <children>
                         <VBox spacing="5.0">
                            <children>
-                              <Label styleClass="font-medium" text="Faculty">
+                              <Label text="Faculty">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
                               </Label>
                               <ComboBox fx:id="FacultyListComboBox" prefHeight="40.0" prefWidth="400.0" promptText="คณะที่สังกัด" />
                            </children>
                         </VBox>
                         <VBox spacing="5.0">
                            <children>
-                              <Label styleClass="font-medium" text="Department">
+                              <Label text="Department">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
                               </Label>
                               <ComboBox fx:id="DepartmentListComboBox" prefHeight="40.0" prefWidth="400.0" promptText="ภาควิชาที่สังกัด" />
                            </children>
                         </VBox>
                         <VBox spacing="5.0">
                            <children>
-                              <Label styleClass="font-medium" text="Advisor Code">
+                              <Label text="Advisor Code">
                                  <font>
                                     <Font size="16.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
                               </Label>
                               <Pane>
                                  <children>

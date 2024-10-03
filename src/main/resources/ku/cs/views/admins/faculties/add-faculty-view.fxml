@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
@@ -21,15 +22,23 @@
             </Button>
             <VBox>
                <children>
-                  <Label styleClass="font-bold" text="Create New Faculty">
+                  <Label text="Create New Faculty">
                      <font>
                         <Font size="20.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-bold" />
+                        <String fx:value="text-xl" />
+                     </styleClass>
                   </Label>
-                  <Label styleClass="font-regular" text="เพิ่มข้อมูลคณะ">
+                  <Label text="เพิ่มข้อมูลคณะ">
                      <font>
                         <Font size="16.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-regular" />
+                        <String fx:value="text-md" />
+                     </styleClass>
                   </Label>
                </children>
             </VBox>
@@ -39,10 +48,14 @@
          <children>
             <VBox spacing="5.0">
                <children>
-                  <Label styleClass="font-medium" text="Faculty Code">
+                  <Label text="Faculty Code">
                      <font>
                         <Font size="16.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-medium" />
+                        <String fx:value="text-md" />
+                     </styleClass>
                   </Label>
                   <Pane>
                      <children>
@@ -54,10 +67,14 @@
             </VBox>
             <VBox spacing="5.0">
                <children>
-                  <Label styleClass="font-medium" text="Faculty Name">
+                  <Label text="Faculty Name">
                      <font>
                         <Font size="16.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-medium" />
+                        <String fx:value="text-md" />
+                     </styleClass>
                   </Label>
                   <Pane>
                      <children>
