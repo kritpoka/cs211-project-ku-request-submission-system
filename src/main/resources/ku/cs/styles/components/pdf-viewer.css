@@ -1,0 +1,12 @@
+.pdf-view > .border-pane > .tool-bar > .container > .page-control {
+    -fx-spacing: 10px;
+}
+
+.pdf-view > .border-pane > .tool-bar > .container > .search-field {
+    -fx-opacity: 0;
+    -fx-cursor: normal;
+}
+.pdf-view > .border-pane > .tray > .thumbnail-list-view {
+    -fx-pref-width: 200;
+    -fx-focus-traversable: false;
+}

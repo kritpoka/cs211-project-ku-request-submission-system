@@ -14,8 +14,8 @@
 }
 
 .button-danger-outline {
-    -fx-border-width: 1;
-    -fx-background-color: tranparent;
+    -fx-border-width: 1px;
+    -fx-background-color: transparent;
     -fx-border-color: -fx-danger-color;
     -fx-border-radius: 10px;
     -fx-text-fill: -fx-danger-color;
@@ -27,7 +27,7 @@
 
 .button-secondary-outline {
     -fx-border-width: 1;
-    -fx-background-color: tranparent;
+    -fx-background-color: transparent;
     -fx-border-color: -fx-secondary-color;
     -fx-border-radius: 10px;
     -fx-text-fill: -fx-secondary-color;

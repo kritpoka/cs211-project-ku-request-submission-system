@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+<AnchorPane xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.requests.RequestPdfViewerController">
+   <children>
+      <VBox fx:id="Viewer" minHeight="400.0" minWidth="980.0" />
+   </children>
+</AnchorPane>

@@ -18,3 +18,10 @@
     -fx-background-color: #fff5ef;
     -fx-padding: 0px 10px 0px 10px;
 }
+
+.badge-green {
+    -fx-text-fill: -fx-green-color;
+    -fx-background-radius: 10px;
+    -fx-background-color: #efffef;
+    -fx-padding: 0px 10px 0px 10px;
+}

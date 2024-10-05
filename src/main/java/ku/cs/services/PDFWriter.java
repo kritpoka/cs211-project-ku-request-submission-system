@@ -1,0 +1,81 @@
+package ku.cs.services;
+
+import com.itextpdf.forms.PdfAcroForm;
+import com.itextpdf.forms.fields.PdfFormField;
+import com.itextpdf.forms.fields.properties.CheckBoxType;
+import com.itextpdf.kernel.font.PdfFont;
+import com.itextpdf.kernel.font.PdfFontFactory;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfReader;
+import com.itextpdf.kernel.pdf.PdfWriter;
+import com.itextpdf.kernel.utils.PdfMerger;
+import ku.cs.models.requests.types.Request;
+import ku.cs.models.users.roles.Student;
+
+import java.io.IOException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.Map;
+
+public class PDFWriter {
+    private final PdfDocument document;
+    private final PdfFont font;
+    private final Map<String, PdfFormField> fields;
+    private final PdfAcroForm form;
+
+    public PDFWriter(String src, String dest) {
+        try {
+            this.document = new PdfDocument(new PdfReader(src), new PdfWriter(dest));
+            this.font = PdfFontFactory.createFont(
+                    getClass().getResource("/fonts/THSarabunSPK-Regular.ttf").toString(),
+                    PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED
+            );
+            this.form = PdfAcroForm.getAcroForm(document, true);
+            this.fields = form.getAllFormFields();
+
+            for (PdfFormField field : fields.values()) {
+                field.setFontAndSize(font, 16);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void write(String key, String value) {
+        fields.get(key).setValue(value, true);
+    }
+
+    public void writeHeaderRequestForm(Request request) {
+        Student student = request.getStudent();
+        Date date = new Date(request.getUpdatedAt());
+
+        fields.get("ADVISOR_NAME").setValue(student.getAdvisor().getFullName());
+        fields.get("FULL_NAME").setValue(request.getStudent().getFullName());
+
+        String[] studentId = student.getStudentId().split("");
+        for (int i = 1; i <= 10; ++i) {
+            fields.get("STD_ID_" + i).setValue(studentId[i - 1]);
+        }
+
+        fields.get("ACADEMIC_LEVEL").setValue(request.getAcademicLevel().toString());
+        fields.get("FACULTY_NAME").setValue(student.getFaculty().getName());
+        fields.get("DEPARTMENT_NAME").setValue(student.getDepartment().getName());
+        fields.get("PHONE_NUMBER").setValue(request.getPhoneNumber());
+        fields.get("EMAIL").setValue(request.getEmail());
+        fields.get("REASON").setValue(request.getReason());
+        fields.get("DAY").setValue(new SimpleDateFormat("dd").format(date));
+        fields.get("MONTH").setValue(new SimpleDateFormat("MM").format(date));
+        fields.get("YEAR").setValue(new SimpleDateFormat("yyyy").format(date));
+    }
+
+    public void merge(PdfDocument other) {
+        PdfMerger merger = new PdfMerger(document);
+        merger.merge(other, 1, other.getNumberOfPages());
+        merger.close();
+        other.close();
+    }
+
+    public void close() {
+        document.close();
+    }
+}

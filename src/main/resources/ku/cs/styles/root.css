@@ -7,27 +7,28 @@
 @import url("./components/badge.css");
 @import url("./components/scrollbar.css");
 @import url("./components/dialog.css");
-@import url("components/text-size.css");
+@import url("./components/text-size.css");
 @import url("./components/text-area.css");
+@import url("./components/pdf-viewer.css");
 
 @font-face{
     -fx-font-family: "Noto Sans Thai";
-    src: url("../fonts/NotoSansThai-Regular.ttf");
+    src: url("../../../fonts/NotoSansThai-Regular.ttf");
 }
 
 @font-face{
     -fx-font-family: "Noto Sans Thai Medium";
-    src: url("../fonts/NotoSansThai-Medium.ttf");
+    src: url("../../../fonts/NotoSansThai-Medium.ttf");
 }
 
 @font-face{
     -fx-font-family: "Noto Sans Thai SemiBold";
-    src: url("../fonts/NotoSansThai-SemiBold.ttf");
+    src: url("../../../fonts/NotoSansThai-SemiBold.ttf");
 }
 
 @font-face{
     -fx-font-family: "Noto Sans Thai Bold";
-    src: url("../fonts/NotoSansThai-Bold.ttf");
+    src: url("../../../fonts/NotoSansThai-Bold.ttf");
 }
 
 * {
@@ -37,6 +38,7 @@
     -fx-secondary-color: #3F3F3F;
     -fx-blue-color: #175CD3;
     -fx-orange-color: #fd8036;
+    -fx-green-color: #29cc2e;
 }
 
 .root {

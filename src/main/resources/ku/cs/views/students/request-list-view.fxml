@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
+<?import java.lang.String?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
@@ -20,93 +21,98 @@
             <fx:include source="../../components/navbar/navbar.fxml" />
          </left>
          <center>
-            <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <Pane BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="100.0" layoutY="42.0" styleClass="font-regular" text="ติดตามคำร้อง">
+                  <Label layoutX="50.0" layoutY="50.0" text="ติดตามรายการคำร้อง">
                      <font>
-                        <Font size="30.0" />
+                        <Font size="26.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-semibold" />
+                        <String fx:value="text-4xl" />
+                     </styleClass>
                   </Label>
-                  <TableView layoutX="100.0" layoutY="148.0" prefHeight="500.0" prefWidth="904.0">
-                    <columns>
-                      <TableColumn prefWidth="150.0">
-                           <graphic>
-                              <Label styleClass="font-medium" text="รหัสนิสิต">
-                                 <graphic>
-                                    <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" />
-                                 </graphic>
-                              </Label>
-                           </graphic>
-                        </TableColumn>
-                      <TableColumn prefWidth="150.0">
-                           <graphic>
-                              <Label styleClass="font-medium" text="ผู้เขียนคำร้อง">
-                                 <graphic>
-                                    <FontIcon iconLiteral="remixal-ball-pen-line" iconSize="18" />
-                                 </graphic>
-                              </Label>
-                           </graphic>
-                        </TableColumn>
-                        <TableColumn prefWidth="150.0">
-                           <graphic>
-                              <Label styleClass="font-medium" text="ประเภทคำร้อง">
-                                 <graphic>
-                                    <FontIcon iconLiteral="remixal-bill-line" iconSize="18" />
-                                 </graphic>
-                              </Label>
-                           </graphic>
-                        </TableColumn>
-                        <TableColumn prefWidth="150.0">
-                           <graphic>
-                              <Label styleClass="font-medium" text="สถานะคำร้อง">
-                                 <graphic>
-                                    <FontIcon iconLiteral="remixmz-signal-tower-line" iconSize="18" />
-                                 </graphic>
-                              </Label>
-                           </graphic>
-                        </TableColumn>
-                        <TableColumn prefWidth="150.0">
-                           <graphic>
-                              <Label styleClass="font-medium" text="อาจาร์ยที่ปรึกษา">
-                                 <graphic>
-                                    <FontIcon iconLiteral="remixmz-user-star-line" iconSize="18" />
-                                 </graphic>
-                              </Label>
-                           </graphic>
-                        </TableColumn>
-                        <TableColumn prefWidth="150.0">
-                           <graphic>
-                              <Label styleClass="font-medium" text="วันที่และเวลา">
-                                 <graphic>
-                                    <FontIcon iconLiteral="remixmz-time-line" iconSize="18" />
-                                 </graphic>
-                              </Label>
-                           </graphic>
-                        </TableColumn>
-                    </columns>
-                  </TableView>
-                  <Pane layoutX="100.0" layoutY="96.0">
+                  <VBox layoutX="50.0" layoutY="125.0" prefHeight="596.0" prefWidth="994.0" spacing="20.0">
                      <children>
-                        <FontIcon iconLiteral="remixmz-search-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField prefHeight="40.0" promptText="ค้นหา" />
+                        <HBox alignment="CENTER_LEFT" prefWidth="875.0">
+                           <children>
+                              <Pane>
+                                 <children>
+                                    <FontIcon iconLiteral="remixmz-search-2-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                    <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาประเภทคำร้อง...." />
+                                 </children>
+                              </Pane>
+                              <HBox alignment="CENTER_RIGHT" prefHeight="41.0" prefWidth="695.0" spacing="15.0">
+                                 <children>
+                                    <HBox alignment="CENTER_RIGHT" prefHeight="41.0" prefWidth="389.0" spacing="10.0">
+                                       <children>
+                                          <Label text="ฟิลเตอร์ :">
+                                             <font>
+                                                <Font size="16.0" />
+                                             </font>
+                                             <styleClass>
+                                                <String fx:value="font-semibold" />
+                                                <String fx:value="text-md" />
+                                             </styleClass>
+                                          </Label>
+                                          <MenuButton fx:id="FilterMenuButton" minWidth="100.0" mnemonicParsing="false" prefHeight="40.0" styleClass="font-medium" text="ทั้งหมด" textFill="WHITE" wrapText="true" />
+                                       </children>
+                                    </HBox>
+                                 </children>
+                              </HBox>
+                           </children>
+                        </HBox>
+                        <TableView fx:id="Table" focusTraversable="false" prefHeight="533.0" prefWidth="1011.0" stylesheets="@../../styles/components/table.css">
+                           <columns>
+                              <TableColumn fx:id="IDColumn" minWidth="210.0" prefWidth="-1.0" resizable="false">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="เลขคำร้อง">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixal-hashtag" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="TypeColumn" minWidth="180.0" prefWidth="-1.0" resizable="false">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="ประเภทคำร้อง">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixal-article-line" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="StatusColumn" minWidth="200.0" prefWidth="-1.0" resizable="false">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="สถานะคำร้อง">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixal-base-station-line" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="StatusDetailColumn" minWidth="200.0" prefWidth="-1.0" resizable="false">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="รายละเอียดสถานะ">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixmz-text" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="UpdateAtColumn" minWidth="200.0" prefWidth="160.0" resizable="false" sortType="DESCENDING">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="อัพเดทล่าสุด">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixmz-time-line" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                           </columns>
+                        </TableView>
                      </children>
-                  </Pane>
-                  <Label layoutX="763.0" layoutY="101.0" styleClass="font-bold" text="สถานะคำร้อง :">
-                     <font>
-                        <Font size="18.0" />
-                     </font>
-                  </Label>
-                  <MenuButton layoutX="881.0" layoutY="97.0" mnemonicParsing="false" prefHeight="37.0" prefWidth="123.0" styleClass="font-bold" text="ทั้งหมด" textFill="WHITE">
-                    <items>
-                      <MenuItem mnemonicParsing="false" text="กำลังดำเนินการ" />
-                      <MenuItem mnemonicParsing="false" text="ปฎิเสธ" />
-                        <MenuItem mnemonicParsing="false" text="อนุมัติแล้ว" />
-                    </items>
-                     <font>
-                        <Font size="16.0" />
-                     </font>
-                  </MenuButton>
-                  <Button fx:id="detailButton" layoutX="919.0" layoutY="660.0" mnemonicParsing="false" onAction="#onClickDetail" text="detail" />
+                  </VBox>
                </children>
             </Pane>
          </center>

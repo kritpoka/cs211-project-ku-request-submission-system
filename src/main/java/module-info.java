@@ -12,6 +12,10 @@ module ku.cs {
     requires jdk.jdi;
     requires org.apache.commons.lang3;
     requires jdk.jfr;
+    requires kernel;
+    requires forms;
+    requires io;
+    requires com.dlsc.pdfviewfx;
 
     // Export Controllers
     exports ku.cs.cs211671project;
@@ -26,6 +30,8 @@ module ku.cs {
     exports ku.cs.controllers.admins.staffs;
     exports ku.cs.controllers.departments;
     exports ku.cs.controllers.faculties;
+    exports ku.cs.controllers.components.navbar;
+    exports ku.cs.controllers.components.requests;
 
     // Export Models
     exports ku.cs.models.users.roles;
@@ -59,8 +65,9 @@ module ku.cs {
     opens ku.cs.controllers.admins.faculties to javafx.fxml;
     opens ku.cs.controllers.admins.departments to javafx.fxml;
     opens ku.cs.controllers.admins.staffs to javafx.fxml;
-    opens ku.cs.controllers.components.navbar to javafx.fxml;
     opens ku.cs.controllers.departments to javafx.fxml;
     opens ku.cs.controllers.faculties to javafx.fxml;
     opens ku.cs.controllers.students.forms to javafx.fxml;
+    opens ku.cs.controllers.components.navbar to javafx.fxml;
+    opens ku.cs.controllers.components.requests to javafx.fxml;
 }

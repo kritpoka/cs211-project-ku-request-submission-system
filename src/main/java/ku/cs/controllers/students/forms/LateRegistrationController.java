@@ -1,6 +1,8 @@
 package ku.cs.controllers.students.forms;
 
 import com.dustinredmond.fxalert.FXAlert;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfReader;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -8,7 +10,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import ku.cs.models.requests.LateRegistrationList;
-import ku.cs.models.requests.approvers.RequestApprover;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.LateRegistration;
@@ -16,6 +17,7 @@ import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
+import ku.cs.services.PDFWriter;
 import ku.cs.services.Utils;
 
 import java.io.File;
@@ -24,11 +26,10 @@ import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
-import java.util.ArrayList;
 import java.util.UUID;
 
 public class LateRegistrationController {
-    @FXML private ComboBox<String> SexListComboBox;
+    @FXML private ComboBox<String> PrefixListComboBox;
     @FXML private TextField FirstNameTextField;
     @FXML private TextField LastNameTextField;
     @FXML private ComboBox<Integer> AcademicLevelListComboBox;
@@ -50,16 +51,16 @@ public class LateRegistrationController {
         lateRegistrationList = new LateRegistrationList();
         student = (Student)userList.findByUsername(Credential.getUsername());
 
-        setSexListComboBox();
+        setPrefixListComboBox();
         setAcademicLevelListComboBox();
         setDefaultInformation();
     }
 
-    private void setSexListComboBox() {
+    private void setPrefixListComboBox() {
         String[] sex = { "นาย", "นาง", "นางสาว" };
 
-        SexListComboBox.getItems().addAll(sex);
-        SexListComboBox.getSelectionModel().selectFirst();
+        PrefixListComboBox.getItems().addAll(sex);
+        PrefixListComboBox.getSelectionModel().selectFirst();
     }
 
     private void setAcademicLevelListComboBox() {
@@ -79,7 +80,7 @@ public class LateRegistrationController {
     private void onClickUploadFile() {
         FileChooser chooser = new FileChooser();
         chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
-        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select image", "*.png", "*.jpg", "*.jpeg"));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select pdf", "*.pdf"));
 
         file = chooser.showOpenDialog(null);
 
@@ -103,7 +104,7 @@ public class LateRegistrationController {
         if (!isConfirm)
             return;
 
-        SexListComboBox.getSelectionModel().selectFirst();
+        PrefixListComboBox.getSelectionModel().selectFirst();
         AcademicLevelListComboBox.getSelectionModel().selectFirst();
         PhoneNumberTextField.clear();
         EmailTextField.clear();
@@ -112,7 +113,7 @@ public class LateRegistrationController {
 
     @FXML
     private void onClickCreateForm() {
-        String sex = SexListComboBox.getSelectionModel().getSelectedItem();
+        String sex = PrefixListComboBox.getSelectionModel().getSelectedItem();
         Integer academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
         String phoneNumber = PhoneNumberTextField.getText().trim();
         String email = EmailTextField.getText().trim();
@@ -134,41 +135,42 @@ public class LateRegistrationController {
         String requestId = UUID.randomUUID().toString();
         Long timestamp = Utils.getTimestampNow();
 
+        // create directory
+        File destDir = new File("data/requests/attach-files/" + requestId);
+
+        if (!destDir.exists())
+            destDir.mkdirs();
+
+        String sourcePath = "data/requests/forms/LATE_REGISTRATION.pdf";
+        String destPath = destDir + "/request.pdf";
+
         try {
-            File destDir = new File("data/requests/attach-files/" + requestId);
-
-            if (!destDir.exists())
-                destDir.mkdirs();
-
-            String[] fileSplit = file.getName().split("\\.");
-            String filename = "KU1" + "." + fileSplit[fileSplit.length - 1];
-            Path target = FileSystems.getDefault().getPath(
-                    destDir.getAbsolutePath() + System.getProperty("file.separator") + filename
-            );
-            String filePath = destDir + "/" + filename;
-
-            Files.copy(file.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
-
-            lateRegistrationList.add(
-                    new LateRegistration(
-                            requestId,
-                            RequestStatus.NEW_REQUEST,
-                            RequestStatusDetail.PENDING_TO_ADVISOR,
-                            null,
-                            student,
-                            academicLevel,
-                            email,
-                            phoneNumber,
-                            reason,
-                            student.getAdvisor(),
-                            null,
-                            timestamp,
-                            timestamp,
-                            filePath
-                    )
+            LateRegistration request =  new LateRegistration(
+                    requestId,
+                    RequestStatus.NEW_REQUEST,
+                    RequestStatusDetail.PENDING_TO_ADVISOR,
+                    null,
+                    student,
+                    academicLevel,
+                    email,
+                    phoneNumber,
+                    reason,
+                    student.getAdvisor(),
+                    null,
+                    destPath,
+                    timestamp,
+                    timestamp
             );
 
+            lateRegistrationList.add(request);
             lateRegistrationList.save();
+
+            // convert request to pdf
+            PDFWriter pdf = new PDFWriter(sourcePath, destPath);
+            pdf.writeHeaderRequestForm(request);
+            pdf.merge(new PdfDocument(new PdfReader(file)));
+            pdf.close();
+
             FXRouter.goTo("student/request-list");
         } catch (IOException e) {
             FXAlert.showException(e, "เกิดข้อผิดพลาดเกี่ยวกับการอัพโหลดไฟล์", "");

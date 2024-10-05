@@ -50,17 +50,16 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                 Advisor advisor = advisorList.findAdvisorByCode(data[9].trim());
 
                 ArrayList<RequestApprover> requestApprovers = new ArrayList<>();
-
                 for (String str : data[10].trim().split("|")) {
                     requestApprovers.add(
                             requestApproverList.findRequestApproverById(str.trim())
                     );
                 }
 
-                Long createdAt = Long.parseLong(data[11].trim());
-                Long updatedAt = Long.parseLong(data[12].trim());
+                String attachFile = data[11].trim();
 
-                String attachFile = data[13].trim();
+                Long createdAt = Long.parseLong(data[12].trim());
+                Long updatedAt = Long.parseLong(data[13].trim());
 
                 requests.add(new LateRegistration(
                         id,
@@ -74,9 +73,9 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                         reason,
                         advisor,
                         requestApprovers,
+                        attachFile,
                         createdAt,
-                        updatedAt,
-                        attachFile
+                        updatedAt
                 ));
             }
         } catch (Exception e) {
@@ -92,10 +91,10 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
             for (LateRegistration request : data) {
                 ArrayList<String> approversId = new ArrayList<>();
 
-                if (request.getApprovers() != null) {
-                    for (RequestApprover approver : request.getApprovers())
+
+                for (RequestApprover approver : request.getApprovers())
+                    if (approver != null)
                         approversId.add(approver.getId());
-                }
 
                 buffer.append(
                         String.join(",",
@@ -110,9 +109,9 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
                                 String.join("|", approversId),
+                                request.getAttachFile(),
                                 request.getCreatedAt().toString(),
-                                request.getUpdatedAt().toString(),
-                                request.getAttachFile()
+                                request.getUpdatedAt().toString()
                         )
                 );
                 buffer.append("\n");

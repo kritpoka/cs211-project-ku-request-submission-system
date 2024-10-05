@@ -1,6 +1,10 @@
 package ku.cs.models.requests;
 
+import ku.cs.models.requests.types.Request;
+
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -20,6 +24,21 @@ public class RequestList {
 
     public ArrayList<Object> getRequests() {
         return requests;
+    }
+
+    public Object findRequestById(String id) {
+        for (Object obj : requests) {
+            Request request = (Request) obj;
+
+            if (request.isId(id))
+                return obj;
+        }
+
+        return null;
+    }
+
+    public void sort(Comparator cmp) {
+        Collections.sort(requests, cmp);
     }
 
     public List<Object> getRequests(Predicate<Object> predicate) {

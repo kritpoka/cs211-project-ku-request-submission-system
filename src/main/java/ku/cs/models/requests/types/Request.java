@@ -26,10 +26,12 @@ public class Request {
     private Advisor advisor;
     private ArrayList<RequestApprover> approvers;
 
+    private String attachFile;
+
     private Long createdAt;
     private Long updatedAt;
 
-    public Request(String id, RequestType type, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, Long createdAt, Long updatedAt) {
+    public Request(String id, RequestType type, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, String attachFile, Long createdAt, Long updatedAt) {
         this.id = id;
         this.type = type;
         this.status = status;
@@ -41,7 +43,8 @@ public class Request {
         this.phoneNumber = phoneNumber;
         this.reason = reason;
         this.advisor = advisor;
-        this.approvers = approvers;
+        this.approvers = approvers == null ? new ArrayList<>() : approvers;
+        this.attachFile = attachFile;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -106,6 +109,10 @@ public class Request {
         return approvers;
     }
 
+    public String getAttachFile() {
+        return attachFile;
+    }
+
     public Long getCreatedAt() {
         return createdAt;
     }
@@ -118,11 +125,27 @@ public class Request {
         this.approvers.add(approver);
     }
 
+    public boolean isId(String id) {
+        return this.getId().equals(id);
+    }
+
     public boolean isRequestStatus(RequestStatus status) {
         return this.status.equals(status);
     }
 
     public boolean isRequestStatusDetail(RequestStatusDetail statusDetail) {
+        return this.statusDetail.equals(statusDetail);
+    }
+
+    public boolean isTypeLabelContains(String keyword) {
+        return this.getTypeLabel().contains(keyword);
+    }
+
+    public boolean isStatus(RequestStatus status) {
+        return this.status.equals(status);
+    }
+
+    public boolean isStatusDetail(RequestStatusDetail statusDetail) {
         return this.statusDetail.equals(statusDetail);
     }
 }

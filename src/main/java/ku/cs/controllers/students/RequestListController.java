@@ -1,13 +1,127 @@
 package ku.cs.controllers.students;
 
+import javafx.beans.property.SimpleStringProperty;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
+import ku.cs.models.requests.RequestList;
+import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestType;
+import ku.cs.models.requests.types.Request;
 import ku.cs.services.FXRouter;
+import ku.cs.services.Utils;
+import ku.cs.services.comparators.RequestUpdateAtComparator;
 
 import java.io.IOException;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public class RequestListController {
+    @FXML private TextField SearchTextField;
+    @FXML private TableView<Request> Table;
+    @FXML private TableColumn<Request, String> IDColumn;
+    @FXML private TableColumn<Request, String> TypeColumn;
+    @FXML private TableColumn<Request, String> StatusColumn;
+    @FXML private TableColumn<Request, String> StatusDetailColumn;
+    @FXML private TableColumn<Request, String> UpdateAtColumn;
+
+    @FXML private MenuButton FilterMenuButton;
+
+    private RequestList requestList;
+    private RequestStatus selectedRequestStatus;
+
+    private Map<String, RequestStatus> filters;
+
     @FXML
-    private void onClickDetail() throws IOException {
-        FXRouter.goTo("student/request-list-detail");
+    public void initialize() {
+        requestList = new RequestList();
+        filters = new LinkedHashMap<>();
+
+        setTableViewData();
+        setFilterMenuButton();
+
+        initTableViewListener();
+        initTextFieldListener();
+    }
+
+    private void setTableViewData() {
+        IDColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("id"));
+        TypeColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("typeLabel"));
+        StatusColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("statusLabel"));
+        StatusDetailColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("statusDetailLabel"));
+        UpdateAtColumn.setCellValueFactory(data -> {
+            return new SimpleStringProperty(Utils.getDateTimeFormatter(data.getValue().getUpdatedAt()));
+        });
+
+        Table.getItems().clear();
+
+        String keyword = SearchTextField.getText().trim();
+
+        requestList.sort(new RequestUpdateAtComparator());
+
+        for (Object obj : requestList.getRequests())  {
+            Request request = (Request) obj;
+
+            if (selectedRequestStatus == null || request.isStatus(selectedRequestStatus))
+                if (keyword == null || request.isTypeLabelContains(keyword))
+                    Table.getItems().add(request);
+        }
+    }
+
+    private void initTableViewListener() {
+        Table.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Request>() {
+            @Override
+            public void changed(ObservableValue<? extends Request> observable, Request oldValue, Request newValue) {
+                try {
+                    FXRouter.goTo("student/request-detail", newValue.getId());
+                } catch (IOException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        });
+    }
+
+    private void initTextFieldListener() {
+        SearchTextField.textProperty().addListener(new ChangeListener<String>() {
+            @Override
+            public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                setTableViewData();
+            }
+        });
+    }
+
+    private void setFilterMenuButton() {
+        EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e) {
+                String status = ((MenuItem)e.getSource()).getText();
+
+                FilterMenuButton.setText(status);
+                selectedRequestStatus = filters.get(status);
+
+                setTableViewData();
+            }
+        };
+
+        filters.put("ทั้งหมด", null);
+        MenuItem defaultItem = new MenuItem();
+
+        defaultItem.setText("ทั้งหมด");
+        defaultItem.setOnAction(event);
+        FilterMenuButton.getItems().add(defaultItem);
+
+        for (RequestStatus status : RequestStatus.values()) {
+            MenuItem item = new MenuItem();
+            String label = Utils.getRequestStatusLabel(status);
+
+            item.setText(label);
+            item.setOnAction(event);
+
+            filters.put(label, status);
+            FilterMenuButton.getItems().add(item);
+        }
     }
 }
