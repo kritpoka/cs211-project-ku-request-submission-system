@@ -49,7 +49,7 @@ public class PDFWriter {
         }
     }
 
-    public void writeESignature(String key, String value) {
+    public void write(String key, String value) {
         fields.get(key).setValue(value, true);
     }
 
@@ -74,7 +74,7 @@ public class PDFWriter {
         Student student = request.getStudent();
         Date date = new Date(request.getUpdatedAt());
 
-        fields.get("ADVISOR_NAME").setValue(student.getAdvisor().getFullName());
+        fields.get("DEAR_ADVISOR_NAME").setValue(student.getAdvisor().getFullName());
         fields.get("FULL_NAME").setValue(request.getStudent().getFullName());
 
         String[] studentId = student.getStudentId().split("");

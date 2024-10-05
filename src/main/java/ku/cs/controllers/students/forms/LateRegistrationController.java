@@ -33,13 +33,16 @@ public class LateRegistrationController {
     @FXML private TextField PhoneNumberTextField;
     @FXML private TextField EmailTextField;
     @FXML private TextArea ReasonTextArea;
-    @FXML private Label FileNameLabel;
+
+    @FXML private Label AttachFileNameLabel;
+    @FXML private Label SignatureFileNameLabel;
 
     UserList userList;
     Student student;
     LateRegistrationList lateRegistrationList;
 
-    File file;
+    File attachFile;
+    File eSignatureFile;
 
     @FXML
     public void initialize() {
@@ -73,24 +76,45 @@ public class LateRegistrationController {
     }
 
     @FXML
-    private void onClickUploadFile() {
+    private void onClickUploadAttachFile() {
         FileChooser chooser = new FileChooser();
         chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
         chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select pdf", "*.pdf"));
 
-        file = chooser.showOpenDialog(null);
+        attachFile = chooser.showOpenDialog(null);
 
-        if (file == null)
+        if (attachFile == null)
             return;
 
-        double fileSizeInMB = (file.length() / 1024) / 1024;
+        double fileSizeInMB = (attachFile.length() / 1024) / 1024;
 
         if (fileSizeInMB > 1.0) {
-            FXAlert.showWarning("ไฟล์รูปภาพเกิน 1 MB");
+            FXAlert.showWarning("ขนาดไฟล์เกิน 1 MB");
             return;
         }
 
-        FileNameLabel.setText(String.format("%s (%.1f MB)", file.getName(), fileSizeInMB));
+        AttachFileNameLabel.setText(String.format("%s (%.1f MB)", attachFile.getName(), fileSizeInMB));
+    }
+
+    @FXML
+    private void onClickUploadSignatureFile() {
+        FileChooser chooser = new FileChooser();
+        chooser.setInitialDirectory(new File(System.getProperty("user.dir")));
+        chooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select images", "*.png", "*.jpg", "*.jpeg"));
+
+        eSignatureFile = chooser.showOpenDialog(null);
+
+        if (eSignatureFile == null)
+            return;
+
+        double fileSizeInMB = (eSignatureFile.length() / 1024) / 1024;
+
+        if (fileSizeInMB > 1.0) {
+            FXAlert.showWarning("ขนาดไฟล์เกิน 1 MB");
+            return;
+        }
+
+        SignatureFileNameLabel.setText(String.format("%s (%.1f MB)", eSignatureFile.getName(), fileSizeInMB));
     }
 
     @FXML
@@ -118,7 +142,8 @@ public class LateRegistrationController {
         // replace newline to text
         reason = reason.replaceAll("\n", "\\\\n");
 
-        if (sex.isEmpty() || academicLevel == 0 || phoneNumber.isEmpty() || email.isEmpty() || file == null || reason.isEmpty()) {
+        if (sex.isEmpty() || academicLevel == 0 || phoneNumber.isEmpty() || email.isEmpty() ||
+                attachFile == null || eSignatureFile == null || reason.isEmpty()) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
             return;
         }
@@ -131,14 +156,8 @@ public class LateRegistrationController {
         String requestId = UUID.randomUUID().toString();
         Long timestamp = Utils.getTimestampNow();
 
-        // create directory
-        File destDir = new File("data/requests/attach-files/" + requestId);
-
-        if (!destDir.exists())
-            destDir.mkdirs();
-
-        String sourcePath = "data/requests/forms/LATE_REGISTRATION.pdf";
-        String destPath = destDir + "/request.pdf";
+        String sourcePath = "data/requests/prototype-forms/LATE_REGISTRATION.pdf";
+        String destPath = "data/requests/attach-files/" + requestId + ".pdf";
 
         try {
             LateRegistration request =  new LateRegistration(
@@ -161,10 +180,11 @@ public class LateRegistrationController {
             lateRegistrationList.add(request);
             lateRegistrationList.save();
 
-            // convert request to pdf
+            // request to pdf
             PDFWriter pdf = new PDFWriter(sourcePath, destPath);
             pdf.writeHeaderRequestForm(request);
-            pdf.merge(new PdfDocument(new PdfReader(file)));
+            pdf.writeESignature("STUDENT_SIGNATURE", eSignatureFile);
+            pdf.merge(new PdfDocument(new PdfReader(attachFile)));
             pdf.close();
 
             FXRouter.goTo("student/request-list");

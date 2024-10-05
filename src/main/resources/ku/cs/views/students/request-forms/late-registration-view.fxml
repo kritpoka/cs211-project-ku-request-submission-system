@@ -176,33 +176,64 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <VBox>
+                  <HBox spacing="20.0">
                      <children>
-                        <Label text="Upload File">
-                           <font>
-                              <Font size="16.0" />
-                           </font>
-                           <styleClass>
-                              <String fx:value="font-medium" />
-                              <String fx:value="text-md" />
-                           </styleClass>
-                        </Label>
-                        <Label fx:id="FileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ (ขนาดไม่เกิน 1 MB)" />
-                        <Button mnemonicParsing="false" onAction="#onClickUploadFile" prefHeight="40.0" text="เอกสาร (KU1)" textFill="WHITE">
-                           <graphic>
-                              <FontIcon iconColor="WHITE" iconLiteral="remixmz-upload-2-line" iconSize="18" />
-                           </graphic>
-                           <styleClass>
-                              <String fx:value="bg-primary" />
-                              <String fx:value="font-medium" />
-                              <String fx:value="text-md" />
-                           </styleClass>
-                           <VBox.margin>
-                              <Insets top="10.0" />
-                           </VBox.margin>
-                        </Button>
+                        <VBox prefHeight="100.0" prefWidth="280.0">
+                           <children>
+                              <Label text="Upload KU1 File">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Label fx:id="AttachFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 1 MB)" />
+                              <Button mnemonicParsing="false" onAction="#onClickUploadAttachFile" prefHeight="40.0" text="เอกสาร" textFill="WHITE">
+                                 <graphic>
+                                    <FontIcon iconColor="WHITE" iconLiteral="remixmz-upload-2-line" iconSize="18" />
+                                 </graphic>
+                                 <styleClass>
+                                    <String fx:value="bg-primary" />
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Button>
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="280.0">
+                           <children>
+                              <Label text="Upload E-Signature File">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Label fx:id="SignatureFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์รูปภาพ (ขนาดไม่เกิน 1 MB)" />
+                              <Button mnemonicParsing="false" onAction="#onClickUploadSignatureFile" prefHeight="40.0" text="ภาพลายเซ็น" textFill="WHITE">
+                                 <graphic>
+                                    <FontIcon iconColor="WHITE" iconLiteral="remixmz-upload-2-line" iconSize="18" />
+                                 </graphic>
+                                 <styleClass>
+                                    <String fx:value="bg-primary" />
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Button>
+                           </children>
+                        </VBox>
                      </children>
-                  </VBox>
+                  </HBox>
                   <VBox spacing="5.0">
                      <children>
                         <Label text="Reason">
