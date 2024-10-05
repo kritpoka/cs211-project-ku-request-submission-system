@@ -2,36 +2,44 @@ package ku.cs.services;
 
 import com.itextpdf.forms.PdfAcroForm;
 import com.itextpdf.forms.fields.PdfFormField;
-import com.itextpdf.forms.fields.properties.CheckBoxType;
+import com.itextpdf.io.image.ImageDataFactory;
 import com.itextpdf.kernel.font.PdfFont;
 import com.itextpdf.kernel.font.PdfFontFactory;
+import com.itextpdf.kernel.pdf.PdfArray;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfReader;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.kernel.utils.PdfMerger;
+import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Image;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.roles.Student;
 
+import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Map;
 
 public class PDFWriter {
-    private final PdfDocument document;
+    private final PdfDocument pdf;
+    private final Document document;
     private final PdfFont font;
     private final Map<String, PdfFormField> fields;
     private final PdfAcroForm form;
 
     public PDFWriter(String src, String dest) {
         try {
-            this.document = new PdfDocument(new PdfReader(src), new PdfWriter(dest));
+            this.pdf = new PdfDocument(new PdfReader(src), new PdfWriter(dest));
+            this.document = new Document(this.pdf);
             this.font = PdfFontFactory.createFont(
                     getClass().getResource("/fonts/THSarabunSPK-Regular.ttf").toString(),
                     PdfFontFactory.EmbeddingStrategy.FORCE_EMBEDDED
             );
-            this.form = PdfAcroForm.getAcroForm(document, true);
+            this.form = PdfAcroForm.getAcroForm(pdf, true);
             this.fields = form.getAllFormFields();
+            this.pdf.addFont(font);
 
             for (PdfFormField field : fields.values()) {
                 field.setFontAndSize(font, 16);
@@ -41,8 +49,25 @@ public class PDFWriter {
         }
     }
 
-    public void write(String key, String value) {
+    public void writeESignature(String key, String value) {
         fields.get(key).setValue(value, true);
+    }
+
+    public void writeESignature(String key, File file) {
+        try {
+            PdfFormField field = fields.get(key);
+            PdfArray position = field.getWidgets().getFirst().getRectangle();
+            Image image = new Image(ImageDataFactory.create(file.toURI().toString()));
+
+            image.setFixedPosition(
+                    (float) position.getAsNumber(0).getValue(),
+                    (float) position.getAsNumber(1).getValue()
+            );
+            image.scaleAbsolute(110, 16);
+            document.add(image);
+        } catch (MalformedURLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public void writeHeaderRequestForm(Request request) {
@@ -69,13 +94,13 @@ public class PDFWriter {
     }
 
     public void merge(PdfDocument other) {
-        PdfMerger merger = new PdfMerger(document);
+        PdfMerger merger = new PdfMerger(pdf);
         merger.merge(other, 1, other.getNumberOfPages());
         merger.close();
         other.close();
     }
 
     public void close() {
-        document.close();
+        pdf.close();
     }
 }

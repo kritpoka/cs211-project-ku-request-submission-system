@@ -16,6 +16,7 @@ module ku.cs {
     requires forms;
     requires io;
     requires com.dlsc.pdfviewfx;
+    requires layout;
 
     // Export Controllers
     exports ku.cs.cs211671project;

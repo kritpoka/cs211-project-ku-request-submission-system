@@ -101,7 +101,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                                 request.getId(),
                                 String.valueOf(request.getStatus().ordinal()),
                                 String.valueOf(request.getStatusDetail().ordinal()),
-                                request.getRejectReason(),
+                                request.getRejectReason() == null ? "" : request.getRejectReason(),
                                 request.getStudent().getStudentId(),
                                 request.getAcademicLevel().toString(),
                                 request.getEmail().toString(),
