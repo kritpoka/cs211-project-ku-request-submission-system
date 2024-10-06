@@ -11,13 +11,16 @@ import java.util.function.Predicate;
 public class RequestList {
     private ArrayList<Object> requests;
     private LateRegistrationList lateRegistrationRequests;
+    private LeaveOfAbsenceList leaveOfAbsenceList;
 
     public RequestList() {
         lateRegistrationRequests = new LateRegistrationList();
+        leaveOfAbsenceList = new LeaveOfAbsenceList();
 
         requests = new ArrayList<>() {
             {
                 addAll(lateRegistrationRequests.getRequests());
+                addAll(leaveOfAbsenceList.getRequests());
             }
         };
     }

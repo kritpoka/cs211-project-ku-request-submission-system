@@ -19,7 +19,6 @@ public class Request {
 
     private Student student;
     private Integer academicLevel;
-    private String email;
     private String phoneNumber;
     private String reason;
 
@@ -31,7 +30,7 @@ public class Request {
     private Long createdAt;
     private Long updatedAt;
 
-    public Request(String id, RequestType type, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, String attachFile, Long createdAt, Long updatedAt) {
+    public Request(String id, RequestType type, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, String attachFile, Long createdAt, Long updatedAt) {
         this.id = id;
         this.type = type;
         this.status = status;
@@ -39,7 +38,6 @@ public class Request {
         this.rejectReason = rejectReason;
         this.student = student;
         this.academicLevel = academicLevel;
-        this.email = email;
         this.phoneNumber = phoneNumber;
         this.reason = reason;
         this.advisor = advisor;
@@ -87,10 +85,6 @@ public class Request {
 
     public Integer getAcademicLevel() {
         return academicLevel;
-    }
-
-    public String getEmail() {
-        return email;
     }
 
     public String getPhoneNumber() {

@@ -50,10 +50,15 @@ public class CreateRequestFormController {
 
         String path = "/ku/cs/views/students/request-forms/";
 
+        RequestFormPane.getChildren().clear();
         try {
             switch (type) {
                 case LATE_REGISTRATION:
                     path += "late-registration-view.fxml";
+                    break;
+
+                case LEAVE_OF_ABSENCE:
+                    path += "leave-of-absence-view.fxml";
                     break;
             }
 

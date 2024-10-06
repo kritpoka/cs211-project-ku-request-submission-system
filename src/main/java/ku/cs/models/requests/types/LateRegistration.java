@@ -10,7 +10,14 @@ import ku.cs.models.users.roles.Student;
 import java.util.ArrayList;
 
 public class LateRegistration extends Request {
-    public LateRegistration(String id, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String email, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, String attachFile, Long createdAt, Long updatedAt) {
-        super(id, RequestType.LATE_REGISTRATION, status, statusDetail, rejectReason, student, academicLevel, email, phoneNumber, reason, advisor, approvers, attachFile, createdAt, updatedAt);
+    private String email;
+
+    public LateRegistration(String id, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, String attachFile, Long createdAt, Long updatedAt, String email) {
+        super(id, RequestType.LATE_REGISTRATION, status, statusDetail, rejectReason, student, academicLevel, phoneNumber, reason, advisor, approvers, attachFile, createdAt, updatedAt);
+        this.email = email;
+    }
+
+    public String getEmail() {
+        return email;
     }
 }

@@ -1,5 +1,6 @@
 package ku.cs.models.requests.enums;
 
 public enum RequestType {
-    LATE_REGISTRATION
+    LATE_REGISTRATION,
+    LEAVE_OF_ABSENCE,
 }

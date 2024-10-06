@@ -6,7 +6,6 @@ import com.itextpdf.kernel.pdf.PdfReader;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import ku.cs.models.requests.LateRegistrationList;
@@ -15,34 +14,32 @@ import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.LateRegistration;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
-import ku.cs.services.Credential;
-import ku.cs.services.FXRouter;
-import ku.cs.services.PDFWriter;
-import ku.cs.services.Utils;
+import ku.cs.services.*;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
 
 public class LateRegistrationController {
-    @FXML private ComboBox<String> PrefixListComboBox;
     @FXML private TextField FirstNameTextField;
     @FXML private TextField LastNameTextField;
     @FXML private ComboBox<Integer> AcademicLevelListComboBox;
     @FXML private TextField StudentIDTextField;
     @FXML private TextField PhoneNumberTextField;
     @FXML private TextField EmailTextField;
-    @FXML private TextArea ReasonTextArea;
+    @FXML private TextField ReasonTextField;
 
     @FXML private Label AttachFileNameLabel;
     @FXML private Label SignatureFileNameLabel;
 
-    UserList userList;
-    Student student;
-    LateRegistrationList lateRegistrationList;
+    private UserList userList;
+    private Student student;
+    private LateRegistrationList lateRegistrationList;
 
-    File attachFile;
-    File eSignatureFile;
+    private File attachFile;
+    private File eSignatureFile;
+
+    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
@@ -50,16 +47,8 @@ public class LateRegistrationController {
         lateRegistrationList = new LateRegistrationList();
         student = (Student)userList.findByUsername(Credential.getUsername());
 
-        setPrefixListComboBox();
         setAcademicLevelListComboBox();
         setDefaultInformation();
-    }
-
-    private void setPrefixListComboBox() {
-        String[] sex = { "นาย", "นาง", "นางสาว" };
-
-        PrefixListComboBox.getItems().addAll(sex);
-        PrefixListComboBox.getSelectionModel().selectFirst();
     }
 
     private void setAcademicLevelListComboBox() {
@@ -124,27 +113,36 @@ public class LateRegistrationController {
         if (!isConfirm)
             return;
 
-        PrefixListComboBox.getSelectionModel().selectFirst();
         AcademicLevelListComboBox.getSelectionModel().selectFirst();
         PhoneNumberTextField.clear();
         EmailTextField.clear();
-        ReasonTextArea.clear();
+        ReasonTextField.clear();
+
+        attachFile = null;
+        eSignatureFile = null;
+        AttachFileNameLabel.setText("โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 1 MB)");
+        SignatureFileNameLabel.setText("โปรดเลือกไฟล์รูปภาพ (ขนาดไม่เกิน 1 MB)");
     }
 
     @FXML
     private void onClickCreateForm() {
-        String sex = PrefixListComboBox.getSelectionModel().getSelectedItem();
         Integer academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
         String phoneNumber = PhoneNumberTextField.getText().trim();
         String email = EmailTextField.getText().trim();
-        String reason = ReasonTextArea.getText().trim();
+        String reason = ReasonTextField.getText().trim();
 
-        // replace newline to text
-        reason = reason.replaceAll("\n", "\\\\n");
+        if (phoneNumber.length() != 10 || !validator.isNumber(phoneNumber)) {
+            FXAlert.showWarning("รูปแบบเบอร์มือถือไม่ถูกต้อง (10 หลัก)");
+            return;
+        }
 
-        if (sex.isEmpty() || academicLevel == 0 || phoneNumber.isEmpty() || email.isEmpty() ||
-                attachFile == null || eSignatureFile == null || reason.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+        if (!validator.isEmail(email)) {
+            FXAlert.showWarning("รูปแบบอีเมลไม่ถูกต้อง");
+            return;
+        }
+
+        if (reason.isEmpty()) {
+            FXAlert.showWarning("กรุณากรอกเหตุผล");
             return;
         }
 
@@ -167,14 +165,14 @@ public class LateRegistrationController {
                     null,
                     student,
                     academicLevel,
-                    email,
                     phoneNumber,
                     reason,
                     student.getAdvisor(),
                     null,
                     destPath,
                     timestamp,
-                    timestamp
+                    timestamp,
+                    email
             );
 
             lateRegistrationList.add(request);
@@ -183,7 +181,8 @@ public class LateRegistrationController {
             // request to pdf
             PDFWriter pdf = new PDFWriter(sourcePath, destPath);
             pdf.writeHeaderRequestForm(request);
-            pdf.writeESignature("STUDENT_SIGNATURE", eSignatureFile);
+            pdf.write("EMAIL", email);
+            pdf.writeSignature("STUDENT_SIGNATURE", eSignatureFile);
             pdf.merge(new PdfDocument(new PdfReader(attachFile)));
             pdf.close();
 

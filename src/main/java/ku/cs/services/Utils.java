@@ -108,6 +108,7 @@ public class Utils {
     public static String getRequestTypeLabel(RequestType type) {
         return switch (type) {
             case LATE_REGISTRATION -> "ลงทะเบียนเรียนล่าช้า";
+            case LEAVE_OF_ABSENCE -> "ขอลาพักการศึกษา";
         };
     }
 }

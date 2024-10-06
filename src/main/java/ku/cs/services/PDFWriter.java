@@ -42,7 +42,7 @@ public class PDFWriter {
             this.pdf.addFont(font);
 
             for (PdfFormField field : fields.values()) {
-                field.setFontAndSize(font, 16);
+                field.setFontAndSize(font, 14);
             }
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -53,9 +53,10 @@ public class PDFWriter {
         fields.get(key).setValue(value, true);
     }
 
-    public void writeESignature(String key, File file) {
+    public void writeSignature(String key, File file) {
         try {
             PdfFormField field = fields.get(key);
+
             PdfArray position = field.getWidgets().getFirst().getRectangle();
             Image image = new Image(ImageDataFactory.create(file.toURI().toString()));
 
@@ -63,7 +64,7 @@ public class PDFWriter {
                     (float) position.getAsNumber(0).getValue(),
                     (float) position.getAsNumber(1).getValue()
             );
-            image.scaleAbsolute(110, 16);
+            image.scaleAbsolute(100, 16);
             document.add(image);
         } catch (MalformedURLException e) {
             throw new RuntimeException(e);
@@ -86,7 +87,6 @@ public class PDFWriter {
         fields.get("FACULTY_NAME").setValue(student.getFaculty().getName());
         fields.get("DEPARTMENT_NAME").setValue(student.getDepartment().getName());
         fields.get("PHONE_NUMBER").setValue(request.getPhoneNumber());
-        fields.get("EMAIL").setValue(request.getEmail());
         fields.get("REASON").setValue(request.getReason());
         fields.get("DAY").setValue(new SimpleDateFormat("dd").format(date));
         fields.get("MONTH").setValue(new SimpleDateFormat("MM").format(date));

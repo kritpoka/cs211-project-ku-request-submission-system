@@ -1,0 +1,21 @@
+package ku.cs.services;
+
+import java.util.regex.Pattern;
+
+public class Validator {
+    public boolean isThai(String str) {
+      return Pattern.matches("[ก-๙]+", str);
+    }
+
+    public boolean isAlphaNumber(String str) {
+        return Pattern.matches("[a-zA-Z0-9]+", str);
+    }
+
+    public boolean isNumber(String str) {
+        return Pattern.matches("[0-9]+", str);
+    }
+
+    public boolean isEmail(String str) {
+        return Pattern.matches("^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]+$", str);
+    }
+}

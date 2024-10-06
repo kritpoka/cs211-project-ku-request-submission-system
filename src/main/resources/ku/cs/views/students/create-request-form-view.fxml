@@ -27,7 +27,7 @@
                            <children>
                               <HBox alignment="CENTER_LEFT">
                                  <children>
-                                    <Label text="สร้างใบคำร้อง">
+                                    <Label prefHeight="39.0" prefWidth="145.0" text="สร้างใบคำร้อง">
                                        <font>
                                           <Font size="26.0" />
                                        </font>
@@ -36,7 +36,7 @@
                                           <String fx:value="text-3xl" />
                                        </styleClass>
                                     </Label>
-                                    <HBox alignment="CENTER_RIGHT" prefHeight="43.0" prefWidth="831.0" spacing="10.0">
+                                    <HBox alignment="CENTER_RIGHT" prefHeight="43.0" prefWidth="835.0" spacing="10.0">
                                        <children>
                                           <Label text="ประเภท :">
                                              <font>

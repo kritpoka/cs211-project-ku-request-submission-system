@@ -44,22 +44,22 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                 String rejectReason = data[3].trim();
                 Student student = studentList.findStudentById(data[4].trim());
                 Integer academicLevel = Integer.parseInt(data[5].trim());
-                String email = data[6].trim();
-                String phoneNumber = data[7].trim();
-                String reason = data[8].trim();
-                Advisor advisor = advisorList.findAdvisorByCode(data[9].trim());
+                String phoneNumber = data[6].trim();
+                String reason = data[7].trim();
+                Advisor advisor = advisorList.findAdvisorByCode(data[8].trim());
 
                 ArrayList<RequestApprover> requestApprovers = new ArrayList<>();
-                for (String str : data[10].trim().split("|")) {
+                for (String str : data[9].trim().split("|")) {
                     requestApprovers.add(
                             requestApproverList.findRequestApproverById(str.trim())
                     );
                 }
 
-                String attachFile = data[11].trim();
+                String attachFile = data[10].trim();
+                Long createdAt = Long.parseLong(data[11].trim());
+                Long updatedAt = Long.parseLong(data[12].trim());
 
-                Long createdAt = Long.parseLong(data[12].trim());
-                Long updatedAt = Long.parseLong(data[13].trim());
+                String email = data[13].trim();
 
                 requests.add(new LateRegistration(
                         id,
@@ -68,14 +68,14 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                         rejectReason,
                         student,
                         academicLevel,
-                        email,
                         phoneNumber,
                         reason,
                         advisor,
                         requestApprovers,
                         attachFile,
                         createdAt,
-                        updatedAt
+                        updatedAt,
+                        email
                 ));
             }
         } catch (Exception e) {
@@ -104,14 +104,14 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                                 request.getRejectReason() == null ? "" : request.getRejectReason(),
                                 request.getStudent().getStudentId(),
                                 request.getAcademicLevel().toString(),
-                                request.getEmail().toString(),
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
                                 String.join("|", approversId),
                                 request.getAttachFile(),
                                 request.getCreatedAt().toString(),
-                                request.getUpdatedAt().toString()
+                                request.getUpdatedAt().toString(),
+                                request.getEmail().toString()
                         )
                 );
                 buffer.append("\n");
