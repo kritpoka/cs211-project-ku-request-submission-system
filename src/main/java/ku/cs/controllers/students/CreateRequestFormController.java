@@ -8,6 +8,9 @@ import javafx.scene.control.MenuButton;
 import javafx.scene.control.MenuItem;
 import javafx.scene.layout.Pane;
 import ku.cs.models.requests.enums.RequestType;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.Student;
+import ku.cs.services.Credential;
 import ku.cs.services.Utils;
 
 import java.io.IOException;
@@ -20,8 +23,14 @@ public class CreateRequestFormController {
 
     private HashMap<String, RequestType> requestTypes = new LinkedHashMap<>();
 
+    private UserList userList;
+    private Student student;
+
     @FXML
     public void initialize() {
+        userList = new UserList();
+        student = (Student)userList.findByUsername(Credential.getUsername());
+
         setRequestTypeMenuButton();
         setRequestFormPane(RequestType.LATE_REGISTRATION);
     }
@@ -51,15 +60,24 @@ public class CreateRequestFormController {
         String path = "/ku/cs/views/students/request-forms/";
 
         RequestFormPane.getChildren().clear();
-        try {
-            switch (type) {
-                case LATE_REGISTRATION:
-                    path += "late-registration-view.fxml";
-                    break;
 
-                case LEAVE_OF_ABSENCE:
-                    path += "leave-of-absence-view.fxml";
-                    break;
+        try {
+            if (student.getAdvisor() == null) {
+                path = "/ku/cs/components/requests/no-advisor-view.fxml";
+            } else {
+                switch (type) {
+                    case LATE_REGISTRATION:
+                        path += "late-registration-view.fxml";
+                        break;
+
+                    case LEAVE_OF_ABSENCE:
+                        path += "leave-of-absence-view.fxml";
+                        break;
+
+                    case OVER_CREDIT_REGISTRATION:
+                        path += "over-credit-registration-view.fxml";
+                        break;
+                }
             }
 
             RequestFormPane.getChildren().add(

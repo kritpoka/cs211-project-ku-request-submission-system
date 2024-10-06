@@ -1,8 +1,11 @@
 package ku.cs.controllers.components.requests;
 
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
+import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Utils;
@@ -19,16 +22,15 @@ public class RequestHeaderController {
     @FXML private Label StatusLabel;
     @FXML private Label StatusDetailLabel;
 
-    private Object obj;
+    private Request request;
 
-    public void init(Object obj) {
-        this.obj = obj;
+    public void init(Request request) {
+        this.request = request;
 
         setHeaderInfo();
     }
 
     private void setHeaderInfo() {
-        Request request = (Request) this.obj;
         Student student = request.getStudent();
 
         Utils.setImageView(StudentProfileImage, student.getProfileImage(), 128, 128, 10);
@@ -41,5 +43,36 @@ public class RequestHeaderController {
         RequestTypeLabel.setText(request.getTypeLabel());
         StatusLabel.setText(request.getStatusLabel());
         StatusDetailLabel.setText(request.getStatusDetailLabel());
+
+        setStatusLabelStyle();
+        setStatusDetailLabelStyle();
+    }
+
+    private void setStatusLabelStyle() {
+        String styleClass = "";
+        RequestStatus status = request.getStatus();
+
+        if (status.equals(RequestStatus.NEW_REQUEST))
+            styleClass = "badge-blue";
+        else if (status.name().contains("ACCEPT"))
+            styleClass = "badge-green";
+        else
+            styleClass = "badge-red";
+
+        StatusLabel.getStyleClass().add(styleClass);
+    }
+
+    private void setStatusDetailLabelStyle() {
+        String styleClass = "";
+        RequestStatus status = request.getStatus();
+
+        if (status.name().equals("DONE"))
+            styleClass = "badge-green";
+        else if (status.name().contains("REJECT"))
+            styleClass = "badge-red";
+        else
+            styleClass = "badge-primary";
+
+        StatusDetailLabel.getStyleClass().add(styleClass);
     }
 }

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox alignment="CENTER" prefHeight="600.0" prefWidth="980.0" spacing="5.0" styleClass="card">
+         <children>
+            <Label text="ขออภัยคุณยังไม่มีอาจารย์ที่ปรึกษา">
+               <graphic>
+                  <FontIcon fill="#f13e3e" iconLiteral="remixal-alert-line" iconSize="20" />
+               </graphic>
+               <styleClass>
+                  <String fx:value="text-lg" />
+                  <String fx:value="font-semibold" />
+                  <String fx:value="text-danger" />
+               </styleClass>
+            </Label>
+            <Label styleClass="text-small" text="ทำให้ไม่สามารถสร้างใบคำร้องได้โปรดติดต่อเจ้าหน้าที่ภาควิชาที่สังกัด" />
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

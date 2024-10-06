@@ -109,6 +109,7 @@ public class Utils {
         return switch (type) {
             case LATE_REGISTRATION -> "ลงทะเบียนเรียนล่าช้า";
             case LEAVE_OF_ABSENCE -> "ขอลาพักการศึกษา";
+            case OVER_CREDIT_REGISTRATION -> "ลงทะเบียนเกินหน่วยกิต";
         };
     }
 }

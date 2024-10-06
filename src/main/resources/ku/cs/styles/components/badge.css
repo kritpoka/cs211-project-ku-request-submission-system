@@ -1,27 +1,34 @@
 .badge-blue{
     -fx-text-fill: -fx-blue-color;
-    -fx-background-radius: 10px;
+    -fx-background-radius: 5px;
     -fx-background-color: #EFF8FF;
     -fx-padding: 0px 10px 0px 10px;
 }
 
 .badge-red {
     -fx-text-fill: -fx-danger-color;
-    -fx-background-radius: 10px;
+    -fx-background-radius: 5px;
     -fx-background-color: #ffefef;
     -fx-padding: 0px 10px 0px 10px;
 }
 
 .badge-orange {
     -fx-text-fill: -fx-orange-color;
-    -fx-background-radius: 10px;
+    -fx-background-radius: 5px;
     -fx-background-color: #fff5ef;
     -fx-padding: 0px 10px 0px 10px;
 }
 
 .badge-green {
     -fx-text-fill: -fx-green-color;
-    -fx-background-radius: 10px;
+    -fx-background-radius: 5px;
     -fx-background-color: #efffef;
+    -fx-padding: 0px 10px 0px 10px;
+}
+
+.badge-primary {
+    -fx-text-fill: -fx-primary-color;
+    -fx-background-radius: 5px;
+    -fx-background-color: #f4f4f4;
     -fx-padding: 0px 10px 0px 10px;
 }

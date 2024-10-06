@@ -1,5 +1,6 @@
 package ku.cs.models.requests;
 
+import ku.cs.models.requests.types.OverCreditRegistration;
 import ku.cs.models.requests.types.Request;
 
 import java.util.ArrayList;
@@ -12,15 +13,18 @@ public class RequestList {
     private ArrayList<Object> requests;
     private LateRegistrationList lateRegistrationRequests;
     private LeaveOfAbsenceList leaveOfAbsenceList;
+    private OverCreditRegistrationList overCreditRegistrationList;
 
     public RequestList() {
         lateRegistrationRequests = new LateRegistrationList();
         leaveOfAbsenceList = new LeaveOfAbsenceList();
+        overCreditRegistrationList = new OverCreditRegistrationList();
 
         requests = new ArrayList<>() {
             {
                 addAll(lateRegistrationRequests.getRequests());
                 addAll(leaveOfAbsenceList.getRequests());
+                addAll(overCreditRegistrationList.getRequests());
             }
         };
     }

@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.students.forms.OverCreditRegistrationController">
+   <children>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="980.0" styleClass="card">
+         <children>
+            <VBox styleClass="card-header">
+               <children>
+                  <Label text="Request for Over Credit Registration">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <styleClass>
+                        <String fx:value="font-semibold" />
+                        <String fx:value="text-md" />
+                     </styleClass>
+                  </Label>
+                  <Label text="คำร้องลงทะเบียนเกิน 22 หน่วยกิต หรือลงทะเบียนเกิน 7 หน่วยกิตสำหรับภาคฤดูร้อน">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                     <styleClass>
+                        <String fx:value="font-regular" />
+                        <String fx:value="text-sm" />
+                     </styleClass>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+               </padding>
+            </VBox>
+            <VBox prefWidth="978.0" spacing="20.0">
+               <children>
+                  <HBox spacing="20.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="First Name">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="FirstNameTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="310.0" promptText="ชื่อจริง" />
+                                    <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Last Name">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="LastNameTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="310.0" promptText="นามสกุล" />
+                                    <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Student ID">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="StudentIDTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="260.0" promptText="รหัสนิสิต" />
+                                    <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox spacing="20.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Academic Level">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <ComboBox fx:id="AcademicLevelListComboBox" prefHeight="40.0" prefWidth="150.0" promptText="ชั้นปี" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Phone Number">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="PhoneNumberTextField" focusTraversable="false" prefHeight="40.0" prefWidth="280.0" promptText="เบอร์ติดต่อ" />
+                                    <FontIcon iconLiteral="remixmz-phone-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Email">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="EmailTextField" focusTraversable="false" prefHeight="40.0" prefWidth="450.0" promptText="อีเมล" />
+                                    <FontIcon iconLiteral="remixmz-mail-unread-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Reason">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="ReasonTextField" focusTraversable="false" prefHeight="40.0" prefWidth="920.0" promptText="เหตุผล..." />
+                              <FontIcon iconLiteral="remixmz-menu-fold-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Separator prefHeight="0.0" prefWidth="30.0" />
+                        <Label text="ข้อมูลการขอเพิ่มหน่วยกิต">
+                           <styleClass>
+                              <String fx:value="text-small" />
+                              <String fx:value="font-semibold" />
+                           </styleClass>
+                        </Label>
+                        <Separator prefHeight="0.0" prefWidth="712.0" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox spacing="20.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Semester">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="SemesterTextField" focusTraversable="false" prefHeight="40.0" prefWidth="200.0" promptText="ภาคเรียน" />
+                                    <FontIcon iconLiteral="remixmz-sun-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Academic Year">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="AcademicYearTextField" focusTraversable="false" prefHeight="40.0" prefWidth="375.0" promptText="ปีการศึกษา" />
+                                    <FontIcon iconLiteral="remixal-briefcase-4-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="From Credit">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="FromCreditTextField" focusTraversable="false" prefHeight="40.0" prefWidth="305.0" promptText="จำนวนหน่วยกิตเดิม" />
+                                    <FontIcon iconLiteral="remixal-copper-coin-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox spacing="20.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="To Credit">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <TextField fx:id="ToCreditTextField" focusTraversable="false" prefHeight="40.0" prefWidth="305.0" promptText="จำนวนหน่วยกิตใหม่" />
+                                    <FontIcon iconLiteral="remixal-copper-coin-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                 </children>
+                              </Pane>
+                           </children>
+                           <HBox.margin>
+                              <Insets left="615.0" />
+                           </HBox.margin>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox spacing="20.0">
+                     <children>
+                        <VBox prefHeight="100.0" prefWidth="280.0">
+                           <children>
+                              <Label text="Upload KU3 File">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Label fx:id="AttachFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 1 MB)" />
+                              <Button mnemonicParsing="false" onAction="#onClickUploadAttachFile" prefHeight="40.0" text="เอกสาร" textFill="WHITE">
+                                 <graphic>
+                                    <FontIcon iconColor="WHITE" iconLiteral="remixmz-upload-2-line" iconSize="18" />
+                                 </graphic>
+                                 <styleClass>
+                                    <String fx:value="bg-primary" />
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Button>
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="280.0">
+                           <children>
+                              <Label text="Upload E-Signature File">
+                                 <font>
+                                    <Font size="16.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Label fx:id="SignatureFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์รูปภาพ (ขนาดไม่เกิน 1 MB)" />
+                              <Button mnemonicParsing="false" onAction="#onClickUploadSignatureFile" prefHeight="40.0" text="ภาพลายเซ็น" textFill="WHITE">
+                                 <graphic>
+                                    <FontIcon iconColor="WHITE" iconLiteral="remixmz-upload-2-line" iconSize="18" />
+                                 </graphic>
+                                 <styleClass>
+                                    <String fx:value="bg-primary" />
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                                 <VBox.margin>
+                                    <Insets top="10.0" />
+                                 </VBox.margin>
+                              </Button>
+                           </children>
+                        </VBox>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="20.0" />
+                     </VBox.margin>
+                  </HBox>
+                  <HBox alignment="CENTER_RIGHT" spacing="15.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#onClickClearForm" prefHeight="40.0" style="-fx-font-size: 16;" text="ลบข้อมูลทั้งหมด" textFill="WHITE">
+                           <graphic>
+                              <FontIcon iconColor="#f13e3e" iconLiteral="remixal-delete-bin-3-line" iconSize="18" />
+                           </graphic>
+                           <styleClass>
+                              <String fx:value="button-danger-outline" />
+                              <String fx:value="font-medium" />
+                           </styleClass>
+                        </Button>
+                        <Button mnemonicParsing="false" onAction="#onClickCreateForm" prefHeight="40.0" styleClass="bg-primary" text="สร้างคำร้อง" textFill="WHITE">
+                           <graphic>
+                              <FontIcon iconColor="WHITE" iconLiteral="remixmz-pen-nib-line" iconSize="18" />
+                           </graphic>
+                        </Button>
+                     </children>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+               </padding>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

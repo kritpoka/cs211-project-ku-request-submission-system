@@ -245,14 +245,13 @@ public class LeaveOfAbsenceController {
         String phoneNumber = PhoneNumberTextField.getText().trim();
         String reason = ReasonTextField.getText().trim();
         String address = AddressTextField.getText().trim();
-        Integer amountOfAbsence= 0;
+        Integer amountOfAbsence = 0;
         Integer fromSemester = 0;
         Integer fromAcademicYear = 0;
         Integer toSemester = 0;
         Integer toAcademicYear = 0;
         Integer atSemester = 0;
         Integer atAcademicYear = 0;
-
 
         if (phoneNumber.length() != 10 || !validator.isNumber(phoneNumber)) {
             FXAlert.showWarning("รูปแบบเบอร์มือถือไม่ถูกต้อง (10 หลัก)");
@@ -272,7 +271,7 @@ public class LeaveOfAbsenceController {
         try {
             amountOfAbsence = Integer.parseInt(AmountOfAbsenceTextField.getText().trim());
 
-            if (amountOfAbsence <= 0) {
+            if (amountOfAbsence < 1) {
                 FXAlert.showWarning("จำนวนภาคที่ลาต้องอย่างน้อย 1 ภาคเรียน");
                 return;
             }
@@ -283,8 +282,14 @@ public class LeaveOfAbsenceController {
 
         try {
             fromSemester = Integer.parseInt(FromSemesterTextField.getText().trim());
+            toSemester = Integer.parseInt(ToSemesterTextField.getText().trim());
+            atSemester = Integer.parseInt(AtSemesterTextField.getText().trim());
 
-            if (fromSemester < 1 || fromSemester > 2) {
+            if (
+                    (fromSemester < 1 || fromSemester > 2) ||
+                            (toSemester < 1 || toSemester > 2) ||
+                            (atSemester < 1 || atSemester > 2)
+            ) {
                 FXAlert.showWarning("ภาคเรียนต้องเป็น 1 หรือ 2 เท่านั้น (เริ่ม)");
                 return;
             }
@@ -295,51 +300,20 @@ public class LeaveOfAbsenceController {
 
         try {
             fromAcademicYear = Integer.parseInt(FromAcademicYearTextField.getText().trim());
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ปีการศึกษาต้องเป็นตัวเลขเท่านั้น (เริ่ม)");
-            return;
-        }
-
-        try {
-            toSemester = Integer.parseInt(ToSemesterTextField.getText().trim());
-
-            if (toSemester < 1 || toSemester > 2) {
-                FXAlert.showWarning("ภาคเรียนต้องเป็น 1 หรือ 2 เท่านั้น (ถึง)");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ภาคเรียนต้องเป็นตัวเลขเท่านั้น (ถึง)");
-            return;
-        }
-
-        try {
             toAcademicYear = Integer.parseInt(ToAcademicYearTextField.getText().trim());
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ปีการศึกษาต้องเป็นตัวเลขเท่านั้น (ถึง)");
-            return;
-        }
+            atAcademicYear = Integer.parseInt(AtAcademicYearTextField.getText().trim());
 
-        try {
-            atSemester = Integer.parseInt(AtSemesterTextField.getText().trim());
-
-            if (atSemester < 1 || atSemester > 2) {
-                FXAlert.showWarning("ภาคเรียนต้องเป็น 1 หรือ 2 เท่านั้น (ถึง)");
+            if (fromAcademicYear < 1 || toAcademicYear < 1 || atAcademicYear < 1) {
+                FXAlert.showWarning("ปีการศึกษาไม่ถูกต้อง");
                 return;
             }
         } catch (NumberFormatException e) {
-            FXAlert.showWarning("ภาคเรียนต้องเป็นตัวเลขเท่านั้น (ถึง)");
-            return;
-        }
-
-        try {
-            atAcademicYear = Integer.parseInt(AtAcademicYearTextField.getText().trim());
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ปีการศึกษาต้องเป็นตัวเลขเท่านั้น (ปัจจุบัน)");
+            FXAlert.showWarning("ปีการศึกษาต้องเป็นตัวเลขเท่านั้น");
             return;
         }
 
         if (eSignatureFile == null) {
-            FXAlert.showWarning("กรุณาอัพไฟล์ลายเซ็นต์");
+            FXAlert.showWarning("กรุณาอัพโหลดไฟล์แนบให้ครบ");
             return;
         }
 

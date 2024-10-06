@@ -2,6 +2,7 @@ package ku.cs.services.datasources.requests;
 
 
 import ku.cs.models.requests.approvers.RequestApprover;
+import ku.cs.models.requests.enums.RequestApproverStatus;
 import ku.cs.models.users.ApproverList;
 import ku.cs.models.users.roles.Approver;
 import ku.cs.services.Datasource;
@@ -32,7 +33,7 @@ public class RequestApproverListDatasource extends Datasource<RequestApprover> {
                 String approverId = data[0].trim();
                 String requestId = data[1].trim();
                 Approver approver = approverList.findApproverById(data[2].trim());
-                String attachFile = data[3].trim();
+                RequestApproverStatus status = RequestApproverStatus.valueOf(data[3].trim());
                 Long createdAt = Long.parseLong(data[4].trim());
 
                 approvers.add(
@@ -40,7 +41,7 @@ public class RequestApproverListDatasource extends Datasource<RequestApprover> {
                                 approverId,
                                 requestId,
                                 approver,
-                                attachFile,
+                                status,
                                 createdAt
                         )
                 );
@@ -62,7 +63,7 @@ public class RequestApproverListDatasource extends Datasource<RequestApprover> {
                                 requestApprover.getId(),
                                 requestApprover.getRequestId(),
                                 requestApprover.getApprover().getId(),
-                                requestApprover.getAttachFile(),
+                                String.valueOf(requestApprover.getStatus().ordinal()),
                                 requestApprover.getCreatedAt().toString()
                         )
                 );

@@ -20,6 +20,10 @@ public class RequestApproverList {
         datasource.write(requestApprovers);
     }
 
+    public void add(RequestApprover requestApprover){
+        requestApprovers.add(requestApprover);
+    }
+
     public RequestApprover findRequestApproverById(String id){
         for (RequestApprover requestApprover : requestApprovers){
             if (requestApprover.isId(id)) {

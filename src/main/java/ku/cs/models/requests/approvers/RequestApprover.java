@@ -1,19 +1,20 @@
 package ku.cs.models.requests.approvers;
 
+import ku.cs.models.requests.enums.RequestApproverStatus;
 import ku.cs.models.users.roles.Approver;
 
 public class RequestApprover {
     private String id;
     private String requestId;
     private Approver approver;
-    private String attachFile;
+    private RequestApproverStatus status;
     private Long createdAt;
 
-    public RequestApprover(String id, String requestId, Approver approver, String attachFile, Long createdAt) {
+    public RequestApprover(String id, String requestId, Approver approver, RequestApproverStatus status, Long createdAt) {
         this.id = id;
         this.requestId = requestId;
         this.approver = approver;
-        this.attachFile = attachFile;
+        this.status = status;
         this.createdAt = createdAt;
     }
 
@@ -29,8 +30,8 @@ public class RequestApprover {
         return approver;
     }
 
-    public String getAttachFile() {
-        return attachFile;
+    public RequestApproverStatus getStatus() {
+        return status;
     }
 
     public Long getCreatedAt() {
