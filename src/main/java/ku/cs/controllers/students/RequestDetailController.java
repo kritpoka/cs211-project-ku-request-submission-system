@@ -18,7 +18,6 @@ public class RequestDetailController {
     @FXML private VBox RejectReasonView;
     @FXML private Label RejectReasonLabel;
 
-
     private RequestList requestList;
     private Request request;
 
@@ -35,6 +34,7 @@ public class RequestDetailController {
         RejectReasonLabel.setText(
                 rejectReason.isEmpty() ? "คำร้องยังไม่ถูกปฏิเสธ" : rejectReason
         );
+
     }
 
     @FXML

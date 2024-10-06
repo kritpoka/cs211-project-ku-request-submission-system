@@ -46,7 +46,11 @@ public class StudentListDatasource extends Datasource<Student> {
                 String studentId = data[8].trim();
                 Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
                 Department department = departmentList.findDepartmentByCode(data[10].trim());
-                Advisor advisor = advisorList.findAdvisorByCode(data[11].trim());
+                Advisor advisor = null;
+
+                if (data.length > 11) {
+                    advisor = advisorList.findAdvisorByCode(data[11].trim());
+                }
 
                 students.add(
                         new Student(
@@ -89,7 +93,7 @@ public class StudentListDatasource extends Datasource<Student> {
                                 student.getStudentId(),
                                 student.getFaculty().getCode(),
                                 student.getDepartment().getCode(),
-                                student.getAdvisor().getAdvisorCode()
+                                student.getAdvisor() == null ? "" : student.getAdvisor().getAdvisorCode()
                         )
                 );
                 buffer.append("\n");
