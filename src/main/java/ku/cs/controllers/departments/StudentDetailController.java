@@ -26,8 +26,8 @@ public class StudentDetailController {
     public void initialize(){
         userList = new UserList();
 
-        String studentEmail = (String) FXRouter.getData();
-        student = (Student)userList.findByEmail(studentEmail);
+        String studentId = (String) FXRouter.getData();
+        student = (Student)userList.findByStudentId(studentId);
 
         showStudent(student);
 

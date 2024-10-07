@@ -73,9 +73,6 @@ public class Approver {
         return this.id.equals(id);
     }
 
-    public boolean isFullNameContain(String fullName){
-        return this.fullName.contains(fullName);
-    }
     public boolean isFirstName(String firstName) {
         return this.firstName.equals(firstName);
     }
@@ -86,5 +83,9 @@ public class Approver {
 
     public boolean isFullNameContains(String fullName) {
         return this.firstName.contains(fullName) || this.lastName.contains(fullName);
+    }
+
+    public boolean isFullName(String fullName) {
+        return this.fullName.equals(fullName);
     }
 }

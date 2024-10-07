@@ -44,12 +44,12 @@ public class StudentListDatasource extends Datasource<Student> {
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String studentId = data[8].trim();
-                Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
-                Department department = departmentList.findDepartmentByCode(data[10].trim());
+                Faculty faculty = facultyList.findByCode(data[9].trim());
+                Department department = departmentList.findByCode(data[10].trim());
                 Advisor advisor = null;
 
                 if (data.length > 11) {
-                    advisor = advisorList.findAdvisorByCode(data[11].trim());
+                    advisor = advisorList.findByCode(data[11].trim());
                 }
 
                 students.add(

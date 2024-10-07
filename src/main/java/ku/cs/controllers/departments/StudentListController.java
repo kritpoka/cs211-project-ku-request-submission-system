@@ -54,7 +54,7 @@ public class StudentListController {
                 if (newValue != null) {
                     try {
                         // FXRouter.goTo สามารถส่งข้อมูลไปยังหน้าที่ต้องการได้ โดยกำหนดเป็น parameter ที่สอง
-                        FXRouter.goTo("department/student-detail", newValue.getEmail());
+                        FXRouter.goTo("department/student-detail", newValue.getStudentId());
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }

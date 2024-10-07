@@ -5,7 +5,6 @@ import ku.cs.models.requests.approvers.RequestApprover;
 import ku.cs.models.requests.approvers.RequestApproverList;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
-import ku.cs.models.requests.types.LateRegistration;
 import ku.cs.models.requests.types.OverCreditRegistration;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.StudentList;
@@ -43,16 +42,16 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
                 RequestStatus status = RequestStatus.values()[Integer.parseInt(data[1].trim())];
                 RequestStatusDetail statusDetail = RequestStatusDetail.values()[Integer.parseInt(data[2].trim())];
                 String rejectReason = data[3].trim();
-                Student student = studentList.findStudentById(data[4].trim());
+                Student student = studentList.findByStudentId(data[4].trim());
                 Integer academicLevel = Integer.parseInt(data[5].trim());
                 String phoneNumber = data[6].trim();
                 String reason = data[7].trim();
-                Advisor advisor = advisorList.findAdvisorByCode(data[8].trim());
+                Advisor advisor = advisorList.findByCode(data[8].trim());
 
                 ArrayList<RequestApprover> requestApprovers = new ArrayList<>();
                 for (String str : data[9].trim().split("|")) {
                     requestApprovers.add(
-                            requestApproverList.findRequestApproverById(str.trim())
+                            requestApproverList.findById(str.trim())
                     );
                 }
 

@@ -40,8 +40,8 @@ public class DepartmentStaffDatasource extends Datasource<DepartmentStaff> {
                 Long lastLogin = Long.parseLong(data[6].trim());
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
-                Faculty faculty = facultyList.findFacultyByCode(data[8].trim());
-                Department department = departmentList.findDepartmentByCode(data[9].trim());
+                Faculty faculty = facultyList.findByCode(data[8].trim());
+                Department department = departmentList.findByCode(data[9].trim());
 
                 departmentStaffs.add(
                         new DepartmentStaff(

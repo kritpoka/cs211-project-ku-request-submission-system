@@ -24,7 +24,7 @@ public class RequestDetailController {
     @FXML
     private void initialize() {
         requestList = new RequestList();
-        request = (Request) requestList.findRequestById((String)FXRouter.getData());
+        request = (Request) requestList.findById((String)FXRouter.getData());
 
         RequestHeaderController.init(request);
         RequestPdfViewerController.init(new File(request.getAttachFile()));

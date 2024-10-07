@@ -3,9 +3,9 @@ package ku.cs.models.users.roles;
 import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.users.enums.UserRole;
-import ku.cs.models.users.interfaces.Staff;
+import ku.cs.models.users.interfaces.Personnel;
 
-public class DepartmentStaff extends User implements Staff {
+public class DepartmentStaff extends User implements Personnel {
     private Faculty faculty;
     private Department department;
 

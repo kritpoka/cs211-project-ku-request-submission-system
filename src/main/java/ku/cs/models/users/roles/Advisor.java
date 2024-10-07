@@ -3,9 +3,9 @@ package ku.cs.models.users.roles;
 import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.users.enums.UserRole;
-import ku.cs.models.users.interfaces.Staff;
+import ku.cs.models.users.interfaces.Personnel;
 
-public class Advisor extends User implements Staff {
+public class Advisor extends User implements Personnel {
     private String advisorCode;
     private Faculty faculty;
     private Department department;
@@ -21,12 +21,10 @@ public class Advisor extends User implements Staff {
         return advisorCode;
     }
 
-    @Override
     public Faculty getFaculty() {
         return faculty;
     }
 
-    @Override
     public Department getDepartment() {
         return department;
     }
@@ -35,12 +33,10 @@ public class Advisor extends User implements Staff {
         this.advisorCode = advisorCode;
     }
 
-    @Override
     public void setFaculty(Faculty faculty) {
         this.faculty = faculty;
     }
 
-    @Override
     public void setDepartment(Department department) {
         this.department = department;
     }
@@ -49,12 +45,10 @@ public class Advisor extends User implements Staff {
         return this.advisorCode.equals(advisorCode);
     }
 
-    @Override
     public boolean isFaculty(Faculty faculty) {
         return this.faculty.equals(faculty);
     }
 
-    @Override
     public boolean isDepartment(Department department) {
         return this.department.equals(department);
     }

@@ -78,7 +78,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane id="admin/staff-list" onMouseClicked="#onClickStaffsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="admin/personnel-list" onMouseClicked="#onClickStaffsManagement" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="จัดการเจ้าหน้าที่และอาจารย์" BorderPane.alignment="CENTER">
                      <font>

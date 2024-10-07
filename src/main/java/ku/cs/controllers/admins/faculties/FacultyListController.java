@@ -13,7 +13,6 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
-import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
 import ku.cs.services.Validator;
 
@@ -120,46 +119,11 @@ public class FacultyListController {
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String code = FacultyCodeTextField.getText().trim().toUpperCase();
-        String name = FacultyNameTextField.getText().trim();
-
-        if (code.isEmpty() || name.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
-        }
-
-        if (!validator.isAlphaNumber(code)) {
-            FXAlert.showWarning("รหัสคณะต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (!validator.isThai(name)) {
-            FXAlert.showWarning("ชื่อคณะต้องเป็นภาษาไทยเท่านั้น");
-            return;
-        }
-
-        boolean isCodeChanged = !selectedFaculty.isCode(code);
-        boolean isNameChanged = !selectedFaculty.isName(name);
-
-        if (isCodeChanged) {
-            if (facultyList.findFacultyByCode(code) != null) {
-                FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-
-            selectedFaculty.setCode(code);
-        }
-
-        if (isNameChanged) {
-            if (facultyList.findFacultyByName(name) != null) {
-                FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-
-            selectedFaculty.setName(name);
-        }
-
-        facultyList.save();
+        facultyList.updateFacultyByCode(
+                FacultyCodeTextField.getText().trim().toUpperCase(),
+                FacultyNameTextField.getText().trim(),
+                selectedFaculty.getCode()
+        );
 
         reloadFacultyList();
         setTableViewData();

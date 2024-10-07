@@ -122,58 +122,31 @@ public class LateRegistrationController {
 
     @FXML
     private void onClickCreateForm() {
-        Integer academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
+        int academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
         String phoneNumber = PhoneNumberTextField.getText().trim();
         String email = EmailTextField.getText().trim();
         String reason = ReasonTextField.getText().trim();
 
-        if (phoneNumber.length() != 10 || !validator.isNumber(phoneNumber)) {
-            FXAlert.showWarning("รูปแบบเบอร์มือถือไม่ถูกต้อง (10 หลัก)");
-            return;
-        }
-
-        if (!validator.isEmail(email)) {
-            FXAlert.showWarning("รูปแบบอีเมลไม่ถูกต้อง");
-            return;
-        }
-
-        if (reason.isEmpty()) {
-            FXAlert.showWarning("กรุณากรอกเหตุผล");
-            return;
-        }
-
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String requestId = UUID.randomUUID().toString();
-        Long timestamp = Utils.getTimestampNow();
-
-        String sourcePath = "data/requests/prototype-forms/LATE_REGISTRATION.pdf";
-        String destPath = "data/requests/attach-files/" + requestId + ".pdf";
-
         try {
-            LateRegistration request =  new LateRegistration(
-                    requestId,
-                    RequestStatus.NEW_REQUEST,
-                    RequestStatusDetail.PENDING_TO_ADVISOR,
-                    null,
-                    student,
+            if (eSignatureFile == null || attachFile == null)
+                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์แนบให้ครบ");
+
+            LateRegistration request = lateRegistrationList.createRequest(
                     academicLevel,
                     phoneNumber,
                     reason,
-                    student.getAdvisor(),
-                    null,
-                    destPath,
-                    timestamp,
-                    timestamp,
-                    email
+                    email,
+                    student.getUsername()
             );
 
-            lateRegistrationList.add(request);
-            lateRegistrationList.save();
-
             // request to pdf
-            PDFWriter pdf = new PDFWriter(sourcePath, destPath);
+            PDFWriter pdf = new PDFWriter(
+                    "data/requests/prototype-forms/LATE_REGISTRATION.pdf",
+                    request.getAttachFile()
+            );
             pdf.writeHeaderRequestForm(request);
             pdf.write("EMAIL", email);
             pdf.writeSignature("STUDENT_SIGNATURE", eSignatureFile);
@@ -181,8 +154,10 @@ public class LateRegistrationController {
             pdf.close();
 
             FXRouter.goTo("student/request-list");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         } catch (IOException e) {
-            FXAlert.showException(e, "เกิดข้อผิดพลาดเกี่ยวกับการอัพโหลดไฟล์", "");
+            throw new RuntimeException(e);
         }
     }
 }

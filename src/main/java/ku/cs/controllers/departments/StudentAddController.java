@@ -40,34 +40,20 @@ public class StudentAddController {
         String firstName = StudentFirstName.getText();
         String lastName = StudentLastName.getText();
         String email = StudentEmail.getText();
-        String id = StudentId.getText();
+        String studentId = StudentId.getText();
 
-        if(firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || id.isEmpty()){
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            studentList.addNewStudent(
+                    email,
+                    firstName,
+                    lastName,
+                    studentId,
+                    user.getFaculty(),
+                    user.getDepartment()
+            );
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        for(Student obj : studentList.getStudents()){
-            if(obj.getStudentId().equals(id)){
-                FXAlert.showWarning("รหัสนิสิต " + id + " มีอยู่ในระบบแล้ว");
-                return;
-            }
-        }
-
-        studentList.addNewStudent(new Student(
-                null,
-                null,
-                email,
-                firstName,
-                lastName,
-                null,
-                0L,
-                true,
-                id,
-                user.getFaculty(),
-                user.getDepartment(),
-                null
-        ));
 
         Modal.close();
     }

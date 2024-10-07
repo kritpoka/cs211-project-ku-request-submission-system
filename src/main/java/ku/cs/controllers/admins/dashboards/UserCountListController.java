@@ -12,7 +12,7 @@ import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.UserRole;
-import ku.cs.models.users.interfaces.Staff;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.User;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.ReportCountComparator;
@@ -84,10 +84,10 @@ public class UserCountListController {
                             new Report(
                                     faculty.getName(),
                                     userList.getUsers(obj -> {
-                                        if (!(obj instanceof Staff staff))
+                                        if (!(obj instanceof Personnel personnel))
                                             return false;
 
-                                        return ((User)obj).isLoggedIn() && staff.isFaculty(faculty);
+                                        return ((User)obj).isLoggedIn() && personnel.isFaculty(faculty);
                                     }).size()
                             )
                     );
@@ -100,10 +100,10 @@ public class UserCountListController {
                             new Report(
                                     department.getName(),
                                     userList.getUsers(obj -> {
-                                        if (!(obj instanceof Staff staff))
+                                        if (!(obj instanceof Personnel personnel))
                                             return false;
 
-                                        return ((User)obj).isLoggedIn() && staff.isDepartment(department);
+                                        return ((User)obj).isLoggedIn() && personnel.isDepartment(department);
                                     }).size()
                             )
                     );

@@ -131,122 +131,70 @@ public class OverCreditRegistrationController {
 
     @FXML
     private void onClickCreateForm() {
-        Integer academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
+        int academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
         String phoneNumber = PhoneNumberTextField.getText().trim();
         String reason = ReasonTextField.getText().trim();
         String email = EmailTextField.getText().trim();
-        Integer semester = 0;
-        Integer academicYear = 0;
-        Integer fromCredit = 0;
-        Integer toCredit = 0;
-
-        if (phoneNumber.length() != 10 || !validator.isNumber(phoneNumber)) {
-            FXAlert.showWarning("รูปแบบเบอร์มือถือไม่ถูกต้อง (10 หลัก)");
-            return;
-        }
-
-        if (!validator.isEmail(email)) {
-            FXAlert.showWarning("รูปแบบอีเมลไม่ถูกต้อง");
-            return;
-        }
-
-        if (reason.isEmpty()) {
-            FXAlert.showWarning("กรุณากรอกเหตุผล");
-            return;
-        }
-
-
-        try {
-            semester = Integer.parseInt(SemesterTextField.getText().trim());
-
-            if (semester < 1 || semester > 3) {
-                FXAlert.showWarning("ภาคเรียนต้องเป็น 1-3 เท่านั้น");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ภาคเรียนต้องเป็นตัวเลขเท่านั้น");
-            return;
-        }
-
-        try {
-            academicYear = Integer.parseInt(AcademicYearTextField.getText().trim());
-
-            if (academicYear < 1) {
-                FXAlert.showWarning("ปีการศึกษาไม่ถูกต้อง");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ปีการศึกษาต้องเป็นตัวเลขเท่านั้น");
-            return;
-        }
-
-        try {
-            fromCredit = Integer.parseInt(FromCreditTextField.getText().trim());
-            toCredit = Integer.parseInt(ToCreditTextField.getText().trim());
-
-            if (fromCredit < 1 || toCredit < 1) {
-                FXAlert.showWarning("จำนวนหน่วยกิตไม่ถูกต้อง");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("จำนวนหน่วยกิตเป็นตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (attachFile == null || eSignatureFile == null) {
-            FXAlert.showWarning("กรุณาอัพโหลดไฟล์แนบให้ครบ");
-            return;
-        }
+        int semester = 0;
+        int academicYear = 0;
+        int fromCredit = 0;
+        int toCredit = 0;
 
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String requestId = UUID.randomUUID().toString();
-        Long timestamp = Utils.getTimestampNow();
-
-        String sourcePath = "data/requests/prototype-forms/OVER_CREDIT_REGISTRATION.pdf";
-        String destPath = "data/requests/attach-files/" + requestId + ".pdf";
-
         try {
-            OverCreditRegistration request =  new OverCreditRegistration(
-                    requestId,
-                    RequestStatus.NEW_REQUEST,
-                    RequestStatusDetail.PENDING_TO_ADVISOR,
-                    null,
-                    student,
+            semester = Integer.parseInt(SemesterTextField.getText().trim());
+            academicYear = Integer.parseInt(AcademicYearTextField.getText().trim());
+            fromCredit = Integer.parseInt(FromCreditTextField.getText().trim());
+            toCredit = Integer.parseInt(ToCreditTextField.getText().trim());
+
+            if (semester < 1 || semester > 3)
+                throw new IllegalArgumentException("ภาคเรียนต้องเป็น 1-3 เท่านั้น");
+
+            if (academicYear < 1)
+                throw new IllegalArgumentException("ปีการศึกษาไม่ถูกต้อง");
+
+            if (fromCredit < 1 || toCredit < 1)
+                throw new IllegalArgumentException("จำนวนหน่วยกิตไม่ถูกต้อง");
+
+            if (attachFile == null || eSignatureFile == null)
+                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์แนบให้ครบ");
+
+            OverCreditRegistration request = overCreditRegistrationList.createRequest(
                     academicLevel,
                     phoneNumber,
                     reason,
-                    student.getAdvisor(),
-                    null,
-                    destPath,
-                    timestamp,
-                    timestamp,
                     email,
                     semester,
                     academicYear,
                     fromCredit,
-                    toCredit
+                    toCredit,
+                    student.getUsername()
             );
 
-            overCreditRegistrationList.add(request);
-            overCreditRegistrationList.save();
-
             // request to pdf
-            PDFWriter pdf = new PDFWriter(sourcePath, destPath);
+            PDFWriter pdf = new PDFWriter(
+                    "data/requests/prototype-forms/OVER_CREDIT_REGISTRATION.pdf",
+                    request.getAttachFile()
+            );
             pdf.writeHeaderRequestForm(request);
             pdf.write("EMAIL", email);
-            pdf.write("SEMESTER", semester.toString());
-            pdf.write("ACADEMIC_YEAR", academicYear.toString());
-            pdf.write("FROM_CREDIT", fromCredit.toString());
-            pdf.write("TO_CREDIT", toCredit.toString());
+            pdf.write("SEMESTER", String.valueOf(semester));
+            pdf.write("ACADEMIC_YEAR", String.valueOf(academicYear));
+            pdf.write("FROM_CREDIT", String.valueOf(fromCredit));
+            pdf.write("TO_CREDIT", String.valueOf(toCredit));
             pdf.writeSignature("STUDENT_SIGNATURE", eSignatureFile);
             pdf.merge(new PdfDocument(new PdfReader(attachFile)));
             pdf.close();
 
             FXRouter.goTo("student/request-list");
+        } catch (NumberFormatException e) {
+            FXAlert.showWarning("จำนวนทั้งหมดทุกช่องต้องไม่ว่างและเป็นตัวเลขเท่านั้น");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         } catch (IOException e) {
-            FXAlert.showException(e, "เกิดข้อผิดพลาดเกี่ยวกับการอัพโหลดไฟล์", "");
+            throw new RuntimeException(e);
         }
     }
 }

@@ -160,107 +160,46 @@ public class AddStaffController {
         Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
         Department department = DepartmentListComboBox.getSelectionModel().getSelectedItem();
 
-        // validators
-        if (firstName.isEmpty() || lastName.isEmpty() || username.isEmpty() || password.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            switch (userRole) {
+                case FACULTY_STAFF:
+                    facultyStaffList.addNewFacultyStaff(
+                            username,
+                            password,
+                            firstName,
+                            lastName,
+                            faculty
+                    );
+                    break;
+
+                case DEPARTMENT_STAFF:
+                    departmentStaffList.addNewDepartmentStaff(
+                            username,
+                            password,
+                            firstName,
+                            lastName,
+                            faculty,
+                            department
+                    );
+                    break;
+
+                case ADVISOR:
+                    advisorList.addNewAdvisor(
+                                    username,
+                                    password,
+                                    firstName,
+                                    lastName,
+                                    advisorCode,
+                                    faculty,
+                                    department
+                    );
+            }
+
+            clearAllTextFields();
+            Modal.close();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        if (!validator.isThai(firstName) || !validator.isThai(lastName)) {
-            FXAlert.showWarning("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
-            return;
-        }
-
-        if (!validator.min(username, 6)) {
-            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องมีอย่างน้อย 6 ตัวอักษร");
-            return;
-        }
-
-        if (!validator.isAlphaNumber(username)) {
-            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (!validator.isAlphaNumber(advisorCode)) {
-            FXAlert.showWarning("รหัสอาจารย์ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (faculty == null) {
-            FXAlert.showWarning("กรุณาเลือกคณะที่ต้องการให้สังกัด");
-            return;
-        }
-
-        if (!userRole.equals(UserRole.FACULTY_STAFF) && department == null) {
-            FXAlert.showWarning("กรุณาเลือกภาควิชาที่ต้องการให้สังกัด");
-            return;
-        }
-
-        switch (userRole) {
-            case FACULTY_STAFF:
-                facultyStaffList.addNewFacultyStaff(
-                        new FacultyStaff(
-                                username,
-                                Utils.hashPassword(password),
-                                null,
-                                firstName,
-                                lastName,
-                                null,
-                                0L,
-                                true,
-                                faculty
-                        )
-                );
-
-                facultyStaffList.save();
-                break;
-
-            case DEPARTMENT_STAFF:
-                departmentStaffList.addNewDepartmentStaff(
-                        new DepartmentStaff(
-                                username,
-                                Utils.hashPassword(password),
-                                null,
-                                firstName,
-                                lastName,
-                                null,
-                                0L,
-                                true,
-                                faculty,
-                                department
-                        )
-                );
-
-                departmentStaffList.save();
-                break;
-
-            case ADVISOR:
-                if (advisorCode.isEmpty()) {
-                    FXAlert.showWarning("กรุณากรอกรหัสอาจารย์");
-                    return;
-                }
-
-                advisorList.addNewAdvisor(
-                        new Advisor(
-                                username,
-                                Utils.hashPassword(password),
-                                null,
-                                firstName,
-                                lastName,
-                                null,
-                                0L,
-                                true,
-                                advisorCode,
-                                faculty,
-                                department
-                        )
-                );
-
-                advisorList.save();
-        }
-
-        clearAllTextFields();
-        Modal.close();
     }
 
     @FXML

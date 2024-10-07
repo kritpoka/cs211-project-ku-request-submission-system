@@ -1,23 +1,30 @@
 package ku.cs.models.users;
 
+import ku.cs.models.faculties.Department;
+import ku.cs.models.faculties.Faculty;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Personnel;
+import ku.cs.models.users.roles.Advisor;
+import ku.cs.models.users.roles.Student;
+import ku.cs.models.users.roles.User;
+import ku.cs.services.Validator;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.function.Predicate;
-
-import ku.cs.models.users.roles.*;
-import ku.cs.models.users.enums.UserRole;
+import java.util.stream.Stream;
 
 
 public class UserList {
     private ArrayList<Object> users;
-
     private StudentList studentList;
     private AdvisorList advisorList;
     private DepartmentStaffList departmentStaffList;
     private FacultyStaffList facultyStaffList;
     private AdminList adminList;
+    private Validator validator = new Validator();
 
     public UserList() {
         studentList = new StudentList();
@@ -45,29 +52,44 @@ public class UserList {
         adminList.save();
     }
 
-    public Object findByUsername(String username) {
-        for (Object obj : users)
-            if (((User)obj).isUsername(username))
-                return obj;
+    @SafeVarargs
+    private Object findOne(Predicate<Object> ... predicates) {
+        Predicate<Object> filters = Stream
+                .of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
 
-        return null;
+        return users
+                .stream()
+                .filter(filters)
+                .findFirst()
+                .orElse(null);
     }
 
-    public Object findByEmail(String email) {
-        for (Object obj : users)
-            if (((User)obj).isEmail(email))
-                return obj;
-
-        return null;
+    public Object findByUsername(String username) {
+        return findOne(
+                obj -> ((User)obj).isUsername(username)
+        );
     }
 
     public Object findByStudentId(String id) {
-        for (Object obj : users)
-            if(obj instanceof Student)
-                if (((Student)obj).isId(id))
-                    return obj;
+        return findOne(
+                obj -> obj instanceof Student,
+                obj -> ((Student) obj).isId(id)
+        );
+    }
 
-        return null;
+    public Object findByFullName(String fullName) {
+        return findOne(
+                obj -> ((User) obj).isFullName(fullName)
+        );
+    }
+
+    public Object findByAdvisorCode(String advisorCode) {
+        return findOne(
+                obj -> obj instanceof Advisor,
+                obj -> ((Advisor) obj).isAdvisorCode(advisorCode)
+        );
     }
 
     public ArrayList<Object> getUsers() {
@@ -97,20 +119,50 @@ public class UserList {
         return null;
     }
 
-    public boolean isFullNameExist(String fullName) {
-        for (Object obj : users)
-            if (((User)obj).isFullName(fullName))
-                return true;
+    public void updatePersonnelByUsername(String firstName, String lastName, String username, String advisorCode, Faculty faculty, Department department, UserRole role, String oldUsername) {
+        String fullName = firstName + " " + lastName;
 
-        return false;
-    }
+        if (firstName.isEmpty() || lastName.isEmpty())
+            throw new IllegalArgumentException("กรุณากรอกชื่อจริงและนามสกุล");
 
-    public boolean isAdvisorCodeExist(String advisorCode) {
-        for (Object obj : users)
-            if (obj instanceof Advisor)
-                if (((Advisor)obj).isAdvisorCode(advisorCode))
-                    return true;
+        if (!validator.isThai(firstName) || !validator.isThai(lastName))
+            throw new IllegalArgumentException("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
 
-        return false;
+        if (faculty == null)
+            throw new IllegalArgumentException("เลือกคณะที่สังกัด");
+
+        if (role != UserRole.FACULTY_STAFF)
+            if (department == null)
+                throw new IllegalArgumentException("เลือกภาควิชาที่สังกัด");
+
+        User user = (User) findByUsername(oldUsername);
+
+        if (role == UserRole.ADVISOR) {
+            if (advisorCode.isEmpty())
+                throw new IllegalArgumentException("รูปแบบรหัสอาจารย์ไม่ถูกต้อง");
+            else if (!((Advisor) user).isAdvisorCode(advisorCode))
+                if (findByAdvisorCode(advisorCode) != null)
+                    throw new IllegalArgumentException("รหัสอาจารย์นี้มีอยู่ในระบบอยู่แล้ว");
+        }
+
+        if (!username.equals(oldUsername))
+            if (findByUsername(username) != null)
+                throw new IllegalArgumentException("บัญชีผู้ใช้งานนี้มีอยู่ในระบบอยู่แล้ว");
+
+        if (!user.isFullName(fullName))
+            if (findByFullName(fullName) != null)
+                throw new IllegalArgumentException("ชื่อจริงและนามสกุลนี้มีอยู่ในระบบอยู่แล้ว");
+
+        user.setUsername(username);
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+
+        if (role == UserRole.ADVISOR)
+            ((Advisor)user).setAdvisorCode(advisorCode);
+
+        ((Personnel)user).setFaculty(faculty);
+        ((Personnel)user).setDepartment(department);
+
+        saveAll();
     }
 }

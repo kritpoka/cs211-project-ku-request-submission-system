@@ -12,9 +12,7 @@ import javafx.stage.FileChooser;
 import ku.cs.models.requests.LeaveOfAbsenceList;
 import ku.cs.models.requests.courses.Course;
 import ku.cs.models.requests.courses.CourseList;
-import ku.cs.models.requests.enums.RequestStatus;
-import ku.cs.models.requests.enums.RequestStatusDetail;
-import ku.cs.models.requests.types.LeaveOfAbsence;
+import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.*;
@@ -123,32 +121,30 @@ public class LeaveOfAbsenceController {
         String code = CourceCodeTextField.getText();
         String lecturerName = LecturerNameTextField.getText();
 
-        if (code.isEmpty() || lecturerName.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            if (code.isEmpty() || lecturerName.isEmpty())
+                throw new IllegalArgumentException("กรอกข้อมูลไม่ครบถ้วน");
+
+            if (isCourseExist(code))
+                throw new IllegalArgumentException("รหัสวิชานี้มีอยู่ในตารางแล้ว");
+
+            if (courses.size() >= 10)
+                throw new IllegalArgumentException("เพิ่มได้สูงสุด 10 วิชาเท่านั้น");
+
+            courses.add(
+                    new Course(
+                            id,
+                            code,
+                            lecturerName,
+                            null
+                    )
+            );
+
+            setTableViewData();
+            clearAddCourseTextFields();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        if (isCourseExist(code)) {
-            FXAlert.showWarning("รหัสวิชานี้มีอยู่ในตารางแล้ว");
-            return;
-        }
-
-        if (courses.size() == 10) {
-            FXAlert.showWarning("เพิ่มได้สูงสุด 10 วิชาเท่านั้น");
-            return;
-        }
-
-        courses.add(
-                new Course(
-                        id,
-                        code,
-                        lecturerName,
-                        null
-                )
-        );
-
-        setTableViewData();
-        clearAddCourseTextFields();
     }
 
     private void removeCourse(String id) {
@@ -237,106 +233,46 @@ public class LeaveOfAbsenceController {
 
     @FXML
     private void onClickCreateForm() {
-        Integer academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
+        int academicLevel = AcademicLevelListComboBox.getSelectionModel().getSelectedItem();
         String phoneNumber = PhoneNumberTextField.getText().trim();
         String reason = ReasonTextField.getText().trim();
         String address = AddressTextField.getText().trim();
-        Integer amountOfAbsence = 0;
-        Integer fromSemester = 0;
-        Integer fromAcademicYear = 0;
-        Integer toSemester = 0;
-        Integer toAcademicYear = 0;
-        Integer atSemester = 0;
-        Integer atAcademicYear = 0;
-
-        if (phoneNumber.length() != 10 || !validator.isNumber(phoneNumber)) {
-            FXAlert.showWarning("รูปแบบเบอร์มือถือไม่ถูกต้อง (10 หลัก)");
-            return;
-        }
-
-        if (address.isEmpty()) {
-            FXAlert.showWarning("กรุณากรอกที่อยู่");
-            return;
-        }
-
-        if (reason.isEmpty()) {
-            FXAlert.showWarning("กรุณากรอกเหตุผล");
-            return;
-        }
-
-        try {
-            amountOfAbsence = Integer.parseInt(AmountOfAbsenceTextField.getText().trim());
-
-            if (amountOfAbsence < 1) {
-                FXAlert.showWarning("จำนวนภาคที่ลาต้องอย่างน้อย 1 ภาคเรียน");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("จำนวนภาคที่ลาต้องเป็นตัวเลขเท่านั้น");
-            return;
-        }
-
-        try {
-            fromSemester = Integer.parseInt(FromSemesterTextField.getText().trim());
-            toSemester = Integer.parseInt(ToSemesterTextField.getText().trim());
-            atSemester = Integer.parseInt(AtSemesterTextField.getText().trim());
-
-            if (
-                    (fromSemester < 1 || fromSemester > 2) ||
-                            (toSemester < 1 || toSemester > 2) ||
-                            (atSemester < 1 || atSemester > 2)
-            ) {
-                FXAlert.showWarning("ภาคเรียนต้องเป็น 1 หรือ 2 เท่านั้น (เริ่ม)");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ภาคเรียนต้องเป็นตัวเลขเท่านั้น (เริ่ม)");
-            return;
-        }
-
-        try {
-            fromAcademicYear = Integer.parseInt(FromAcademicYearTextField.getText().trim());
-            toAcademicYear = Integer.parseInt(ToAcademicYearTextField.getText().trim());
-            atAcademicYear = Integer.parseInt(AtAcademicYearTextField.getText().trim());
-
-            if (fromAcademicYear < 1 || toAcademicYear < 1 || atAcademicYear < 1) {
-                FXAlert.showWarning("ปีการศึกษาไม่ถูกต้อง");
-                return;
-            }
-        } catch (NumberFormatException e) {
-            FXAlert.showWarning("ปีการศึกษาต้องเป็นตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (eSignatureFile == null) {
-            FXAlert.showWarning("กรุณาอัพโหลดไฟล์แนบให้ครบ");
-            return;
-        }
+        int amountOfAbsence = 0;
+        int fromSemester = 0;
+        int fromAcademicYear = 0;
+        int toSemester = 0;
+        int toAcademicYear = 0;
+        int atSemester = 0;
+        int atAcademicYear = 0;
 
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String requestId = UUID.randomUUID().toString();
-        Long timestamp = Utils.getTimestampNow();
-
-        String sourcePath = "data/requests/prototype-forms/LEAVE_OF_ABSENCE.pdf";
-        String destPath = "data/requests/attach-files/" + requestId + ".pdf";
-
         try {
-            LeaveOfAbsence request = new LeaveOfAbsence(
-                    requestId,
-                    RequestStatus.NEW_REQUEST,
-                    RequestStatusDetail.PENDING_TO_ADVISOR,
-                    null,
-                    student,
+            amountOfAbsence = Integer.parseInt(AmountOfAbsenceTextField.getText().trim());
+            fromSemester = Integer.parseInt(FromSemesterTextField.getText().trim());
+            fromAcademicYear = Integer.parseInt(FromAcademicYearTextField.getText().trim());
+            toSemester = Integer.parseInt(ToSemesterTextField.getText().trim());
+            toAcademicYear = Integer.parseInt(ToAcademicYearTextField.getText().trim());
+            atSemester = Integer.parseInt(AtSemesterTextField.getText().trim());
+            atAcademicYear = Integer.parseInt(AtAcademicYearTextField.getText().trim());
+
+            if (amountOfAbsence < 1)
+                throw new IllegalArgumentException("จำนวนภาคที่ลาต้องอย่างน้อย 1 ภาคเรียน");
+
+            if ((fromSemester < 1 || fromSemester > 2) || (toSemester < 1 || toSemester > 2) || (atSemester < 1 || atSemester > 2))
+                throw new IllegalArgumentException("ภาคเรียนต้องเป็น 1 หรือ 2 เท่านั้น");
+
+            if (fromAcademicYear < 1 || toAcademicYear < 1 || atAcademicYear < 1)
+                throw new IllegalArgumentException("ปีการศึกษาไม่ถูกต้อง");
+
+            if (eSignatureFile == null)
+                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์แนบให้ครบ");
+
+            Request request = leaveOfAbsenceList.createRequest(
                     academicLevel,
                     phoneNumber,
                     reason,
-                    student.getAdvisor(),
-                    null,
-                    destPath,
-                    timestamp,
-                    timestamp,
                     address,
                     amountOfAbsence,
                     fromSemester,
@@ -345,31 +281,35 @@ public class LeaveOfAbsenceController {
                     toAcademicYear,
                     atSemester,
                     atAcademicYear,
-                    courses
+                    courses,
+                    student.getUsername()
             );
 
-            leaveOfAbsenceList.add(request);
-            leaveOfAbsenceList.save();
-
             for (Course course : courses) {
-                course.setRequestId(requestId);
-                courseList.add(course);
+                courseList.addNewCourse(
+                        course.getId(),
+                        course.getCode(),
+                        course.getLecturer(),
+                        request.getId()
+                );
             }
-
             courseList.save();
 
             // request to pdf
-            PDFWriter pdf = new PDFWriter(sourcePath, destPath);
+            PDFWriter pdf = new PDFWriter(
+                    "data/requests/prototype-forms/LEAVE_OF_ABSENCE.pdf",
+                    request.getAttachFile()
+            );
 
             pdf.writeHeaderRequestForm(request);
             pdf.write("ADDRESS", address);
-            pdf.write("AMOUNT_OF_ABSENCE", amountOfAbsence.toString());
-            pdf.write("FROM_SEMESTER", fromSemester.toString());
-            pdf.write("FROM_ACADEMIC_YEAR", fromAcademicYear.toString());
-            pdf.write("TO_SEMESTER", toSemester.toString());
-            pdf.write("TO_ACADEMIC_YEAR", toAcademicYear.toString());
-            pdf.write("AT_SEMESTER", atSemester.toString());
-            pdf.write("AT_ACADEMIC_YEAR", atAcademicYear.toString());
+            pdf.write("AMOUNT_OF_ABSENCE", String.valueOf(amountOfAbsence));
+            pdf.write("FROM_SEMESTER", String.valueOf(fromSemester));
+            pdf.write("FROM_ACADEMIC_YEAR", String.valueOf(fromAcademicYear));
+            pdf.write("TO_SEMESTER", String.valueOf(toSemester));
+            pdf.write("TO_ACADEMIC_YEAR", String.valueOf(toAcademicYear));
+            pdf.write("AT_SEMESTER", String.valueOf(atSemester));
+            pdf.write("AT_ACADEMIC_YEAR", String.valueOf(atAcademicYear));
 
             for (int i = 1; i <= courses.size(); ++i) {
                 pdf.write("COURSE_ID_" + i, courses.get(i - 1).getCode());
@@ -384,6 +324,10 @@ public class LeaveOfAbsenceController {
             pdf.close();
 
             FXRouter.goTo("student/request-list");
+        } catch (NumberFormatException e) {
+            FXAlert.showWarning("จำนวนทั้งหมดทุกช่องต้องไม่ว่างและเป็นตัวเลขเท่านั้น");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

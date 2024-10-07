@@ -13,9 +13,9 @@ import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
-import ku.cs.models.users.interfaces.Staff;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.Validator;
@@ -52,7 +52,7 @@ public class EditStaffController {
         departmentList = new DepartmentList();
         user = (User) userList.findByUsername((String)FXRouter.getData());
 
-        String initFacultyCode = ((Staff)user).getFaculty().getCode();
+        String initFacultyCode = ((Personnel)user).getFaculty().getCode();
 
         // inits
         setFacultyListComboBoxData();
@@ -81,12 +81,12 @@ public class EditStaffController {
         LastNameTextField.setText(user.getLastName());
         UsernameTextField.setText(user.getUsername());
 
-        Staff staff = (Staff) user;
+        Personnel personnel = (Personnel) user;
 
         if (user.isRole(UserRole.FACULTY_STAFF))
         {
             DepartmentListComboBox.setDisable(true);
-            FacultyListComboBox.getSelectionModel().select(staff.getFaculty());
+            FacultyListComboBox.getSelectionModel().select(personnel.getFaculty());
         }
         else
         {
@@ -96,8 +96,8 @@ public class EditStaffController {
                 AdvisorCodeTextField.setText(((Advisor)user).getAdvisorCode());
             }
 
-            FacultyListComboBox.getSelectionModel().select(staff.getFaculty());
-            DepartmentListComboBox.getSelectionModel().select(staff.getDepartment());
+            FacultyListComboBox.getSelectionModel().select(personnel.getFaculty());
+            DepartmentListComboBox.getSelectionModel().select(personnel.getDepartment());
         }
     }
 
@@ -145,95 +145,24 @@ public class EditStaffController {
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String firstName = FirstNameTextField.getText().trim();
-        String lastName = LastNameTextField.getText().trim();
-        String fullName = firstName + " " + lastName;
-        String username = UsernameTextField.getText().trim().toLowerCase();
-        String advisorCode = AdvisorCodeTextField.getText().trim();
-        Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
-        Department department = DepartmentListComboBox.getSelectionModel().getSelectedItem();
+        try {
+            userList.updatePersonnelByUsername(
+                    FirstNameTextField.getText().trim(),
+                    LastNameTextField.getText().trim(),
+                    UsernameTextField.getText().trim().toLowerCase(),
+                    AdvisorCodeTextField.getText().trim(),
+                    FacultyListComboBox.getSelectionModel().getSelectedItem(),
+                    DepartmentListComboBox.getSelectionModel().getSelectedItem(),
+                    user.getRole(),
+                    user.getUsername()
+            );
 
-        if (firstName.isEmpty() || lastName.isEmpty() || fullName.equals(" ") || username.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+            setUserInfo();
+            reloadUser();
+
+            FXAlert.showInfo("ดำเนินการแก้ไขสำเร็จ");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        if (!validator.isThai(firstName) || !validator.isThai(lastName)) {
-            FXAlert.showWarning("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
-            return;
-        }
-
-        if (!validator.min(username, 6)) {
-            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องมีอย่างน้อย 6 ตัวอักษร");
-            return;
-        }
-
-        if (!validator.isAlphaNumber(username)) {
-            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (!validator.isAlphaNumber(advisorCode)) {
-            FXAlert.showWarning("รหัสอาจารย์ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (faculty == null) {
-            FXAlert.showWarning("กรุณาเลือกคณะที่ต้องการให้สังกัด");
-            return;
-        }
-
-        if (!user.isRole(UserRole.FACULTY_STAFF) && department == null) {
-            FXAlert.showWarning("กรุณาเลือกภาควิชาที่ต้องการให้สังกัด");
-            return;
-        }
-
-        if (!user.isFullName(fullName)) {
-            if (userList.isFullNameExist(fullName)) {
-                FXAlert.showWarning("ชื่อจริงหรืิิอนามสกุลนี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-
-            user.setFirstName(firstName);
-            user.setLastName(lastName);
-        }
-
-        if (!user.isUsername(username)) {
-           if (userList.findByUsername(username) != null) {
-               FXAlert.showWarning("บัญชีผู้ใช้งานนี้มีอยู่ในระบบอยู่แล้ว");
-               return;
-           }
-
-           user.setUsername(username);
-        }
-
-        if (user.isRole(UserRole.ADVISOR)) {
-
-            if (advisorCode.isEmpty()) {
-                FXAlert.showWarning("กรุณากรอกรหัสอาจารย์");
-                return;
-            }
-
-            Advisor advisor = (Advisor) user;
-
-            if (!advisor.isAdvisorCode(advisorCode)) {
-                if (userList.isAdvisorCodeExist(advisorCode)) {
-                    FXAlert.showWarning("รหัสอาจารย์นี้มีอยู่ในระบบอยู่แล้ว");
-                    return;
-                }
-
-                advisor.setAdvisorCode(advisorCode);
-            }
-        }
-
-        ((Staff)user).setFaculty(faculty);
-        ((Staff)user).setDepartment(department);
-
-        userList.saveAll();
-
-        setUserInfo();
-        reloadUser();
-
-        FXRouter.goTo("admin/staff-list");
     }
 }

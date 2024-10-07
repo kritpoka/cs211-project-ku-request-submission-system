@@ -14,9 +14,9 @@ import javafx.scene.image.ImageView;
 import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
-import ku.cs.models.users.interfaces.Staff;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
@@ -81,7 +81,7 @@ public class StaffListController {
             return new SimpleStringProperty(data.getValue().getRoleLabel());
         });
         FacultyNameColumn.setCellValueFactory(data -> {
-            Faculty faculty = ((Staff) data.getValue()).getFaculty();
+            Faculty faculty = ((Personnel) data.getValue()).getFaculty();
 
             if (faculty == null)
                 return new SimpleStringProperty("-");
@@ -89,7 +89,7 @@ public class StaffListController {
             return new SimpleStringProperty("คณะ" + faculty.getName());
         });
         DepartmentNameColumn.setCellValueFactory(data -> {
-            Department department = ((Staff) data.getValue()).getDepartment();
+            Department department = ((Personnel) data.getValue()).getDepartment();
 
             if (department == null)
                 return new SimpleStringProperty("-");

@@ -7,11 +7,10 @@ import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import ku.cs.models.faculties.Faculty;
-import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.ApproverList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.ApproverRole;
-import ku.cs.models.users.interfaces.Staff;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Approver;
 import ku.cs.services.Credential;
 import ku.cs.services.Modal;
@@ -24,20 +23,20 @@ public class ApproverListController {
     @FXML TableColumn<Approver, String> PositionColumn;
     @FXML TableColumn<Approver, String> FacultyNamesColumn;
 
-    @FXML TextField FirstNameCodeTextField;
+    @FXML TextField FirstNameTextField;
     @FXML TextField LastNameTextField;
     @FXML ComboBox<ApproverRole> PositionListComboBox;
 
     private UserList userList;
     private ApproverList approverList;
     private Approver selectedApprover;
-    private Staff user;
+    private Personnel user;
 
     @FXML
     public void initialize() {
         userList = new UserList();
         approverList = new ApproverList();
-        user = (Staff) userList.findByUsername(Credential.getUsername());
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
 
         setPositionListComboBox();
         setTableViewData();
@@ -105,13 +104,13 @@ public class ApproverListController {
     }
 
     private void setSelectedApproverInfo() {
-        FirstNameCodeTextField.setText(selectedApprover.getFirstName());
+        FirstNameTextField.setText(selectedApprover.getFirstName());
         LastNameTextField.setText(selectedApprover.getLastName());
     }
 
     private void clearSelectedApproverInfo() {
         selectedApprover = null;
-        FirstNameCodeTextField.setText("");
+        FirstNameTextField.setText("");
         LastNameTextField.setText("");
         PositionListComboBox.getSelectionModel().selectFirst();
     }
@@ -136,37 +135,20 @@ public class ApproverListController {
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String firstName = FirstNameCodeTextField.getText();
-        String lastName = LastNameTextField.getText();
-        ApproverRole role = PositionListComboBox.getSelectionModel().getSelectedItem();
+        try {
+            approverList.updateApproverById(
+                    FirstNameTextField.getText(),
+                    LastNameTextField.getText(),
+                    PositionListComboBox.getSelectionModel().getSelectedItem(),
+                    selectedApprover.getId()
+            );
 
-        if (firstName.isEmpty() || lastName.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+            reloadApproverList();
+            setTableViewData();
+            clearSelectedApproverInfo();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        boolean isFirstNameChanged = !selectedApprover.isFirstName(firstName);
-        boolean isLastNameChanged = !selectedApprover.isLastName(lastName);
-
-        if (isFirstNameChanged || isLastNameChanged) {
-            String fullName = firstName + " " + lastName;
-
-            boolean isNameExist = (approverList.findApproverByFullName(fullName) != null);
-
-            if (isNameExist) {
-                FXAlert.showWarning("ชื่อนี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-        }
-
-        selectedApprover.setFirstName(firstName);
-        selectedApprover.setLastName(lastName);
-        selectedApprover.setRole(role);
-        approverList.save();
-
-        reloadApproverList();
-        setTableViewData();
-        clearSelectedApproverInfo();
     }
 
     @FXML

@@ -52,21 +52,21 @@ public class AddApproverController {
             return;
         }
 
-        boolean isDepartmentCodeExist = departmentList.findDepartmentByCode(code) != null;
+        boolean isDepartmentCodeExist = departmentList.findByCode(code) != null;
 
         if (isDepartmentCodeExist) {
             FXAlert.showWarning("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }
 
-        boolean isDepartmentNameExist = departmentList.findDepartmentByName(name) != null;
+        boolean isDepartmentNameExist = departmentList.findByName(name) != null;
 
         if (isDepartmentNameExist) {
             FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }
 
-        departmentList.addNewDepartment(new Department(code, name, faculty.getCode()));
+        //departmentList.addNewDepartment(new Department(code, name, faculty.getCode()));
 
         Modal.close();
         clearAllTextFields();

@@ -37,7 +37,7 @@ public class FacultyStaffDatasource extends Datasource<FacultyStaff> {
                 Long lastLogin = Long.parseLong(data[6].trim());
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
-                Faculty faculty = facultyList.findFacultyByCode(data[8].trim());
+                Faculty faculty = facultyList.findByCode(data[8].trim());
 
                 facultyStaffs.add(
                         new FacultyStaff(

@@ -42,16 +42,16 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                 RequestStatus status = RequestStatus.values()[Integer.parseInt(data[1].trim())];
                 RequestStatusDetail statusDetail = RequestStatusDetail.values()[Integer.parseInt(data[2].trim())];
                 String rejectReason = data[3].trim();
-                Student student = studentList.findStudentById(data[4].trim());
+                Student student = studentList.findByStudentId(data[4].trim());
                 Integer academicLevel = Integer.parseInt(data[5].trim());
                 String phoneNumber = data[6].trim();
                 String reason = data[7].trim();
-                Advisor advisor = advisorList.findAdvisorByCode(data[8].trim());
+                Advisor advisor = advisorList.findByCode(data[8].trim());
 
                 ArrayList<RequestApprover> requestApprovers = new ArrayList<>();
                 for (String str : data[9].trim().split("|")) {
                     requestApprovers.add(
-                            requestApproverList.findRequestApproverById(str.trim())
+                            requestApproverList.findById(str.trim())
                     );
                 }
 

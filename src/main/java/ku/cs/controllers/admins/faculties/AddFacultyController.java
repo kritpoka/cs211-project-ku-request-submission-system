@@ -45,17 +45,20 @@ public class AddFacultyController {
             return;
         }
 
-        if (facultyList.findFacultyByCode(code) != null) {
+        if (facultyList.findByCode(code) != null) {
             FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }
 
-        if (facultyList.findFacultyByName(name) != null) {
+        if (facultyList.findByName(name) != null) {
             FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
             return;
         }
 
-        facultyList.addNewFaculty(new Faculty(code, name));
+        facultyList.addNewFaculty(
+                FacultyCodeTextField.getText().trim(),
+                FacultyNameTextField.getText().trim()
+        );
 
         Modal.close();
         clearAllTextFields();
