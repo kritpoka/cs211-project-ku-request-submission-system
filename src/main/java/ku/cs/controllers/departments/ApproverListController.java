@@ -144,7 +144,7 @@ public class ApproverListController {
         }
 
         if(!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
-            return
+            return;
 
         String firstName = FirstnameTextField.getText();
         String lastName = LastnameTextField.getText();
