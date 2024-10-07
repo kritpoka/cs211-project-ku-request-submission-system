@@ -40,10 +40,8 @@ public class OverCreditRegistrationController {
     private UserList userList;
     private Student student;
     private OverCreditRegistrationList overCreditRegistrationList;
-
     private File attachFile;
     private File eSignatureFile;
-
     private Validator validator = new Validator();
 
     @FXML
@@ -113,9 +111,7 @@ public class OverCreditRegistrationController {
 
     @FXML
     private void onClickClearForm() {
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         AcademicLevelListComboBox.getSelectionModel().selectFirst();
@@ -202,9 +198,7 @@ public class OverCreditRegistrationController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         String requestId = UUID.randomUUID().toString();

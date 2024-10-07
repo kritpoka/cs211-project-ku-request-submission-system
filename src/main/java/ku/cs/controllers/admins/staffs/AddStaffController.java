@@ -22,6 +22,7 @@ import ku.cs.models.users.roles.FacultyStaff;
 import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
+import ku.cs.services.Validator;
 import ku.cs.services.converters.DepartmentConverter;
 import ku.cs.services.converters.FacultyConverter;
 
@@ -43,6 +44,7 @@ public class AddStaffController {
     private FacultyStaffList facultyStaffList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
+    private Validator validator = new Validator();
 
     HashMap<String, UserRole> roles = new LinkedHashMap<>() {
         {
@@ -161,6 +163,26 @@ public class AddStaffController {
         // validators
         if (firstName.isEmpty() || lastName.isEmpty() || username.isEmpty() || password.isEmpty()) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        if (!validator.isThai(firstName) || !validator.isThai(lastName)) {
+            FXAlert.showWarning("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
+            return;
+        }
+
+        if (!validator.min(username, 6)) {
+            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องมีอย่างน้อย 6 ตัวอักษร");
+            return;
+        }
+
+        if (!validator.isAlphaNumber(username)) {
+            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
+            return;
+        }
+
+        if (!validator.isAlphaNumber(advisorCode)) {
+            FXAlert.showWarning("รหัสอาจารย์ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
             return;
         }
 

@@ -9,6 +9,7 @@ import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.services.Modal;
+import ku.cs.services.Validator;
 import ku.cs.services.converters.FacultyConverter;
 
 public class AddDepartmentController {
@@ -18,6 +19,7 @@ public class AddDepartmentController {
 
     private FacultyList facultyList;
     private DepartmentList departmentList;
+    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
@@ -43,12 +45,22 @@ public class AddDepartmentController {
 
     @FXML
     private void onClickConfirm() {
-        String code = DepartmentCodeTextField.getText().trim();
+        String code = DepartmentCodeTextField.getText().trim().toUpperCase();
         String name = DepartmentNameTextField.getText().trim();
         Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
 
         if (code.isEmpty() || name.isEmpty() || faculty == null) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        if (!validator.isAlphaNumber(code)) {
+            FXAlert.showWarning("รหัสภาควิชาต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
+            return;
+        }
+
+        if (!validator.isThai(name)) {
+            FXAlert.showWarning("ชื่อภาควิชาต้องเป็นภาษาไทยเท่านั้น");
             return;
         }
 

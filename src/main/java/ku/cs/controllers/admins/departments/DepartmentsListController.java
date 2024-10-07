@@ -13,6 +13,7 @@ import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
+import ku.cs.services.Validator;
 import ku.cs.services.converters.FacultyConverter;
 
 public class DepartmentsListController {
@@ -29,7 +30,7 @@ public class DepartmentsListController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Department selectedDepartment;
-
+    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
@@ -127,9 +128,7 @@ public class DepartmentsListController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         String code = DepartmentCodeTextField.getText();
@@ -138,6 +137,16 @@ public class DepartmentsListController {
 
         if (code.isEmpty() || name.isEmpty() || faculty == null) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        if (!validator.isAlphaNumber(code)) {
+            FXAlert.showWarning("รหัสภาควิชาต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
+            return;
+        }
+
+        if (!validator.isThai(name)) {
+            FXAlert.showWarning("ชื่อภาควิชาต้องเป็นภาษาไทยเท่านั้น");
             return;
         }
 

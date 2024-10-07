@@ -55,10 +55,8 @@ public class LeaveOfAbsenceController {
     private CourseList courseList;
     private LeaveOfAbsenceList leaveOfAbsenceList;
     private ArrayList<Course> courses = new ArrayList<Course>();
-
     private File attachFile;
     private File eSignatureFile;
-
     private Validator validator = new Validator();
 
     @FXML
@@ -213,9 +211,7 @@ public class LeaveOfAbsenceController {
 
     @FXML
     private void onClickClearForm() {
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         AcademicLevelListComboBox.getSelectionModel().selectFirst();
@@ -317,9 +313,7 @@ public class LeaveOfAbsenceController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         String requestId = UUID.randomUUID().toString();

@@ -18,6 +18,7 @@ import ku.cs.models.users.enums.UserRole;
 import ku.cs.models.users.interfaces.Staff;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
+import ku.cs.services.Validator;
 import ku.cs.services.converters.DepartmentConverter;
 import ku.cs.services.converters.FacultyConverter;
 
@@ -42,6 +43,7 @@ public class EditStaffController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private User user;
+    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
@@ -140,9 +142,7 @@ public class EditStaffController {
 
     @FXML
     private void onClickConfirm() throws IOException {
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         String firstName = FirstNameTextField.getText().trim();
@@ -155,6 +155,26 @@ public class EditStaffController {
 
         if (firstName.isEmpty() || lastName.isEmpty() || fullName.equals(" ") || username.isEmpty()) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        if (!validator.isThai(firstName) || !validator.isThai(lastName)) {
+            FXAlert.showWarning("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
+            return;
+        }
+
+        if (!validator.min(username, 6)) {
+            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องมีอย่างน้อย 6 ตัวอักษร");
+            return;
+        }
+
+        if (!validator.isAlphaNumber(username)) {
+            FXAlert.showWarning("ชื่อบัญชีผู้ใช้ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
+            return;
+        }
+
+        if (!validator.isAlphaNumber(advisorCode)) {
+            FXAlert.showWarning("รหัสอาจารย์ต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
             return;
         }
 

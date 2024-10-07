@@ -18,4 +18,8 @@ public class Validator {
     public boolean isEmail(String str) {
         return Pattern.matches("^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]+$", str);
     }
+
+    public boolean min(String str, int min) {
+        return str.length() >= min;
+    }
 }

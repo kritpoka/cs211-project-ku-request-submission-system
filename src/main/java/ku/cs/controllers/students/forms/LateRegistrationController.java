@@ -35,10 +35,8 @@ public class LateRegistrationController {
     private UserList userList;
     private Student student;
     private LateRegistrationList lateRegistrationList;
-
     private File attachFile;
     private File eSignatureFile;
-
     private Validator validator = new Validator();
 
     @FXML
@@ -108,9 +106,7 @@ public class LateRegistrationController {
 
     @FXML
     private void onClickClearForm() {
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         AcademicLevelListComboBox.getSelectionModel().selectFirst();
@@ -146,9 +142,7 @@ public class LateRegistrationController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         String requestId = UUID.randomUUID().toString();

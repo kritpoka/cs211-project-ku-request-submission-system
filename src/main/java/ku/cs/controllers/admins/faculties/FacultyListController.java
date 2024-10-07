@@ -15,6 +15,7 @@ import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
+import ku.cs.services.Validator;
 
 public class FacultyListController {
     @FXML TextField SearchTextField;
@@ -27,14 +28,13 @@ public class FacultyListController {
     @FXML TextField FacultyCodeTextField;
     @FXML TextField FacultyNameTextField;
 
-    private UserList userList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Faculty selectedFaculty;
+    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
-        userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
@@ -117,9 +117,7 @@ public class FacultyListController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         String code = FacultyCodeTextField.getText().trim().toUpperCase();
@@ -127,6 +125,16 @@ public class FacultyListController {
 
         if (code.isEmpty() || name.isEmpty()) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
+        }
+
+        if (!validator.isAlphaNumber(code)) {
+            FXAlert.showWarning("รหัสคณะต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
+            return;
+        }
+
+        if (!validator.isThai(name)) {
+            FXAlert.showWarning("ชื่อคณะต้องเป็นภาษาไทยเท่านั้น");
             return;
         }
 
