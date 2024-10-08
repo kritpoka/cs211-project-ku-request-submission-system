@@ -25,9 +25,11 @@ import ku.cs.services.Utils;
 import ku.cs.services.Validator;
 import ku.cs.services.converters.DepartmentConverter;
 import ku.cs.services.converters.FacultyConverter;
+import ku.cs.services.filters.faculties.FilterDepartmentByFaculty;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.List;
 
 public class AddStaffController {
     @FXML ComboBox<String> RoleListComboBox;
@@ -111,10 +113,12 @@ public class AddStaffController {
                 DepartmentListComboBox.getItems().clear();
                 DepartmentListComboBox.setConverter(new DepartmentConverter());
 
-                for (Department department : departmentList.getDepartments()) {
-                    if (department.isFacultyCode(faculty.getCode()))
-                        DepartmentListComboBox.getItems().add(department);
-                }
+                List<Department> departments = departmentList.getDepartments(
+                        new FilterDepartmentByFaculty(faculty)
+                );
+
+                for (Department department : departments)
+                    DepartmentListComboBox.getItems().add(department);
 
                 DepartmentListComboBox.getSelectionModel().selectFirst();
             }

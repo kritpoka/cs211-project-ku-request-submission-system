@@ -22,10 +22,6 @@ public class Student extends User {
         return this.studentId.equals(id);
     }
 
-    public boolean isIdContain(String id) {
-        return this.studentId.contains(id);
-    }
-
     public String getStudentId() {
         return studentId;
     }
@@ -59,13 +55,16 @@ public class Student extends User {
     }
 
     public boolean isFaculty(Faculty faculty) {
-        return this.faculty.equals(faculty);
+        return this.faculty
+                .getCode()
+                .equals(faculty.getCode());
     }
 
     public boolean isDepartment(Department department) {
-        return this.department.equals(department);
+        return this.department
+                .getCode()
+                .equals(department.getCode());
     }
-
     public boolean isAdvisor(Advisor advisor) {
         return this.advisor.equals(advisor);
     }

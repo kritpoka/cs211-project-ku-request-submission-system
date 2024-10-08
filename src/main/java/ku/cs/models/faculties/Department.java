@@ -47,10 +47,6 @@ public class Department {
         return this.facultyCode.equals(facultyCode);
     }
 
-    public boolean isDepartmentNameContains(String name) {
-        return this.name.contains(name);
-    }
-
     @Override
     public boolean equals(Object o) {
         if (!(o instanceof Department other))

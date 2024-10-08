@@ -78,42 +78,35 @@ public class LoginController {
                     clearErrorsLabel();
                 }),
                 new KeyFrame(Duration.seconds(0.5), ignored -> {
-                    if (!validateInputs())
-                        return;
-
                     String username = usernameTextField.getText().trim().toLowerCase();
                     String password = passwordTextField.getText().trim();
 
-                    User user = (User)(userList.login(username, password));
-
-                    if (user == null) {
-                        FXAlert.showError( "ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง");
+                    if (!validateInputs()) {
                         return;
                     }
-
-                    if (!user.getStatus()) {
-                        FXAlert.showError("บัญชีของคุณถูกระงับโปรดติดต่อผู้ดูแลระบบ");
-                        return;
-                    }
-
-                    Credential.set(username);
-
-                    boolean isNeverLogin = user.getLastLogin() == 0;
 
                     try {
+                        User user = userList.login(username, password);
+
+                        Credential.set(username);
                         user.setLastLogin(Utils.getTimestampNow());
+
                         userList.saveAll();
 
-                        switch (user.getRole()) {
-                            case ADVISOR, FACULTY_STAFF, DEPARTMENT_STAFF:
-                                if (isNeverLogin) {
-                                    FXRouter.goTo("setup-new-password");
-                                    break;
-                                }
+                        if (
+                                user.isRole(
+                                        UserRole.ADVISOR,
+                                        UserRole.FACULTY_STAFF,
+                                        UserRole.DEPARTMENT_STAFF
+                                ) &&
+                                user.getLastLogin() == 0
+                        )
+                            FXRouter.goTo("setup-new-password");
+                        else
+                            Utils.goToMainPageOfRole(user.getRole());
 
-                            default:
-                                Utils.goToMainPageOfRole(user.getRole());
-                        }
+                    } catch (IllegalArgumentException e) {
+                        FXAlert.showWarning(e.getMessage());
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }

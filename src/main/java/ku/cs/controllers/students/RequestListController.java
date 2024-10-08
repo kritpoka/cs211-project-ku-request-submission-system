@@ -16,9 +16,12 @@ import ku.cs.models.requests.types.Request;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.RequestUpdateAtComparator;
+import ku.cs.services.filters.requests.FilterRequestByStatus;
+import ku.cs.services.filters.requests.FilterRequestByTypeLabel;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class RequestListController {
@@ -90,19 +93,17 @@ public class RequestListController {
             return new SimpleStringProperty(Utils.getDateTimeFormatter(data.getValue().getUpdatedAt()));
         });
 
-        Table.getItems().clear();
-
-        String keyword = SearchTextField.getText().trim();
-
         requestList.sort(new RequestUpdateAtComparator());
 
-        for (Object obj : requestList.getRequests())  {
-            Request request = (Request) obj;
+        String keyword = SearchTextField.getText().trim();
+        List<Object> requests = requestList.getRequests(
+                new FilterRequestByStatus(selectedRequestStatus),
+                new FilterRequestByTypeLabel(keyword)
+        );
 
-            if (selectedRequestStatus == null || request.isStatus(selectedRequestStatus))
-                if (keyword == null || request.isTypeLabelContains(keyword))
-                    Table.getItems().add(request);
-        }
+        Table.getItems().clear();
+        for (Object obj : requests)
+            Table.getItems().add((Request) obj);
     }
 
     private void initTableViewListener() {

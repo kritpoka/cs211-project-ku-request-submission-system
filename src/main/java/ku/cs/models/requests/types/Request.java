@@ -131,11 +131,14 @@ public class Request {
         return this.statusDetail.equals(statusDetail);
     }
 
-    public boolean isTypeLabelContains(String keyword) {
-        return this.getTypeLabel().contains(keyword);
+    public boolean isType(RequestType type) {
+        return this.type.equals(type);
     }
 
     public boolean isStatus(RequestStatus status) {
+        if (status == null)
+            return true;
+
         return this.status.equals(status);
     }
 

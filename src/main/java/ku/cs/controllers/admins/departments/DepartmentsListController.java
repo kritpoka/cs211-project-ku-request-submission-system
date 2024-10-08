@@ -14,6 +14,9 @@ import ku.cs.models.faculties.FacultyList;
 import ku.cs.services.Modal;
 import ku.cs.services.Validator;
 import ku.cs.services.converters.FacultyConverter;
+import ku.cs.services.filters.faculties.FilterDepartmentByName;
+
+import java.util.List;
 
 public class DepartmentsListController {
     @FXML TextField SearchTextField;
@@ -59,10 +62,12 @@ public class DepartmentsListController {
             return new SimpleStringProperty(faculty.getName());
         });
 
-        Table.getItems().clear();
+        List<Department> departments = departmentList.getDepartments(
+                new FilterDepartmentByName(SearchTextField.getText(), true)
+        );
 
-        for (Department department : departmentList.getDepartments())  {
-            if (department.isDepartmentNameContains(SearchTextField.getText()))
+        Table.getItems().clear();
+        for (Department department : departments)  {
                 Table.getItems().add(department);
         }
     }

@@ -15,6 +15,10 @@ import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.services.Modal;
 import ku.cs.services.Validator;
+import ku.cs.services.filters.faculties.FilterDepartmentByFaculty;
+import ku.cs.services.filters.faculties.FilterFacultyByName;
+
+import java.util.List;
 
 public class FacultyListController {
     @FXML TextField SearchTextField;
@@ -50,23 +54,23 @@ public class FacultyListController {
         FacultyCodesColumn.setCellValueFactory(new PropertyValueFactory<>("code"));
         FacultyNamesColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         DepartmentAmountsColumn.setCellValueFactory(data -> {
-            int count = 0;
-
-            for (Department department : departmentList.getDepartments()) {
-                if (department.isFacultyCode(data.getValue().getCode()))
-                        ++count;
-            }
-
-            return new SimpleIntegerProperty(count).asObject();
+            return new SimpleIntegerProperty(
+                    departmentList
+                            .getDepartments(
+                                    new FilterDepartmentByFaculty(data.getValue())
+                            )
+                            .size()
+            ).asObject();
         });
         Table.getItems().clear();
 
         String keyword = SearchTextField.getText().trim();
+        List<Faculty> faculties = facultyList.getFaculties(
+                new FilterFacultyByName(keyword, true)
+        );
 
-        for (Faculty faculty : facultyList.getFaculties())  {
-            if (faculty.isFacultyNameContains(keyword))
-                Table.getItems().add(faculty);
-        }
+        for (Faculty faculty : faculties)
+            Table.getItems().add(faculty);
     }
 
     private void reloadFacultyList() {

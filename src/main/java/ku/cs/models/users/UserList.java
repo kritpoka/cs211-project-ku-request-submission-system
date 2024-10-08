@@ -92,31 +92,29 @@ public class UserList {
         );
     }
 
-    public ArrayList<Object> getUsers() {
-        return users;
-    }
+    @SafeVarargs
+    public final List<Object> getUsers(Predicate<Object>... predicates) {
+        Predicate<Object> allPredicate = Stream.of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
 
-    public List<Object> getUsers(Predicate<Object> predicate) {
-        return users.stream().filter(predicate).toList();
+        return users.stream().filter(allPredicate).toList();
     }
 
     public void sort(Comparator<Object> cmp){
         Collections.sort(users, cmp);
     }
 
-    public Object login(String username, String password) {
-        Object obj = findByUsername(username);
+    public User login(String username, String password) {
+        User user = (User)findByUsername(username);
 
-        if (obj == null)
-            return null;
+        if (user == null || !user.comparePassword(password))
+            throw new IllegalArgumentException("ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง");
 
-        User user = (User) obj;
-        boolean isValid = user.comparePassword(password);
+        if (user.isSuspended())
+            throw new IllegalArgumentException("บัญชีของคุณถูกระงับโปรดติดต่อผู้ดูแลระบบ");
 
-        if (isValid)
-            return obj;
-
-        return null;
+        return user;
     }
 
     public void updatePersonnelByUsername(String firstName, String lastName, String username, String advisorCode, Faculty faculty, Department department, UserRole role, String oldUsername) {

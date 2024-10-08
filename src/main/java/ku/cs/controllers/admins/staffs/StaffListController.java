@@ -20,9 +20,12 @@ import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
+import ku.cs.services.filters.users.FilterUserByRole;
+import ku.cs.services.filters.users.FilterUserByUsername;
 
 import java.io.IOException;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class StaffListController {
@@ -103,19 +106,21 @@ public class StaffListController {
 
             return new SimpleStringProperty(advisor.getAdvisorCode());
         });
-        Table.getItems().clear();
 
         String keyword = SearchTextField.getText().trim();
+        List<Object> users = userList.getUsers(
+                new FilterUserByRole(
+                        UserRole.ADVISOR,
+                        UserRole.FACULTY_STAFF,
+                        UserRole.DEPARTMENT_STAFF
+                ),
+                new FilterUserByRole(selectedUserRoleFilter),
+                new FilterUserByUsername(keyword, true)
+        );
 
-        for (Object obj : userList.getUsers()) {
-            User user = (User) obj;
-
-            switch (user.getRole()) {
-                case FACULTY_STAFF, DEPARTMENT_STAFF, ADVISOR:
-                   if (user.isRole(selectedUserRoleFilter) && user.isUsernameContains(keyword))
-                       Table.getItems().add(user);
-            }
-        }
+        Table.getItems().clear();
+        for (Object obj : users)
+            Table.getItems().add((User) obj);
     }
 
     private void reloadUserList() {

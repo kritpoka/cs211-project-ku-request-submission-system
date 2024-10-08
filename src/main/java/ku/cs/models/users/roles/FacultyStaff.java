@@ -35,7 +35,9 @@ public class FacultyStaff extends User implements Personnel {
 
     @Override
     public boolean isFaculty(Faculty faculty) {
-        return this.faculty.equals(faculty);
+        return this.faculty
+                .getCode()
+                .equals(faculty.getCode());
     }
 
     @Override

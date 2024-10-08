@@ -4,6 +4,7 @@ import ku.cs.services.Validator;
 import ku.cs.services.datasources.faculties.DepartmentListDatasource;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -46,8 +47,13 @@ public class DepartmentList {
         return findOne(department -> department.isName(name));
     }
 
-    public ArrayList<Department> getDepartments() {
-        return departments;
+    @SafeVarargs
+    public final List<Department> getDepartments(Predicate<Department>... predicates) {
+        Predicate<Department> allPredicate = Stream.of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return departments.stream().filter(allPredicate).toList();
     }
 
     public void addNewDepartment(String code, String name, Faculty faculty) {

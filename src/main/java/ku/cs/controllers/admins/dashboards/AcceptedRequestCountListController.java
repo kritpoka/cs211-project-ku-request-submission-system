@@ -16,6 +16,9 @@ import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.UserList;
 import ku.cs.services.comparators.ReportCountComparator;
+import ku.cs.services.filters.requests.FilterRequestByDepartment;
+import ku.cs.services.filters.requests.FilterRequestByFaculty;
+import ku.cs.services.filters.requests.FilterRequestByStatus;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -70,10 +73,10 @@ public class AcceptedRequestCountListController {
                     reports.add(
                             new Report(
                                     faculty.getName(),
-                                    requestList.getRequests(obj -> {
-                                        Request request = (Request) obj;
-                                        return request.isRequestStatus(RequestStatus.DEAN_ACCEPTED);
-                                    }).size()
+                                    requestList.getRequests(
+                                            new FilterRequestByStatus(RequestStatus.DEAN_ACCEPTED),
+                                            new FilterRequestByFaculty(faculty)
+                                    ).size()
                             )
                     );
                 }
@@ -84,10 +87,10 @@ public class AcceptedRequestCountListController {
                     reports.add(
                             new Report(
                                     department.getName(),
-                                    requestList.getRequests(obj -> {
-                                        Request request = (Request) obj;
-                                        return request.isRequestStatus(RequestStatus.DEPARTMENT_HEAD_ACCEPT);
-                                    }).size()
+                                    requestList.getRequests(
+                                            new FilterRequestByStatus(RequestStatus.DEPARTMENT_HEAD_ACCEPT),
+                                            new FilterRequestByDepartment(department)
+                                    ).size()
                             )
                     );
                 }

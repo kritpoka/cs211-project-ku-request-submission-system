@@ -37,11 +37,15 @@ public class DepartmentStaff extends User implements Personnel {
 
     @Override
     public boolean isFaculty(Faculty faculty) {
-        return this.faculty.equals(faculty);
+        return this.faculty
+                .getCode()
+                .equals(faculty.getCode());
     }
 
     @Override
     public boolean isDepartment(Department department) {
-        return this.department.equals(department);
+        return this.department
+                .getCode()
+                .equals(department.getCode());
     }
 }

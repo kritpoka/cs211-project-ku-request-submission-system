@@ -18,11 +18,12 @@ import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
-import ku.cs.services.Validator;
 import ku.cs.services.converters.DepartmentConverter;
 import ku.cs.services.converters.FacultyConverter;
+import ku.cs.services.filters.faculties.FilterDepartmentByFaculty;
 
 import java.io.IOException;
+import java.util.List;
 
 public class EditStaffController {
 
@@ -43,7 +44,6 @@ public class EditStaffController {
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private User user;
-    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
@@ -52,11 +52,9 @@ public class EditStaffController {
         departmentList = new DepartmentList();
         user = (User) userList.findByUsername((String)FXRouter.getData());
 
-        String initFacultyCode = ((Personnel)user).getFaculty().getCode();
-
         // inits
         setFacultyListComboBoxData();
-        setDepartmentListComboBoxData(initFacultyCode);
+        setDepartmentListComboBoxData(((Personnel)user).getFaculty());
         setUserInfo();
 
         // listeners
@@ -114,14 +112,16 @@ public class EditStaffController {
         }
     }
 
-    private void setDepartmentListComboBoxData(String facultyCode) {
+    private void setDepartmentListComboBoxData(Faculty faculty) {
         DepartmentListComboBox.getItems().clear();
         DepartmentListComboBox.setConverter(new DepartmentConverter());
 
-        for (Department department : departmentList.getDepartments()) {
-            if (department.isFacultyCode(facultyCode))
+        List<Department> departments = departmentList.getDepartments(
+            new FilterDepartmentByFaculty(faculty)
+        );
+
+        for (Department department : departments)
                 DepartmentListComboBox.getItems().add(department);
-        }
 
         DepartmentListComboBox.getSelectionModel().selectFirst();
     }
@@ -130,7 +130,7 @@ public class EditStaffController {
         FacultyListComboBox.valueProperty().addListener(new ChangeListener<Faculty>() {
             @Override
             public void changed(ObservableValue<? extends Faculty> observableValue, Faculty t, Faculty faculty) {
-                setDepartmentListComboBoxData(faculty.getCode());
+                setDepartmentListComboBoxData(faculty);
             }
         });
     }

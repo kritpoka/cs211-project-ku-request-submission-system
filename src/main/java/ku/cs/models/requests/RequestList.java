@@ -1,5 +1,6 @@
 package ku.cs.models.requests;
 
+import ku.cs.models.faculties.Department;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.roles.Advisor;
 
@@ -48,15 +49,17 @@ public class RequestList {
         return findOne(obj -> ((Request)obj).isId(id));
     }
 
+    @SafeVarargs
+    public final List<Object> getRequests(Predicate<Object>... predicates) {
+        Predicate<Object> allPredicate = Stream.of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return requests.stream().filter(allPredicate).toList();
+    }
+
     public void sort(Comparator cmp) {
         Collections.sort(requests, cmp);
     }
 
-    public ArrayList<Object> getRequests() {
-        return requests;
-    }
-
-    public List<Object> getRequests(Predicate<Object> predicate) {
-        return requests.stream().filter(predicate).toList();
-    }
 }

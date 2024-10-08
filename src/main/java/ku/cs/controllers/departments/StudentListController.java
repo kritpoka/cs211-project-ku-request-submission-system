@@ -4,22 +4,20 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
-import ku.cs.models.faculties.FacultyList;
-import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
-import ku.cs.services.datasources.users.StudentListDatasource;
+import ku.cs.services.filters.users.FilterUserByStudentId;
 
 import java.io.IOException;
+import java.util.List;
 
 public class StudentListController {
     private UserList userList;
@@ -82,16 +80,15 @@ public class StudentListController {
         department.setCellValueFactory(new PropertyValueFactory<Student, String>("department"));
 //        advisor.setCellValueFactory(new PropertyValueFactory<Student, String>("advisor"));
 
-        studentListTableView.getItems().clear();
 
         String keyword = SearchTextField.getText();
+        List<Object> users = userList.getUsers(
+                new FilterUserByStudentId(keyword)
+        );
 
-        for (Object obj : userList.getUsers())
-            if (obj instanceof Student){
-                student = (Student) obj;
-                if(student.isIdContain(keyword))
-                    studentListTableView.getItems().add((Student) obj);
-            }
+        studentListTableView.getItems().clear();
+        for (Object obj : users)
+            studentListTableView.getItems().add((Student) obj);
     }
 
     private void reloadUserList() {

@@ -12,10 +12,12 @@ import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.UserRole;
-import ku.cs.models.users.interfaces.Personnel;
-import ku.cs.models.users.roles.User;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.ReportCountComparator;
+import ku.cs.services.filters.users.FilterUserByDepartment;
+import ku.cs.services.filters.users.FilterUserByFaculty;
+import ku.cs.services.filters.users.FilterUserByLoggedIn;
+import ku.cs.services.filters.users.FilterUserByRole;
 
 import java.util.*;
 
@@ -69,10 +71,10 @@ public class UserCountListController {
                     reports.add(
                             new Report(
                                     Utils.getRoleLabel(role),
-                                    userList.getUsers(obj -> {
-                                        User user = (User) obj;
-                                        return user.isLoggedIn() && user.isRole(role);
-                                    }).size()
+                                    userList.getUsers(
+                                            new FilterUserByLoggedIn(),
+                                            new FilterUserByRole(role)
+                                    ).size()
                             )
                     );
                 }
@@ -83,12 +85,15 @@ public class UserCountListController {
                     reports.add(
                             new Report(
                                     faculty.getName(),
-                                    userList.getUsers(obj -> {
-                                        if (!(obj instanceof Personnel personnel))
-                                            return false;
-
-                                        return ((User)obj).isLoggedIn() && personnel.isFaculty(faculty);
-                                    }).size()
+                                    userList.getUsers(
+                                            new FilterUserByLoggedIn(),
+                                            new FilterUserByRole(
+                                                    UserRole.ADVISOR,
+                                                    UserRole.FACULTY_STAFF,
+                                                    UserRole.DEPARTMENT_STAFF
+                                            ),
+                                            new FilterUserByFaculty(faculty)
+                                    ).size()
                             )
                     );
                 }
@@ -99,12 +104,14 @@ public class UserCountListController {
                     reports.add(
                             new Report(
                                     department.getName(),
-                                    userList.getUsers(obj -> {
-                                        if (!(obj instanceof Personnel personnel))
-                                            return false;
-
-                                        return ((User)obj).isLoggedIn() && personnel.isDepartment(department);
-                                    }).size()
+                                    userList.getUsers(
+                                            new FilterUserByLoggedIn(),
+                                            new FilterUserByRole(
+                                                    UserRole.ADVISOR,
+                                                    UserRole.DEPARTMENT_STAFF
+                                            ),
+                                            new FilterUserByDepartment(department)
+                                    ).size()
                             )
                     );
                 }

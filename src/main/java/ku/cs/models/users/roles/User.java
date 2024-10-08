@@ -108,19 +108,19 @@ public class User {
         return BCrypt.verifyer().verify(password.toCharArray(), this.password).verified;
     }
 
-    public boolean isRole(UserRole userRole) {
-        if (userRole == null)
+    public boolean isRole(UserRole ... userRoles) {
+        if (userRoles[0] == null)
             return true;
 
-        return this.userRole == userRole;
+        for (UserRole role : userRoles)
+            if (this.userRole.equals(role))
+                return true;
+
+        return false;
     }
 
     public boolean isUsername(String username) {
         return this.username.equals(username);
-    }
-
-    public boolean isUsernameContains(String username) {
-        return this.username.contains(username);
     }
 
     public boolean isFullName(String fullName) {
@@ -131,5 +131,9 @@ public class User {
 
     public boolean isLoggedIn() {
         return this.getLastLogin() != 0;
+    }
+
+    public boolean isSuspended() {
+        return !this.getStatus();
     }
 }

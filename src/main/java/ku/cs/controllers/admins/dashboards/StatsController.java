@@ -6,7 +6,7 @@ import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.requests.RequestList;
 import ku.cs.models.users.UserList;
-import ku.cs.models.users.roles.User;
+import ku.cs.services.filters.users.FilterUserByLoggedIn;
 
 public class StatsController {
     @FXML private Label AllUserCountLabel;
@@ -31,7 +31,7 @@ public class StatsController {
 
     private void setStatsLabel() {
         AllUserCountLabel.setText(
-                String.valueOf(userList.getUsers(obj -> ((User)obj).isLoggedIn()).size())
+                String.valueOf(userList.getUsers(new FilterUserByLoggedIn()).size())
         );
         AllRequestCountLabel.setText(
                 String.valueOf(requestList.getRequests().size())
