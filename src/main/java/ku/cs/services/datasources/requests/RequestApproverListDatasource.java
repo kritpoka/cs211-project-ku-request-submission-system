@@ -33,7 +33,7 @@ public class RequestApproverListDatasource extends Datasource<RequestApprover> {
                 String approverId = data[0].trim();
                 String requestId = data[1].trim();
                 Approver approver = approverList.findById(data[2].trim());
-                RequestApproverStatus status = RequestApproverStatus.valueOf(data[3].trim());
+                RequestApproverStatus status = RequestApproverStatus.values()[Integer.parseInt(data[3].trim())];
                 Long createdAt = Long.parseLong(data[4].trim());
 
                 approvers.add(

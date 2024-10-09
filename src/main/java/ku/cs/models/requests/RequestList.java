@@ -1,8 +1,12 @@
 package ku.cs.models.requests;
 
-import ku.cs.models.faculties.Department;
+import ku.cs.models.requests.approvers.RequestApprover;
+import ku.cs.models.requests.approvers.RequestApproverList;
+import ku.cs.models.requests.enums.RequestApproverStatus;
+import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
-import ku.cs.models.users.roles.Advisor;
+import ku.cs.models.users.roles.Approver;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,6 +20,7 @@ public class RequestList {
     private LateRegistrationList lateRegistrationRequests;
     private LeaveOfAbsenceList leaveOfAbsenceList;
     private OverCreditRegistrationList overCreditRegistrationList;
+    private RequestApproverList requestApproverList;
 
     public RequestList() {
         lateRegistrationRequests = new LateRegistrationList();
@@ -29,6 +34,12 @@ public class RequestList {
                 addAll(overCreditRegistrationList.getRequests());
             }
         };
+    }
+
+    public void saveAll() {
+        lateRegistrationRequests.save();
+        leaveOfAbsenceList.save();
+        overCreditRegistrationList.save();
     }
 
     @SafeVarargs
@@ -62,4 +73,57 @@ public class RequestList {
         Collections.sort(requests, cmp);
     }
 
+    public void rejectRequest(Approver approver, String reason, Long createAt, String requestId) {
+        if (reason.isEmpty())
+            throw new IllegalArgumentException("กรุณากรอกเหตุผล");
+
+        if (approver == null)
+            throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
+
+        Request request = (Request)findById(requestId);
+
+        if (request == null)
+            throw new IllegalArgumentException("ไม่พบใบคำร้องที่คุณเลือก");
+
+        requestApproverList = new RequestApproverList();
+
+        RequestApprover requestApprover = requestApproverList.createApprover(
+                requestId,
+                approver,
+                RequestApproverStatus.REJECT,
+                createAt
+        );
+
+        request.addApprover(requestApprover);
+        request.setRejectReason(reason);
+        request.setStatus(RequestStatus.DEPARTMENT_HEAD_REJECTED);
+        request.setStatusDetail(RequestStatusDetail.REJECTED);
+
+        saveAll();
+    }
+
+    public void approveRequest(Approver approver, Long createAt, String requestId) {
+        if (approver == null)
+            throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
+
+        Request request = (Request)findById(requestId);
+
+        if (request == null)
+            throw new IllegalArgumentException("ไม่พบใบคำร้องที่คุณเลือก");
+
+        requestApproverList = new RequestApproverList();
+
+        RequestApprover requestApprover = requestApproverList.createApprover(
+                requestId,
+                approver,
+                RequestApproverStatus.ACCEPT,
+                createAt
+        );
+
+        request.addApprover(requestApprover);
+        request.setStatus(RequestStatus.DEPARTMENT_HEAD_ACCEPT);
+        request.setStatusDetail(RequestStatusDetail.DONE);
+
+        saveAll();
+    }
 }

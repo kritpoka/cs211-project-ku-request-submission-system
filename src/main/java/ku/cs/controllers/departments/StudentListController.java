@@ -11,11 +11,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
+import ku.cs.services.filters.users.FilterUserByRole;
 import ku.cs.services.filters.users.FilterUserByStudentId;
 
 import java.io.IOException;
@@ -79,7 +81,13 @@ public class StudentListController {
         studentId.setCellValueFactory(new PropertyValueFactory<Student, String>("studentId"));
         name.setCellValueFactory(new PropertyValueFactory<Student, String>("fullName"));
         email.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
-        department.setCellValueFactory(new PropertyValueFactory<Student, String>("department"));
+        department.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data
+                    .getValue()
+                    .getDepartment()
+                    .getName()
+            );
+        });
         advisor.setCellValueFactory(cellData -> {
             Advisor advisor = cellData.getValue().getAdvisor();
             return new SimpleStringProperty(advisor == null ? "ไม่ระบุ" : advisor.getFullName());
@@ -88,7 +96,8 @@ public class StudentListController {
 
         String keyword = SearchTextField.getText();
         List<Object> users = userList.getUsers(
-                new FilterUserByStudentId(keyword)
+                new FilterUserByRole(UserRole.STUDENT),
+                new FilterUserByStudentId(keyword, true)
         );
 
         studentListTableView.getItems().clear();

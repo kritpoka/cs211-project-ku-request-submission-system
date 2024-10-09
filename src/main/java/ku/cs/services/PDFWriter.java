@@ -18,6 +18,7 @@ import ku.cs.models.users.roles.Student;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
+import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Map;
@@ -28,8 +29,15 @@ public class PDFWriter {
     private final PdfFont font;
     private final Map<String, PdfFormField> fields;
     private final PdfAcroForm form;
+    private String temp = null;
+    private final String FILE_SWAPPER_EXTENSION = ".swap";
 
     public PDFWriter(String src, String dest) {
+        if (src.equals(dest)) {
+            this.temp = dest;
+            dest += FILE_SWAPPER_EXTENSION;
+        }
+
         try {
             this.pdf = new PdfDocument(new PdfReader(src), new PdfWriter(dest));
             this.document = new Document(this.pdf);
@@ -101,6 +109,18 @@ public class PDFWriter {
     }
 
     public void close() {
+        if (temp != null) {
+            try {
+                File backup = new File(temp);
+                File newFile = new File(temp + FILE_SWAPPER_EXTENSION);
+
+                Files.deleteIfExists(backup.toPath());
+                newFile.renameTo(backup);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         pdf.close();
     }
 }

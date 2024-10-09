@@ -1,14 +1,17 @@
 package ku.cs.models.requests.types;
 
 import ku.cs.models.requests.approvers.RequestApprover;
+import ku.cs.models.requests.enums.RequestApproverStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestType;
 import ku.cs.models.users.roles.Advisor;
+import ku.cs.models.users.roles.Approver;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Utils;
 
 import java.util.ArrayList;
+import java.util.UUID;
 
 public class Request {
     private String id;
@@ -116,7 +119,7 @@ public class Request {
     }
 
     public void addApprover(RequestApprover approver) {
-        this.approvers.add(approver);
+        approvers.add(approver);
     }
 
     public boolean isId(String id) {
@@ -144,5 +147,17 @@ public class Request {
 
     public boolean isStatusDetail(RequestStatusDetail statusDetail) {
         return this.statusDetail.equals(statusDetail);
+    }
+
+    public void setStatus(RequestStatus status) {
+        this.status = status;
+    }
+
+    public void setStatusDetail(RequestStatusDetail statusDetail) {
+        this.statusDetail = statusDetail;
+    }
+
+    public void setRejectReason(String rejectReason) {
+        this.rejectReason = rejectReason;
     }
 }

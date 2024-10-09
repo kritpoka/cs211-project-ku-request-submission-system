@@ -1,8 +1,12 @@
 package ku.cs.models.requests.approvers;
 
+import ku.cs.models.requests.enums.RequestApproverStatus;
+import ku.cs.models.users.roles.Approver;
+import ku.cs.services.Utils;
 import ku.cs.services.datasources.requests.RequestApproverListDatasource;
 
 import java.util.ArrayList;
+import java.util.UUID;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
@@ -42,5 +46,23 @@ public class RequestApproverList {
 
     public ArrayList<RequestApprover> getRequestApprovers() {
         return requestApprovers;
+    }
+
+
+    public RequestApprover createApprover(String requestId, Approver approver, RequestApproverStatus status, Long createAt) {
+        String id = UUID.randomUUID().toString();
+
+        RequestApprover requestApprover = new RequestApprover(
+                id,
+                requestId,
+                approver,
+                status,
+                createAt
+        );
+
+        requestApprovers.add(requestApprover);
+        save();
+
+        return requestApprover;
     }
 }

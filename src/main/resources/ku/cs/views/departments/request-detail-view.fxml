@@ -148,7 +148,7 @@
                                              <children>
                                                 <VBox spacing="10.0">
                                                    <children>
-                                                      <Label text="Role">
+                                                      <Label text="ผู้อนุมัติ">
                                                          <styleClass>
                                                             <String fx:value="font-medium" />
                                                             <String fx:value="text-xs" />
@@ -163,29 +163,20 @@
                                              <children>
                                                 <VBox spacing="10.0">
                                                    <children>
-                                                      <Label text="Upload File">
+                                                      <Label text="Upload Signature">
                                                          <styleClass>
                                                             <String fx:value="font-medium" />
                                                             <String fx:value="text-md" />
                                                          </styleClass>
                                                       </Label>
                                                       <Label fx:id="AttachFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 1 MB)" />
-                                                      <Button mnemonicParsing="false" onAction="#onClickUploadFile" styleClass="bg-primary" text="เอกสาร">
+                                                      <Button mnemonicParsing="false" onAction="#onClickUploadFile" styleClass="bg-primary" text="ลายเซนต์">
                                                          <graphic>
                                                             <FontIcon iconColor="WHITE" iconLiteral="remixal-file-upload-line" />
                                                          </graphic>
                                                       </Button>
                                                    </children>
                                                 </VBox>
-                                             </children>
-                                          </HBox>
-                                          <HBox alignment="TOP_RIGHT">
-                                             <children>
-                                                <Button mnemonicParsing="false" onAction="#onClickApprove" styleClass="bg-primary" text="ยืนยันการอนุมัติ" textFill="WHITE">
-                                                   <graphic>
-                                                      <FontIcon iconColor="WHITE" iconLiteral="remixmz-user-follow-line" iconSize="18" />
-                                                   </graphic>
-                                                </Button>
                                              </children>
                                           </HBox>
                                        </children>
@@ -197,7 +188,7 @@
                                        <children>
                                           <VBox>
                                              <children>
-                                                <Label text="Reject Request">
+                                                <Label text="Process Request">
                                                    <font>
                                                       <Font size="18.0" />
                                                    </font>
@@ -208,7 +199,7 @@
                                                 </Label>
                                                 <HBox spacing="15.0">
                                                    <children>
-                                                      <Label text="ปฏิเสธคำร้อง">
+                                                      <Label text="ดำเนินการคำร้อง">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
@@ -224,7 +215,7 @@
                                           <Line endX="920.0" startX="1.0" stroke="#c6c6c6" />
                                           <VBox>
                                              <children>
-                                                <Label text="Reason">
+                                                <Label text="Reason (กรณีปฏิเสธคำร้อง)">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
@@ -236,11 +227,16 @@
                                                 <TextArea fx:id="Reasson" prefHeight="200.0" prefWidth="800.0" promptText="เหตุผล...." />
                                              </children>
                                           </VBox>
-                                          <HBox alignment="CENTER_RIGHT">
+                                          <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                              <children>
                                                 <Button mnemonicParsing="false" onAction="#onClickReject" styleClass="bg-danger" text="ปฏิเสธคำร้อง" textFill="WHITE">
                                                    <graphic>
                                                       <FontIcon iconColor="WHITE" iconLiteral="remixal-close-circle-line" iconSize="18" />
+                                                   </graphic>
+                                                </Button>
+                                                <Button mnemonicParsing="false" onAction="#onClickApprove" styleClass="bg-primary" text="ยืนยันการอนุมัติ" textFill="WHITE">
+                                                   <graphic>
+                                                      <FontIcon iconColor="WHITE" iconLiteral="remixmz-user-follow-line" iconSize="18" />
                                                    </graphic>
                                                 </Button>
                                              </children>
