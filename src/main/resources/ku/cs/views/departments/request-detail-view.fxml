@@ -7,8 +7,6 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
@@ -31,146 +29,82 @@
                            <padding>
                               <Insets bottom="30.0" />
                            </padding>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
                            <children>
-                              <VBox layoutX="100.0" spacing="30.0">
+                              <VBox layoutX="60.0" spacing="30.0">
                                  <children>
-                                    <Button mnemonicParsing="false" onMouseClicked="#onClickBack" text="ย้อนกลับ">
-                                       <styleClass>
-                                          <String fx:value="bg-white" />
-                                          <String fx:value="button-secondary-outline" />
-                                       </styleClass>
-                                       <graphic>
-                                          <FontIcon iconLiteral="remixal-arrow-left-line" />
-                                       </graphic>
-                                    </Button>
-                                          <Label style="-fx-font-size: 30;" styleClass="font-regular" text="รายละเอียดคำร้อง">
-                                              <font>
-                                                  <Font size="30.0" />
-                                              </font>
-                                          </Label>
-                                    <VBox prefWidth="800.0" spacing="10.0" styleClass="card">
+                                    <HBox alignment="CENTER_LEFT">
                                        <children>
-                                          <HBox spacing="10.0">
+                                                <Label style="-fx-font-size: 30;" styleClass="font-regular" text="รายละเอียดคำร้อง">
+                                                    <font>
+                                                        <Font size="30.0" />
+                                                    </font>
+                                                </Label>
+                                          <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="769.0">
                                              <children>
-                                                <ImageView fitHeight="47.0" fitWidth="47.0" pickOnBounds="true" preserveRatio="true">
-                                                   <image>
-                                                      <Image url="@../../../../images/default-profile.png" />
-                                                   </image>
-                                                </ImageView>
-                                                <VBox prefWidth="800.0">
-                                                   <children>
-                                                      <HBox alignment="CENTER_LEFT" spacing="50.0">
-                                                         <children>
-                                                            <Label fx:id="NameLabel" style="-fx-font-size: 18;" styleClass="font-medium" text="NameLabel">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                            <Label fx:id="DateTimeLabel" style="-fx-font-size: 18;" styleClass="font-medium" text="DateTimeLabel">
-                                                               <font>
-                                                                  <Font size="18.0" />
-                                                               </font>
-                                                            </Label>
-                                                         </children>
-                                                      </HBox>
-                                                      <HBox spacing="15.0">
-                                                         <children>
-                                                            <Label fx:id="RoleLabel" style="-fx-font-size: 16;" text="RoleLabel">
-                                                               <font>
-                                                                  <Font size="16.0" />
-                                                               </font>
-                                                               <styleClass>
-                                                                  <String fx:value="font-regular" />
-                                                                  <String fx:value="badge-blue" />
-                                                               </styleClass>
-                                                            </Label>
-                                                            <Label fx:id="DepartmentLabel" style="-fx-font-size: 16;" text="DepartmentLabel">
-                                                               <font>
-                                                                  <Font size="16.0" />
-                                                               </font>
-                                                               <styleClass>
-                                                                  <String fx:value="font-regular" />
-                                                                  <String fx:value="badge-blue" />
-                                                               </styleClass>
-                                                            </Label>
-                                                            <Label fx:id="FacultyLabel" style="-fx-font-size: 16;" text="FacultyLabel">
-                                                               <font>
-                                                                  <Font size="16.0" />
-                                                               </font>
-                                                               <styleClass>
-                                                                  <String fx:value="font-regular" />
-                                                                  <String fx:value="badge-blue" />
-                                                               </styleClass>
-                                                            </Label>
-                                                            <Label fx:id="IdLabel" style="-fx-font-size: 16;" text="IdLabel">
-                                                               <font>
-                                                                  <Font size="16.0" />
-                                                               </font>
-                                                               <styleClass>
-                                                                  <String fx:value="font-regular" />
-                                                                  <String fx:value="badge-blue" />
-                                                               </styleClass>
-                                                            </Label>
-                                                         </children>
-                                                      </HBox>
-                                                   </children>
-                                                </VBox>
+                                                <Button mnemonicParsing="false" onMouseClicked="#onClickBack" text="ย้อนกลับ">
+                                                   <styleClass>
+                                                      <String fx:value="bg-white" />
+                                                      <String fx:value="button-secondary-outline" />
+                                                   </styleClass>
+                                                   <graphic>
+                                                      <FontIcon iconLiteral="remixal-arrow-left-line" />
+                                                   </graphic>
+                                                </Button>
                                              </children>
                                           </HBox>
-                                          <Line endX="800.0" startX="1.0" stroke="#c6c6c6" />
-                                          <Label fx:id="RequestLabel" style="-fx-padding: 0 5; -fx-background-radius: 5; -fx-font-size: 16;" text="RequestLabel" textFill="WHITE">
-                                             <font>
-                                                <Font size="16.0" />
-                                             </font>
-                                             <styleClass>
-                                                <String fx:value="font-regular" />
-                                                <String fx:value="bg-primary" />
-                                             </styleClass>
-                                          </Label>
-                                          <Label style="-fx-font-size: 16;" styleClass="font-regular" text="Lorem Ipsum is simply dummy text of the printing &#10;and typesetting industry. Lorem Ipsum has been the industry's&#10;standard dummy text ever since the 1500s, when an unknown printer took a galley" wrapText="true">
-                                             <font>
-                                                <Font size="16.0" />
-                                             </font>
-                                          </Label>
                                        </children>
-                                       <padding>
-                                          <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
-                                       </padding>
+                                    </HBox>
+                                    <VBox spacing="10.0" styleClass="card">
+                                       <children>
+                                          <fx:include fx:id="RequestHeader" source="../../components/requests/request-header-view.fxml" />
+                                          <fx:include fx:id="RequestPdfViewer" source="../../components/requests/request-pdf-viewer-view.fxml" />
+                                       </children>
                                     </VBox>
                                     <VBox prefWidth="800.0" spacing="10.0" styleClass="card">
                                        <children>
                                           <VBox>
                                              <children>
-                                                <Label style="-fx-font-size: 18;" styleClass="font-medium" text="Advisor">
+                                                <Label text="Advisor">
                                                    <font>
                                                       <Font size="18.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-medium" />
+                                                      <String fx:value="text-lg" />
+                                                   </styleClass>
                                                 </Label>
                                                 <HBox spacing="15.0">
                                                    <children>
-                                                      <Label style="-fx-font-size: 16;" styleClass="font-regular" text="อาจารย์ที่ปรึกษา">
+                                                      <Label text="อาจารย์ที่ปรึกษา">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
+                                                         <styleClass>
+                                                            <String fx:value="font-regular" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
                                                       </Label>
                                                    </children>
                                                 </HBox>
                                              </children>
                                           </VBox>
-                                          <Line endX="800.0" startX="1.0" stroke="#c6c6c6" />
+                                          <Line endX="920.0" startX="1.0" stroke="#c6c6c6" />
                                           <HBox spacing="10.0">
                                              <children>
-                                                <ImageView fitHeight="47.0" fitWidth="47.0" pickOnBounds="true" preserveRatio="true">
-                                                   <image>
-                                                      <Image url="@../../../../images/default-profile.png" />
-                                                   </image>
-                                                </ImageView>
+                                                <ImageView fx:id="AdvisorProfileImage" fitHeight="47.0" fitWidth="47.0" pickOnBounds="true" preserveRatio="true" />
                                                 <VBox alignment="CENTER_LEFT">
                                                    <children>
-                                                      <Label fx:id="AdvisorNameLabel" style="-fx-font-size: 18;" styleClass="font-medium" text="AdvisorNameLabel">
+                                                      <Label fx:id="AdvisorNameLabel" text="AdvisorNameLabel">
                                                          <font>
                                                             <Font size="18.0" />
                                                          </font>
+                                                         <styleClass>
+                                                            <String fx:value="font-medium" />
+                                                            <String fx:value="text-lg" />
+                                                         </styleClass>
                                                       </Label>
                                                    </children>
                                                 </VBox>
@@ -185,55 +119,42 @@
                                        <children>
                                           <VBox>
                                              <children>
-                                                <Label style="-fx-font-size: 18;" styleClass="font-medium" text="Add Faculty Approver">
+                                                <Label text="Add Faculty Approver">
                                                    <font>
                                                       <Font size="18.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-medium" />
+                                                      <String fx:value="text-lg" />
+                                                   </styleClass>
                                                 </Label>
                                                 <HBox spacing="15.0">
                                                    <children>
-                                                      <Label style="-fx-font-size: 16;" styleClass="font-regular" text="เพิ่มผู้อนุมัติระดับคณะ">
+                                                      <Label text="เพิ่มผู้อนุมัติระดับคณะ">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
+                                                         <styleClass>
+                                                            <String fx:value="font-regular" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
                                                       </Label>
                                                    </children>
                                                 </HBox>
                                              </children>
                                           </VBox>
-                                          <Line endX="800.0" startX="1.0" stroke="#c6c6c6" />
-                                          <HBox spacing="20.0">
+                                          <Line endX="920.0" startX="1.0" stroke="#c6c6c6" />
+                                          <HBox>
                                              <children>
-                                                <HBox spacing="10.0">
-                                                   <children>
-                                                      <VBox spacing="10.0">
-                                                         <children>
-                                                            <Label style="-fx-font-size: 13;" styleClass="font-medium" text="Firstname" />
-                                                            <Pane>
-                                                               <children>
-                                                                  <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                                  <TextField fx:id="ApproverFirstName" prefHeight="40.0" promptText="ชื่อจริง" />
-                                                               </children>
-                                                            </Pane>
-                                                         </children>
-                                                      </VBox>
-                                                      <VBox spacing="10.0">
-                                                         <children>
-                                                            <Label style="-fx-font-size: 13;" styleClass="font-medium" text="Lastname" />
-                                                            <Pane>
-                                                               <children>
-                                                                  <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                                                  <TextField fx:id="ApproveLastName" prefHeight="40.0" promptText="นามสกุล" />
-                                                               </children>
-                                                            </Pane>
-                                                         </children>
-                                                      </VBox>
-                                                   </children>
-                                                </HBox>
                                                 <VBox spacing="10.0">
                                                    <children>
-                                                      <Label style="-fx-font-size: 13;" styleClass="font-medium" text="Role" />
-                                                      <ComboBox prefHeight="40.0" prefWidth="334.0" />
+                                                      <Label text="Role">
+                                                         <styleClass>
+                                                            <String fx:value="font-medium" />
+                                                            <String fx:value="text-xs" />
+                                                         </styleClass>
+                                                      </Label>
+                                                      <ComboBox fx:id="ApproverComboBox" prefHeight="40.0" prefWidth="920.0" />
                                                    </children>
                                                 </VBox>
                                              </children>
@@ -242,8 +163,18 @@
                                              <children>
                                                 <VBox spacing="10.0">
                                                    <children>
-                                                      <Label style="-fx-font-size: 13;" styleClass="font-medium" text="Upload File" />
-                                                      <TextField prefHeight="40.0" prefWidth="800.0" promptText="อาจารย์ที่ปรึกษา" />
+                                                      <Label text="Upload File">
+                                                         <styleClass>
+                                                            <String fx:value="font-medium" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
+                                                      </Label>
+                                                      <Label fx:id="AttachFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 1 MB)" />
+                                                      <Button mnemonicParsing="false" onAction="#onClickUploadFile" styleClass="bg-primary" text="เอกสาร">
+                                                         <graphic>
+                                                            <FontIcon iconColor="WHITE" iconLiteral="remixal-file-upload-line" />
+                                                         </graphic>
+                                                      </Button>
                                                    </children>
                                                 </VBox>
                                              </children>
@@ -266,29 +197,41 @@
                                        <children>
                                           <VBox>
                                              <children>
-                                                <Label style="-fx-font-size: 18;" styleClass="font-medium" text="Reject Request">
+                                                <Label text="Reject Request">
                                                    <font>
                                                       <Font size="18.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-medium" />
+                                                      <String fx:value="text-lg" />
+                                                   </styleClass>
                                                 </Label>
                                                 <HBox spacing="15.0">
                                                    <children>
-                                                      <Label style="-fx-font-size: 16;" styleClass="font-regular" text="ปฏิเสธคำร้อง">
+                                                      <Label text="ปฏิเสธคำร้อง">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
+                                                         <styleClass>
+                                                            <String fx:value="font-regular" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
                                                       </Label>
                                                    </children>
                                                 </HBox>
                                              </children>
                                           </VBox>
-                                          <Line endX="800.0" startX="1.0" stroke="#c6c6c6" />
+                                          <Line endX="920.0" startX="1.0" stroke="#c6c6c6" />
                                           <VBox>
                                              <children>
-                                                <Label style="-fx-font-size: 16;" styleClass="font-medium" text="Reason">
+                                                <Label text="Reason">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-medium" />
+                                                      <String fx:value="text-md" />
+                                                   </styleClass>
                                                 </Label>
                                                 <TextArea fx:id="Reasson" prefHeight="200.0" prefWidth="800.0" promptText="เหตุผล...." />
                                              </children>
@@ -316,9 +259,6 @@
                                  </opaqueInsets>
                               </VBox>
                            </children>
-                           <opaqueInsets>
-                              <Insets />
-                           </opaqueInsets>
                         </AnchorPane>
                     </content>
                   </ScrollPane>

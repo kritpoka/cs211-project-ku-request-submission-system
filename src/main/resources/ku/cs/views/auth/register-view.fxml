@@ -59,7 +59,11 @@
                      <children>
                         <HBox spacing="10.0">
                            <children>
-                              <Label styleClass="font-medium" text="Firstname" />
+                              <Label text="Firstname">
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-xs" />
+                                 </styleClass></Label>
                            </children>
                         </HBox>
                         <Pane>
@@ -74,7 +78,11 @@
                      <children>
                         <HBox spacing="10.0">
                            <children>
-                              <Label styleClass="font-medium" text="Lastname" />
+                              <Label text="Lastname">
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-xs" />
+                                 </styleClass></Label>
                            </children>
                         </HBox>
                         <Pane>
@@ -91,7 +99,11 @@
                <children>
                   <HBox spacing="10.0">
                      <children>
-                        <Label styleClass="font-medium" text="Student ID" />
+                        <Label text="Student ID">
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-xs" />
+                           </styleClass></Label>
                      </children>
                   </HBox>
                   <Pane>
@@ -106,7 +118,11 @@
                <children>
                   <HBox spacing="10.0">
                      <children>
-                        <Label styleClass="font-medium" text="Email" />
+                        <Label text="Email">
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-xs" />
+                           </styleClass></Label>
                      </children>
                   </HBox>
                   <Pane>
@@ -121,7 +137,11 @@
                <children>
                   <HBox spacing="10.0">
                      <children>
-                        <Label styleClass="font-medium" text="Username" />
+                        <Label text="Username">
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-xs" />
+                           </styleClass></Label>
                      </children>
                   </HBox>
                   <Pane>
@@ -138,7 +158,11 @@
                      <children>
                         <HBox spacing="10.0">
                            <children>
-                              <Label styleClass="font-medium" text="Password" />
+                              <Label text="Password">
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-xs" />
+                                 </styleClass></Label>
                            </children>
                         </HBox>
                         <Pane>

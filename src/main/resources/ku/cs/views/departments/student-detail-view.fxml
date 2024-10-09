@@ -85,7 +85,6 @@
                                           <HBox spacing="10.0">
                                              <children>
                                                               <Label styleClass="font-medium" text="Firstname" />
-                                                <Label fx:id="FirstNameErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="FirstNameErrorLabel" />
                                              </children>
                                           </HBox>
                                                         <Pane>
@@ -101,7 +100,6 @@
                                           <HBox spacing="10.0">
                                              <children>
                                                               <Label styleClass="font-medium" text="Lastname" />
-                                                <Label fx:id="LastNameErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="LastNameErrorLabel" />
                                              </children>
                                           </HBox>
                                                         <Pane>
@@ -119,7 +117,6 @@
                                     <HBox spacing="10.0">
                                        <children>
                                                       <Label styleClass="font-medium" text="Email" />
-                                          <Label fx:id="EmailErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="EmailErrorLabel" />
                                        </children>
                                     </HBox>
                                                 <Pane>
@@ -139,7 +136,6 @@
                                     <HBox spacing="10.0">
                                        <children>
                                                       <Label styleClass="font-medium" text="Student ID" />
-                                          <Label fx:id="StudentIdErrorLabel" style="-fx-text-fill: -fx-danger-color;" text="StudentIdErrorLabel" />
                                        </children>
                                     </HBox>
                                                 <Pane>
@@ -153,7 +149,7 @@
                                         <VBox spacing="10.0">
                                             <children>
                                                 <Label styleClass="font-medium" text="Advisor" />
-                                    <ComboBox prefHeight="40.0" prefWidth="350.0" />
+                                    <ComboBox fx:id="AdvisorComboBox" prefHeight="40.0" prefWidth="350.0" />
                                             </children>
                                         </VBox>
                                     </children>

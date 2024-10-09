@@ -2,37 +2,62 @@ package ku.cs.controllers.departments;
 
 import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.DepartmentStaff;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
+import ku.cs.services.converters.AdvisorNameConverter;
+
+import java.util.Objects;
 
 public class StudentAddController {
     @FXML private TextField StudentFirstName;
     @FXML private TextField StudentLastName;
     @FXML private TextField StudentEmail;
     @FXML private TextField StudentId;
+    @FXML private ComboBox<Advisor> AdvisorComboBox;
 
     private UserList userList;
     private StudentList studentList;
     private DepartmentStaff user;
     private Student student;
+    private AdvisorList advisorList;
 
     @FXML
     public void initialize() {
         userList = new UserList();
         studentList = new StudentList();
         user = (DepartmentStaff) userList.findByUsername(Credential.getUsername());
+        advisorList = new AdvisorList();
+
+        setAdvisorComboBox();
     }
 
     @FXML
     private void onClickBack() throws Exception{
         Modal.close();
+    }
+
+    @FXML
+    private void setAdvisorComboBox(){
+        AdvisorComboBox.getItems().clear();
+        AdvisorComboBox.getItems().add(null);
+
+        for(Advisor advisor : advisorList.getAdvisors()){
+            AdvisorComboBox.getItems().add(advisor);
+        }
+
+        AdvisorComboBox.setConverter(new AdvisorNameConverter());
+
+        AdvisorComboBox.getSelectionModel().selectFirst();
     }
 
     @FXML

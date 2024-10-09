@@ -164,10 +164,14 @@
             </Button>
             <HBox alignment="CENTER">
                <children>
-                  <Label styleClass="font-regular" text="คุณยังไม่มีบัญใช้ผู้ใช้งานใช่หรือไม่ ?" textFill="#475467">
+                  <Label text="คุณยังไม่มีบัญใช้ผู้ใช้งานใช่หรือไม่ ?" textFill="#475467">
                      <font>
                         <Font size="16.0" />
                      </font>
+                     <styleClass>
+                        <String fx:value="font-regular" />
+                        <String fx:value="text-md" />
+                     </styleClass>
                   </Label>
                   <Button mnemonicParsing="false" onAction="#onClickRegister" styleClass="button-transparent" text="สมัครสมาชิก" textFill="#475467" underline="true" />
                </children>

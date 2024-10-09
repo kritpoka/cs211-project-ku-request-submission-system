@@ -1,6 +1,7 @@
 package ku.cs.controllers.departments;
 
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
@@ -10,6 +11,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
@@ -78,7 +80,10 @@ public class StudentListController {
         name.setCellValueFactory(new PropertyValueFactory<Student, String>("fullName"));
         email.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
         department.setCellValueFactory(new PropertyValueFactory<Student, String>("department"));
-//        advisor.setCellValueFactory(new PropertyValueFactory<Student, String>("advisor"));
+        advisor.setCellValueFactory(cellData -> {
+            Advisor advisor = cellData.getValue().getAdvisor();
+            return new SimpleStringProperty(advisor == null ? "ไม่ระบุ" : advisor.getFullName());
+        });
 
 
         String keyword = SearchTextField.getText();

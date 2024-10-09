@@ -34,6 +34,11 @@
     -fx-text-fill: -fx-secondary-color;
 }
 
+.button-secondary-outline:hover{
+    -fx-background-color: #f7f7f7;
+}
+
 .button-transparent{
     -fx-background-color: none;
+    -fx-text-fill: #475467;
 }

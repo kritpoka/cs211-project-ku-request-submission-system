@@ -1,18 +1,24 @@
 package ku.cs.controllers.departments;
 
+import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
+import ku.cs.services.converters.AdvisorNameConverter;
 
 
 public class StudentDetailController {
     @FXML TextField StudentFirstName;
-    @FXML  TextField StudentLastName;
-    @FXML  TextField StudentEmail;
-    @FXML  TextField StudentId;
+    @FXML TextField StudentLastName;
+    @FXML TextField StudentEmail;
+    @FXML TextField StudentId;
+    @FXML ComboBox<Advisor> AdvisorComboBox;
 
     @FXML Label FirstNameErrorLabel;
     @FXML Label LastNameErrorLabel;
@@ -21,50 +27,18 @@ public class StudentDetailController {
 
     private UserList userList;
     private Student student;
+    private AdvisorList advisorList;
 
     @FXML
     public void initialize(){
         userList = new UserList();
+        advisorList = new AdvisorList();
 
         String studentId = (String) FXRouter.getData();
         student = (Student)userList.findByStudentId(studentId);
 
         showStudent(student);
-
-        clearErrorLabel();
-    }
-
-    private void clearErrorLabel(){
-        FirstNameErrorLabel.setText("");
-        LastNameErrorLabel.setText("");
-        EmailErrorLabel.setText("");
-        StudentIdErrorLabel.setText("");
-    }
-
-    private boolean validate(String firstName, String lastName, String email, String id){
-        boolean check = false;
-
-        if(firstName.isEmpty()){
-            FirstNameErrorLabel.setText("First name is empty");
-            check = true;
-        }
-
-        if(lastName.isEmpty()){
-            LastNameErrorLabel.setText("Last name is empty");
-            check = true;
-        }
-
-        if(email.isEmpty()){
-            EmailErrorLabel.setText("Email is empty");
-            check = true;
-        }
-
-        if(id.isEmpty()){
-            StudentIdErrorLabel.setText("Student id is empty");
-            check = true;
-        }
-
-        return check;
+        setAdvisorComboBox();
     }
 
     private void showStudent(Student student) {
@@ -72,6 +46,19 @@ public class StudentDetailController {
         StudentLastName.setText(student.getLastName());
         StudentEmail.setText(student.getEmail());
         StudentId.setText(student.getStudentId());
+    }
+
+    private void setAdvisorComboBox(){
+        AdvisorComboBox.getItems().clear();
+        AdvisorComboBox.getItems().add(null);
+
+        for(Advisor advisor : advisorList.getAdvisors()){
+            AdvisorComboBox.getItems().add(advisor);
+        }
+
+        AdvisorComboBox.setConverter(new AdvisorNameConverter());
+
+        AdvisorComboBox.getSelectionModel().select(student.getAdvisor());
     }
 
     @FXML
@@ -85,18 +72,21 @@ public class StudentDetailController {
         String lastName = StudentLastName.getText();
         String email = StudentEmail.getText();
         String id = StudentId.getText();
+        Advisor advisor = AdvisorComboBox.getSelectionModel().getSelectedItem();
 
-        clearErrorLabel();
-
-        if(!validate(firstName, lastName, email, id)){
-            student.setFirstName(firstName);
-            student.setLastName(lastName);
-            student.setEmail(email);
-            student.setStudentId(id);
-
-            userList.saveAll();
-
-            FXRouter.goTo("department/student-list");
+        if(firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || id.isEmpty()){
+            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+            return;
         }
+
+        student.setFirstName(firstName);
+        student.setLastName(lastName);
+        student.setEmail(email);
+        student.setStudentId(id);
+        student.setAdvisor(advisor);
+
+        userList.saveAll();
+
+        FXRouter.goTo("department/student-list");
     }
 }
