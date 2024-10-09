@@ -65,7 +65,7 @@ public class StudentList {
         if (!validator.isThai(firstName) || !validator.isThai(lastName))
             throw new IllegalArgumentException("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
 
-        if (validator.length(studentId, 10))
+        if (!validator.length(studentId, 10))
             throw new IllegalArgumentException("รูปแบบรหัสนิสิตไม่ถูกต้อง");
 
         if (faculty == null)

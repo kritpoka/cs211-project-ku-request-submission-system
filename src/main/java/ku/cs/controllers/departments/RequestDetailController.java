@@ -8,19 +8,19 @@ import javafx.stage.FileChooser;
 import ku.cs.controllers.components.requests.RequestHeaderController;
 import ku.cs.controllers.components.requests.RequestPdfViewerController;
 import ku.cs.models.requests.RequestList;
+
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.ApproverList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.ApproverRole;
-import ku.cs.models.users.interfaces.Staff;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Approver;
-import ku.cs.services.Credential;
-import ku.cs.services.FXRouter;
-import ku.cs.services.Utils;
-import ku.cs.services.converters.ApproverRoleConverter;
-import org.w3c.dom.Text;
+import ku.cs.services.*;
+import ku.cs.services.converters.ApproverConverter;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 
 public class RequestDetailController {
     @FXML ScrollPane scrollPane;
@@ -31,7 +31,7 @@ public class RequestDetailController {
     @FXML private Label AdvisorNameLabel;
     @FXML private ImageView AdvisorProfileImage;
 
-    @FXML private ComboBox<String> ApproverComboBox;
+    @FXML private ComboBox<Approver> ApproverComboBox;
 
     @FXML private Label AttachFileNameLabel;
 
@@ -40,19 +40,19 @@ public class RequestDetailController {
     private RequestList requestList;
     private Request request;
 
-    private File attachFile;
+    private File eSignatureFile;
 
-    private Staff user;
+    private Personnel user;
     private UserList userList;
     private ApproverList approverList;
 
     @FXML
     public void initialize() {
         requestList = new RequestList();
-        request = (Request) requestList.findRequestById((String)FXRouter.getData());
+        request = (Request) requestList.findById((String)FXRouter.getData());
 
         userList = new UserList();
-        user = (Staff) userList.findByUsername(Credential.getUsername());
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
         approverList = new ApproverList();
 
         RequestHeaderController.init(request);
@@ -80,61 +80,110 @@ public class RequestDetailController {
 
     @FXML
     private void onClickApprove() throws Exception{
-        String approver = ApproverComboBox.getSelectionModel().getSelectedItem();
-
-        if(approver.equals("ไม่ระบุ")){
-            FXAlert.showWarning("โปรดเลือกผู้อนุัติก่อนก่อนดำเนินการ");
+        if(!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
+
+        try{
+            if(eSignatureFile == null)
+                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
+
+            Approver approver = ApproverComboBox.getSelectionModel().getSelectedItem();
+            Long createAt = Utils.getTimestampNow();
+
+            requestList.approveRequest(
+                    approver,
+                    createAt,
+                    request.getId()
+            );
+
+            writeFile(true, approver);
+
+            FXRouter.goTo("department/request-list");
+
+        }catch (IllegalArgumentException e){
+            FXAlert.showWarning(e.getMessage());
         }
-
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if(!isConfirm) return;
     }
 
     @FXML
     private void onClickReject() throws Exception{
-        String reason = Reasson.getText();
-
-        if(reason.equals("")){
-            FXAlert.showWarning("โปรดกรอกเหตผลก่อนดำเนินการ");
+        if(!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
+
+        try {
+            if (eSignatureFile == null)
+                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
+
+            Approver approver = ApproverComboBox.getSelectionModel().getSelectedItem();
+            Long createAt = Utils.getTimestampNow();
+
+//            Modal.create("/ku/cs/views/departments/request-reject-view.fxml");
+
+            requestList.rejectRequest(
+                    approver,
+                    Reasson.getText(),
+                    createAt,
+                    request.getId()
+            );
+
+            writeFile(false, approver);
+
+            FXRouter.goTo("department/request-list");
+
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
+    }
 
-        if(!isConfirm) return;
+    private void writeFile(boolean accept, Approver approver) {
+        Date date = new Date(request.getUpdatedAt());
 
-        request
+        PDFWriter pdf = new PDFWriter(
+                request.getAttachFile(),
+                request.getAttachFile()
+        );
+
+        if(accept)
+            pdf.write("HEAD_DEPARTMENT_REJECT", "Yes");
+        else
+            pdf.write("HEAD_DEPARTMENT_REJECT", "No");
+
+        pdf.write("HEAD_DEPARTMENT_NAME", approver.getFullName());
+        pdf.write("HEAD_DEPARTMENT_DAY", new SimpleDateFormat("dd").format(date));
+        pdf.write("HEAD_DEPARTMENT_MONTH", new SimpleDateFormat("MM").format(date));
+        pdf.write("HEAD_DEPARTMENT_YEAR", new SimpleDateFormat("yyyy").format(date));
+        pdf.writeSignature("HEAD_DEPARTMENT_SIGNATURE", eSignatureFile);
+        pdf.close();
     }
 
     @FXML
     private void onClickUploadFile() throws Exception{
         FileChooser fileChooser = new FileChooser();
         fileChooser.setInitialDirectory(new File(System.getProperty("user.dir")));
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select pdf", "*.pdf"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select images", "*.png", "*.jpg", "*.jpeg"));
 
-        attachFile = fileChooser.showOpenDialog(null);
+        eSignatureFile = fileChooser.showOpenDialog(null);
 
-        if(attachFile == null)
+        if(eSignatureFile == null)
             return;
 
-        double fileSizeInMB = (attachFile.length() / 1024) / 1024;
+        double fileSizeInMB = (eSignatureFile.length() / 1024) / 1024;
 
         if(fileSizeInMB > 1.0){
             FXAlert.showWarning("ขนาดไฟล์เกิน 1 MB");
             return;
         }
 
-        AttachFileNameLabel.setText(String.format("%s (%.1f MB)", attachFile.getName(), fileSizeInMB));
+        AttachFileNameLabel.setText(String.format("%s (%.1f MB)", eSignatureFile.getName(), fileSizeInMB));
     }
 
     private void setApproverComboBox(){
         ApproverComboBox.getItems().clear();
-        ApproverComboBox.getItems().add("ไม่ระบุ");
+        ApproverComboBox.setConverter(new ApproverConverter());
 
         for(Approver approver : approverList.getApprovers()){
-            ApproverComboBox.getItems().add(approver.getFullName());
+            ApproverComboBox.getItems().add(approver);
         }
 
         ApproverComboBox.getSelectionModel().selectFirst();

@@ -16,10 +16,14 @@ import ku.cs.models.requests.types.Request;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.RequestUpdateAtComparator;
+import ku.cs.services.filters.requests.FilterRequestByStatus;
+import ku.cs.services.filters.requests.FilterRequestByStatusDetail;
+import ku.cs.services.filters.requests.FilterRequestByTypeLabel;
 
 import javax.swing.*;
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class RequestListController {
@@ -93,20 +97,17 @@ public class RequestListController {
             return new SimpleStringProperty(Utils.getDateTimeFormatter(data.getValue().getUpdatedAt()));
         });
 
-        RequestListTableView.getItems().clear();
-
-        String keyword = SearchTextField.getText().trim();
-
         requestList.sort(new RequestUpdateAtComparator());
 
-        for (Object obj : requestList.getRequests())  {
-            Request request = (Request) obj;
+        String keyword = SearchTextField.getText().trim();
+        List<Object> requests = requestList.getRequests(
+                new FilterRequestByStatusDetail(RequestStatusDetail.PENDING_TO_DEPARTMENT_HEAD),
+                new FilterRequestByTypeLabel(keyword)
+        );
 
-            if (selectedRequestStatus == null || request.isStatus(selectedRequestStatus))
-                if (keyword == null || request.isTypeLabelContains(keyword))
-                    RequestListTableView.getItems().add(request);
-        }
-
+        RequestListTableView.getItems().clear();
+        for (Object obj : requests)
+            RequestListTableView.getItems().add((Request) obj);
     }
 
     private void initTextFieldListener(){
