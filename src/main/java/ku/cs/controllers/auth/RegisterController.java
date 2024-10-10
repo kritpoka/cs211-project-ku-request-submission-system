@@ -2,13 +2,9 @@ package ku.cs.controllers.auth;
 
 import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
-import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import ku.cs.models.users.UserList;
-import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
 
 import java.io.IOException;
@@ -23,7 +19,6 @@ public class RegisterController {
     @FXML PasswordField PasswordConfirm;
 
     private UserList userList;
-    private Student student;
 
     @FXML
     public void initialize() {
@@ -32,40 +27,22 @@ public class RegisterController {
 
     @FXML
     private void onClickRegister() throws IOException{
-        String firstName = FirstName.getText();
-        String lastName = LastName.getText();
-        String studentId = Id.getText();
-        String email = Email.getText();
+        String firstName = FirstName.getText().trim();
+        String lastName = LastName.getText().trim();
+        String studentId = Id.getText().trim();
+        String email = Email.getText().trim();
         String username = Username.getText().trim().toLowerCase();
-        String password = Password.getText();
-        String confirmPassword = PasswordConfirm.getText();
+        String password = Password.getText().trim();
+        String confirmPassword = PasswordConfirm.getText().trim();
 
+        try {
+            if (!password.equals(confirmPassword))
+                throw new IllegalArgumentException("รหัสผ่านไม่ตรงกัน");
 
-        if(!(firstName.isEmpty() || lastName.isEmpty() || studentId.isEmpty() || email.isEmpty() || username.isEmpty() || password.isEmpty() || confirmPassword.isEmpty())){
-            student = (Student)userList.findByStudentId(studentId);
-
-            if(!password.equals(confirmPassword)){
-                FXAlert.showWarning("รหัสผ่านไม่ตรงกัน");
-                return;
-            }
-
-            if(student == null){
-                FXAlert.showError("ไม่พบนิสิตในระบบ");
-                return;
-            }
-
-            student.setFirstName(firstName);
-            student.setLastName(lastName);
-            student.setStudentId(studentId);
-            student.setEmail(email);
-            student.setUsername(username);
-            student.setPassword(password);
-
-            userList.saveAll();
-
+            userList.register(studentId, firstName, lastName, email, username, password);
             FXRouter.goTo("login");
-        }else{
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
     }
 

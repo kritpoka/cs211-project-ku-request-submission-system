@@ -26,4 +26,8 @@ public class Validator {
     public boolean length(String str, int length) {
         return str.length() == length;
     }
+
+    public boolean isStudentID(String str) {
+        return length(str, 10) && isNumber(str);
+    }
 }

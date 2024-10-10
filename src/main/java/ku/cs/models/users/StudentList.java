@@ -56,8 +56,8 @@ public class StudentList {
     }
 
     public void addNewStudent(String email, String firstName, String lastName, String studentId, Faculty faculty, Department department) {
-        if (email.isEmpty())
-            throw new IllegalArgumentException("กรุณากรอกอีเมล");
+        if (!validator.isEmail(email))
+            throw new IllegalArgumentException("รูปแบบอีเมลไม่ถูกต้อง");
 
         if (firstName.isEmpty() || lastName.isEmpty())
             throw new IllegalArgumentException("กรุณากรอกชื่อจริงและนามสกุล");
@@ -65,7 +65,7 @@ public class StudentList {
         if (!validator.isThai(firstName) || !validator.isThai(lastName))
             throw new IllegalArgumentException("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
 
-        if (!validator.length(studentId, 10))
+        if (!validator.isStudentID(studentId))
             throw new IllegalArgumentException("รูปแบบรหัสนิสิตไม่ถูกต้อง");
 
         if (faculty == null)

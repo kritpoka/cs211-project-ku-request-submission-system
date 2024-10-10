@@ -117,6 +117,46 @@ public class UserList {
         return user;
     }
 
+    public void register(String studentId, String firstName, String lastName, String email, String username, String password) {
+        if (firstName.isEmpty() || lastName.isEmpty())
+            throw new IllegalArgumentException("กรุณากรอกชื่อจริงและนามสกุล");
+
+        if (!validator.isStudentID(studentId))
+            throw new IllegalArgumentException("รูปแบบรหัสนิสิตไม่ถูกต้อง");
+
+        if (!validator.isThai(firstName) || !validator.isThai(lastName))
+            throw new IllegalArgumentException("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
+
+        if (!validator.isEmail(email))
+            throw new IllegalArgumentException("รูปแบบอีเมลไม่ถูกต้อง");
+
+        if (!validator.min(username, 6))
+            throw new IllegalArgumentException("ชื่อบัญชีผู้ใช้ต้องมีอย่างน้อย 6 ตัวอักษร");
+
+        if (!validator.min(password, 6))
+            throw new IllegalArgumentException("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
+
+        if (findByUsername(username) != null)
+            throw new IllegalArgumentException("ชื่อบัญชีผู้ใช้งานมีอยู่ในระบบอยู่แล้ว");
+
+        Student student = (Student)findByStudentId(studentId);
+
+        if (student == null)
+            throw new IllegalArgumentException("ไม่สามารถสมัครสมาชิกได้เนื่องจากไม่พบข้อมูลนิสิตในระบบ");
+
+        if (!student.getUsername().isEmpty())
+            throw new IllegalArgumentException("พบนิสิตในระบบอยู่แล้ว ไม่สามารถสมัครสมาชิกซ้ำได้");
+
+        student.setFirstName(firstName);
+        student.setLastName(lastName);
+        student.setStudentId(studentId);
+        student.setEmail(email);
+        student.setUsername(username);
+        student.setPassword(password);
+
+        saveAll();
+    }
+
     public void updatePersonnelByUsername(String firstName, String lastName, String username, String advisorCode, Faculty faculty, Department department, UserRole role, String oldUsername) {
         String fullName = firstName + " " + lastName;
 

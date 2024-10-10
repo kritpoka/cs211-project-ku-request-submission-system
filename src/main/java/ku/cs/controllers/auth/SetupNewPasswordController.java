@@ -6,6 +6,7 @@ import javafx.scene.control.PasswordField;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.User;
 import ku.cs.services.Credential;
+import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 
 import java.io.IOException;
@@ -42,5 +43,10 @@ public class SetupNewPasswordController {
         userList.saveAll();
 
         Utils.goToMainPageOfRole(user.getRole());
+    }
+
+    @FXML
+    private void onClickBack() throws IOException {
+        FXRouter.goTo("login");
     }
 }

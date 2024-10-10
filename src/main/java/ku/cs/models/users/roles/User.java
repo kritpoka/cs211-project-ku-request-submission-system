@@ -113,7 +113,7 @@ public class User {
             return true;
 
         for (UserRole role : userRoles)
-            if (this.userRole.equals(role))
+            if (this.getRole().equals(role))
                 return true;
 
         return false;
