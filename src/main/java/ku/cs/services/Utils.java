@@ -76,7 +76,7 @@ public class Utils {
     public static void goToMainPageOfRole(UserRole role) throws IOException {
         switch (role) {
             case STUDENT -> FXRouter.goTo("student/request-list");
-            case ADVISOR -> FXRouter.goTo("advisor/request-approve-list");
+            case ADVISOR -> FXRouter.goTo("advisor/request-list");
             case FACULTY_STAFF -> FXRouter.goTo("faculty/request-list");
             case DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
             case ADMIN -> FXRouter.goTo("admin/dashboard");

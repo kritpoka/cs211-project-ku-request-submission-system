@@ -29,12 +29,16 @@ public class PDFWriter {
     private final PdfFont font;
     private final Map<String, PdfFormField> fields;
     private final PdfAcroForm form;
-    private String temp = null;
+
+    private File file;
+    private boolean requireToSwapFile = false;
     private final String FILE_SWAPPER_EXTENSION = ".swap";
 
     public PDFWriter(String src, String dest) {
+        file = new File(src);
+
         if (src.equals(dest)) {
-            this.temp = dest;
+            requireToSwapFile = true;
             dest += FILE_SWAPPER_EXTENSION;
         }
 
@@ -109,18 +113,18 @@ public class PDFWriter {
     }
 
     public void close() {
-        if (temp != null) {
-            try {
-                File backup = new File(temp);
-                File newFile = new File(temp + FILE_SWAPPER_EXTENSION);
+        pdf.close();
 
-                Files.deleteIfExists(backup.toPath());
-                newFile.renameTo(backup);
+        if (requireToSwapFile) {
+            try {
+                Files.deleteIfExists(file.toPath());
+                new File(file.toPath() + FILE_SWAPPER_EXTENSION)
+                        .renameTo(file);
+
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         }
 
-        pdf.close();
     }
 }
