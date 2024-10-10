@@ -144,10 +144,10 @@ public class RequestDetailController {
                 request.getAttachFile()
         );
 
-        if(accept)
-            pdf.write("HEAD_DEPARTMENT_REJECT", "Yes");
+        if (accept)
+            pdf.write("HEAD_DEPARTMENT_ACCEPT", "Yes");
         else
-            pdf.write("HEAD_DEPARTMENT_REJECT", "No");
+            pdf.write("HEAD_DEPARTMENT_REJECT", "Yes");
 
         pdf.write("HEAD_DEPARTMENT_NAME", approver.getFullName());
         pdf.write("HEAD_DEPARTMENT_DAY", new SimpleDateFormat("dd").format(date));
