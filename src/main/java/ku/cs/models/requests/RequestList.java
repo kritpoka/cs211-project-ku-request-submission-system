@@ -1,12 +1,12 @@
 package ku.cs.models.requests;
 
-import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.approvers.RequestApproverList;
-import ku.cs.models.requests.enums.RequestApproverStatus;
+import ku.cs.models.requests.enums.RequestApprovalLevel;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
+import ku.cs.models.requests.logging.RequestApprovalHistory;
+import ku.cs.models.requests.logging.RequestApprovalHistoryList;
 import ku.cs.models.requests.types.Request;
-import ku.cs.models.users.roles.Approver;
+import ku.cs.services.Utils;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,7 +20,7 @@ public class RequestList {
     private LateRegistrationList lateRegistrationRequests;
     private LeaveOfAbsenceList leaveOfAbsenceList;
     private OverCreditRegistrationList overCreditRegistrationList;
-    private RequestApproverList requestApproverList;
+    private RequestApprovalHistoryList requestApprovalHistoryList;
 
     public RequestList() {
         lateRegistrationRequests = new LateRegistrationList();
@@ -73,57 +73,51 @@ public class RequestList {
         Collections.sort(requests, cmp);
     }
 
-    public void rejectRequest(Approver approver, String reason, Long createAt, String requestId) {
+    public void rejectRequest(String requestId, RequestStatus status, String reason, String firstName, String lastName, RequestApprovalLevel level) {
+        Request request = (Request)findById(requestId);
+
+        if (request == null)
+            throw new IllegalArgumentException("ไม่พบใบคำร้องที่คุณเลือก");
+
         if (reason.isEmpty())
             throw new IllegalArgumentException("กรุณากรอกเหตุผล");
 
-        if (approver == null)
-            throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
-
-        Request request = (Request)findById(requestId);
-
-        if (request == null)
-            throw new IllegalArgumentException("ไม่พบใบคำร้องที่คุณเลือก");
-
-        requestApproverList = new RequestApproverList();
-
-        RequestApprover requestApprover = requestApproverList.createApprover(
+        requestApprovalHistoryList = new RequestApprovalHistoryList();
+        RequestApprovalHistory approvalHistory = requestApprovalHistoryList.addHistory(
                 requestId,
-                approver,
-                RequestApproverStatus.REJECT,
-                createAt
+                firstName,
+                lastName,
+                level,
+                false
         );
 
-        request.addApprover(requestApprover);
+        request.addApprovalHistory(approvalHistory);
         request.setRejectReason(reason);
-        request.setStatus(RequestStatus.DEPARTMENT_HEAD_REJECTED);
+        request.setStatus(status);
         request.setStatusDetail(RequestStatusDetail.REJECTED);
-
+        request.setUpdatedAt(Utils.getTimestampNow());
         saveAll();
     }
 
-    public void approveRequest(Approver approver, Long createAt, String requestId) {
-        if (approver == null)
-            throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
-
+    public void acceptRequest(String requestId, RequestStatus status, RequestStatusDetail statusDetail, String firstName, String lastName, RequestApprovalLevel level) {
         Request request = (Request)findById(requestId);
 
         if (request == null)
             throw new IllegalArgumentException("ไม่พบใบคำร้องที่คุณเลือก");
 
-        requestApproverList = new RequestApproverList();
-
-        RequestApprover requestApprover = requestApproverList.createApprover(
+        requestApprovalHistoryList = new RequestApprovalHistoryList();
+        RequestApprovalHistory approvalHistory = requestApprovalHistoryList.addHistory(
                 requestId,
-                approver,
-                RequestApproverStatus.ACCEPT,
-                createAt
+                firstName,
+                lastName,
+                level,
+                true
         );
 
-        request.addApprover(requestApprover);
-        request.setStatus(RequestStatus.DEPARTMENT_HEAD_ACCEPT);
-        request.setStatusDetail(RequestStatusDetail.DONE);
-
+        request.addApprovalHistory(approvalHistory);
+        request.setStatus(status);
+        request.setStatusDetail(statusDetail);
+        request.setUpdatedAt(Utils.getTimestampNow());
         saveAll();
     }
 }

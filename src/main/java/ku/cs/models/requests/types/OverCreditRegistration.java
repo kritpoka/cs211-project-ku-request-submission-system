@@ -1,9 +1,9 @@
 package ku.cs.models.requests.types;
 
-import ku.cs.models.requests.approvers.RequestApprover;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestType;
+import ku.cs.models.requests.logging.RequestApprovalHistory;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 
@@ -16,8 +16,8 @@ public class OverCreditRegistration extends Request {
     private Integer fromCredit;
     private Integer toCredit;
 
-    public OverCreditRegistration(String id, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, String attachFile, Long createdAt, Long updatedAt, String email, Integer semester, Integer academicYear, Integer fromCredit, Integer toCredit) {
-        super(id, RequestType.OVER_CREDIT_REGISTRATION, status, statusDetail, rejectReason, student, academicLevel, phoneNumber, reason, advisor, approvers, attachFile, createdAt, updatedAt);
+    public OverCreditRegistration(String id, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprovalHistory> approvalHistories, String attachFile, Long createdAt, Long updatedAt, String email, Integer semester, Integer academicYear, Integer fromCredit, Integer toCredit) {
+        super(id, RequestType.OVER_CREDIT_REGISTRATION, status, statusDetail, rejectReason, student, academicLevel, phoneNumber, reason, advisor, approvalHistories, attachFile, createdAt, updatedAt);
         this.email = email;
         this.semester = semester;
         this.academicYear = academicYear;

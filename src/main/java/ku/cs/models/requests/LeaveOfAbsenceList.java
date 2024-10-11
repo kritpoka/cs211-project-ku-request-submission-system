@@ -1,6 +1,6 @@
 package ku.cs.models.requests;
 
-import ku.cs.models.requests.courses.Course;
+import ku.cs.models.requests.types.Course;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.LeaveOfAbsence;

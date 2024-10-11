@@ -29,20 +29,19 @@ public class SetupNewPasswordController {
         String newPassword = PasswordTextField.getText().trim();
         String confirmPassword = ConfirmPasswordTextField.getText().trim();
 
-        if (newPassword.isEmpty() || confirmPassword.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            if (!newPassword.equals(confirmPassword))
+                throw new IllegalArgumentException("การยืนยันรหัสผ่านไม่ถูกต้อง");
+
+            userList.setupPassword(
+                    newPassword,
+                    user.getUsername()
+            );
+
+            Utils.goToMainPageOfRole(user.getRole());
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        if (!newPassword.equals(confirmPassword)) {
-            FXAlert.showWarning("การยืนยันรหัสผ่านไม่ถูกต้อง");
-            return;
-        }
-
-        user.setPassword(newPassword);
-        userList.saveAll();
-
-        Utils.goToMainPageOfRole(user.getRole());
     }
 
     @FXML

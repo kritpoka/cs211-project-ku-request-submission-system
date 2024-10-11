@@ -64,7 +64,7 @@ public class RequestHeaderController {
 
     private void setStatusDetailLabelStyle() {
         String styleClass = "";
-        RequestStatus status = request.getStatus();
+        RequestStatusDetail status = request.getStatusDetail();
 
         if (status.name().equals("DONE"))
             styleClass = "badge-green";

@@ -224,7 +224,7 @@
                                                       <String fx:value="text-md" />
                                                    </styleClass>
                                                 </Label>
-                                                <TextArea fx:id="Reasson" prefHeight="200.0" prefWidth="800.0" promptText="เหตุผล...." />
+                                                <TextArea fx:id="Reason" prefHeight="200.0" prefWidth="800.0" promptText="เหตุผล...." />
                                              </children>
                                           </VBox>
                                           <HBox alignment="CENTER_RIGHT" spacing="20.0">

@@ -1,10 +1,9 @@
 package ku.cs.services.datasources.requests;
 
-
-import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.approvers.RequestApproverList;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
+import ku.cs.models.requests.logging.RequestApprovalHistory;
+import ku.cs.models.requests.logging.RequestApprovalHistoryList;
 import ku.cs.models.requests.types.OverCreditRegistration;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.StudentList;
@@ -27,7 +26,7 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
 
         StudentList studentList = new StudentList();
         AdvisorList advisorList = new AdvisorList();
-        RequestApproverList requestApproverList = new RequestApproverList();
+        RequestApprovalHistoryList approvalLogList = new RequestApprovalHistoryList();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line = "";
@@ -48,10 +47,10 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
                 String reason = data[7].trim();
                 Advisor advisor = advisorList.findByCode(data[8].trim());
 
-                ArrayList<RequestApprover> requestApprovers = new ArrayList<>();
-                for (String str : data[9].trim().split("|")) {
-                    requestApprovers.add(
-                            requestApproverList.findById(str.trim())
+                ArrayList<RequestApprovalHistory> approvalHistories = new ArrayList<>();
+                for (String str : data[9].trim().split("\\|")) {
+                    approvalHistories.add(
+                            approvalLogList.findById(str.trim())
                     );
                 }
 
@@ -75,7 +74,7 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
                         phoneNumber,
                         reason,
                         advisor,
-                        requestApprovers,
+                        approvalHistories,
                         attachFile,
                         createdAt,
                         updatedAt,
@@ -97,11 +96,10 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
     public void write(ArrayList<OverCreditRegistration> data) {
         try (BufferedWriter buffer = this.writeBuffer()) {
             for (OverCreditRegistration request : data) {
-                ArrayList<String> approversId = new ArrayList<>();
+                ArrayList<String> historiesId = new ArrayList<>();
 
-                for (RequestApprover approver : request.getApprovers())
-                    if (approver != null)
-                        approversId.add(approver.getId());
+                for (RequestApprovalHistory history : request.getApprovalHistories())
+                    historiesId.add(history.getId());
 
                 buffer.append(
                         String.join(",",
@@ -114,7 +112,7 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
-                                String.join("|", approversId),
+                                String.join("\\|", historiesId),
                                 request.getAttachFile(),
                                 request.getCreatedAt().toString(),
                                 request.getUpdatedAt().toString(),
@@ -129,7 +127,6 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
             }
 
             buffer.flush();
-            buffer.close();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

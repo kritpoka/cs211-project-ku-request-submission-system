@@ -1,12 +1,11 @@
 package ku.cs.services.datasources.requests;
 
-
-import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.approvers.RequestApproverList;
-import ku.cs.models.requests.courses.Course;
-import ku.cs.models.requests.courses.CourseList;
+import ku.cs.models.requests.types.Course;
+import ku.cs.models.requests.CourseList;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
+import ku.cs.models.requests.logging.RequestApprovalHistory;
+import ku.cs.models.requests.logging.RequestApprovalHistoryList;
 import ku.cs.models.requests.types.LeaveOfAbsence;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.StudentList;
@@ -29,8 +28,8 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
 
         StudentList studentList = new StudentList();
         AdvisorList advisorList = new AdvisorList();
-        RequestApproverList requestApproverList = new RequestApproverList();
         CourseList courseList = new CourseList();
+        RequestApprovalHistoryList approvalHistoryList = new RequestApprovalHistoryList();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line = "";
@@ -51,10 +50,10 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
                 String reason = data[7].trim();
                 Advisor advisor = advisorList.findByCode(data[8].trim());
 
-                ArrayList<RequestApprover> requestApprovers = new ArrayList<>();
-                for (String str : data[9].trim().split("|")) {
-                    requestApprovers.add(
-                            requestApproverList.findById(str.trim())
+                ArrayList<RequestApprovalHistory> approvalHistories = new ArrayList<>();
+                for (String str : data[9].trim().split("\\|")) {
+                    approvalHistories.add(
+                            approvalHistoryList.findById(str.trim())
                     );
                 }
 
@@ -74,7 +73,7 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
                 ArrayList<Course> courses = new ArrayList<>();
 
                 if (data.length > 21) {
-                    for (String str : data[21].trim().split("|")) {
+                    for (String str : data[21].trim().split("\\|")) {
                         courses.add(
                                 courseList.findById(str)
                         );
@@ -91,7 +90,7 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
                         phoneNumber,
                         reason,
                         advisor,
-                        requestApprovers,
+                        approvalHistories,
                         attachFile,
                         createdAt,
                         updatedAt,
@@ -117,16 +116,15 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
     public void write(ArrayList<LeaveOfAbsence> data) {
         try (BufferedWriter buffer = this.writeBuffer()) {
             for (LeaveOfAbsence request : data) {
-                ArrayList<String> approversId = new ArrayList<>();
-                ArrayList<String> coursesId = new ArrayList<>();
+                ArrayList<String>
+                        historiesId = new ArrayList<>(),
+                        coursesId = new ArrayList<>();
 
-                for (RequestApprover approver : request.getApprovers())
-                    if (approver != null)
-                        approversId.add(approver.getId());
+                for (RequestApprovalHistory history : request.getApprovalHistories())
+                    historiesId.add(history.getId());
 
                 for (Course course : request.getCourses())
-                    if (course != null)
-                        coursesId.add(course.getId());
+                    coursesId.add(course.getId());
 
                 buffer.append(
                         String.join(",",
@@ -139,7 +137,7 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
-                                String.join("|", approversId),
+                                String.join("\\|", historiesId),
                                 request.getAttachFile(),
                                 request.getCreatedAt().toString(),
                                 request.getUpdatedAt().toString(),
@@ -151,14 +149,13 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
                                 request.getToAcademicYear().toString(),
                                 request.getAtSemester().toString(),
                                 request.getAtAcademicYear().toString(),
-                                String.join("|", coursesId)
+                                String.join("\\|", coursesId)
                         )
                 );
                 buffer.append("\n");
             }
 
             buffer.flush();
-            buffer.close();
         } catch (Exception e) {
             throw new RuntimeException(e);
         }

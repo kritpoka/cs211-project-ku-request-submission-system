@@ -59,19 +59,19 @@
                         <Label fx:id="StudentIDLabel" text="StudentIDLabel">
                            <styleClass>
                               <String fx:value="text-sm" />
-                              <String fx:value="badge-red" />
+                              <String fx:value="badge-blue" />
                            </styleClass>
                         </Label>
                         <Label fx:id="FacultyNameLabel" text="FacultyNameLabel">
                            <styleClass>
                               <String fx:value="text-sm" />
-                              <String fx:value="badge-red" />
+                              <String fx:value="badge-blue" />
                            </styleClass>
                         </Label>
                         <Label fx:id="DepartmentNameLabel" text="DepartmentNameLabel">
                            <styleClass>
                               <String fx:value="text-sm" />
-                              <String fx:value="badge-red" />
+                              <String fx:value="badge-blue" />
                            </styleClass>
                         </Label>
                      </children>

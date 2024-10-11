@@ -9,10 +9,12 @@ import ku.cs.controllers.components.requests.RequestHeaderController;
 import ku.cs.controllers.components.requests.RequestPdfViewerController;
 import ku.cs.models.requests.RequestList;
 
+import ku.cs.models.requests.enums.RequestApprovalLevel;
+import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.ApproverList;
 import ku.cs.models.users.UserList;
-import ku.cs.models.users.enums.ApproverRole;
 import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Approver;
 import ku.cs.services.*;
@@ -35,7 +37,7 @@ public class RequestDetailController {
 
     @FXML private Label AttachFileNameLabel;
 
-    @FXML private TextArea Reasson;
+    @FXML private TextArea Reason;
 
     private RequestList requestList;
     private Request request;
@@ -80,26 +82,29 @@ public class RequestDetailController {
 
     @FXML
     private void onClickApprove() throws Exception{
+        Approver approver = ApproverComboBox.getSelectionModel().getSelectedItem();
+
         if(!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         try{
+            if (approver == null)
+                throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
+
             if(eSignatureFile == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
-            Approver approver = ApproverComboBox.getSelectionModel().getSelectedItem();
-            Long createAt = Utils.getTimestampNow();
-
-            requestList.approveRequest(
-                    approver,
-                    createAt,
-                    request.getId()
+            requestList.acceptRequest(
+                    request.getId(),
+                    RequestStatus.DEPARTMENT_HEAD_ACCEPT,
+                    RequestStatusDetail.PENDING_TO_DEAN,
+                    approver.getFirstName(),
+                    approver.getLastName(),
+                    RequestApprovalLevel.DEPARTMENT
             );
-
             writeFile(true, approver);
 
             FXRouter.goTo("department/request-list");
-
         }catch (IllegalArgumentException e){
             FXAlert.showWarning(e.getMessage());
         }
@@ -107,29 +112,29 @@ public class RequestDetailController {
 
     @FXML
     private void onClickReject() throws Exception{
+        Approver approver = ApproverComboBox.getSelectionModel().getSelectedItem();
+
         if(!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
         try {
+            if (approver == null)
+                throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
+
             if (eSignatureFile == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
-            Approver approver = ApproverComboBox.getSelectionModel().getSelectedItem();
-            Long createAt = Utils.getTimestampNow();
-
-//            Modal.create("/ku/cs/views/departments/request-reject-view.fxml");
-
             requestList.rejectRequest(
-                    approver,
-                    Reasson.getText(),
-                    createAt,
-                    request.getId()
+                    request.getId(),
+                    RequestStatus.DEPARTMENT_HEAD_REJECTED,
+                    Reason.getText(),
+                    approver.getFullName(),
+                    approver.getLastName(),
+                    RequestApprovalLevel.DEPARTMENT
             );
-
             writeFile(false, approver);
 
             FXRouter.goTo("department/request-list");
-
         } catch (IllegalArgumentException e) {
             FXAlert.showWarning(e.getMessage());
         }

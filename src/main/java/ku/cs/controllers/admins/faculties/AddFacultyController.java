@@ -30,38 +30,14 @@ public class AddFacultyController {
         String code = FacultyCodeTextField.getText().trim();
         String name = FacultyNameTextField.getText().trim();
 
-        if (code.isEmpty() || name.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            facultyList.addNewFaculty(code, name);
+
+            Modal.close();
+            clearAllTextFields();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        if (!validator.isAlphaNumber(code)) {
-            FXAlert.showWarning("รหัสคณะต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
-            return;
-        }
-
-        if (!validator.isThai(name)) {
-            FXAlert.showWarning("ชื่อคณะต้องเป็นภาษาไทยเท่านั้น");
-            return;
-        }
-
-        if (facultyList.findByCode(code) != null) {
-            FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
-            return;
-        }
-
-        if (facultyList.findByName(name) != null) {
-            FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
-            return;
-        }
-
-        facultyList.addNewFaculty(
-                FacultyCodeTextField.getText().trim(),
-                FacultyNameTextField.getText().trim()
-        );
-
-        Modal.close();
-        clearAllTextFields();
     }
 
     @FXML

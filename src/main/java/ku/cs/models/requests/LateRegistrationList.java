@@ -1,10 +1,8 @@
 package ku.cs.models.requests;
 
-import ku.cs.models.requests.courses.Course;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.LateRegistration;
-import ku.cs.models.requests.types.LeaveOfAbsence;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Utils;
@@ -20,7 +18,6 @@ public class LateRegistrationList {
 
     private UserList userList;
     private Validator validator = new Validator();
-
 
     public LateRegistrationList() {
         datasource = new LateRegistrationListDatasource(

@@ -153,7 +153,55 @@ public class UserList {
         student.setEmail(email);
         student.setUsername(username);
         student.setPassword(password);
+        saveAll();
+    }
 
+    public void setupPassword(String password, String username) {
+        User user = (User)findByUsername(username);
+
+        if (user == null)
+            throw new IllegalArgumentException("ไม่พบบัญชีผู้ใช้งานในระบบ");
+
+        if (!validator.min(password, 6))
+            throw new IllegalArgumentException("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
+
+        user.setPassword(password);
+        saveAll();
+    }
+
+    public void changePassword(String oldPassword, String newPassword, String username) {
+        User user = (User)findByUsername(username);
+
+        if (user == null)
+            throw new IllegalArgumentException("ไม่พบบัญชีผู้ใช้งานในระบบ");
+
+        if (!validator.min(newPassword, 6))
+            throw new IllegalArgumentException("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
+
+        if (user.comparePassword(oldPassword))
+            throw new IllegalArgumentException("รหัสผ่านเก่าไม่ถูกต้อง");
+
+        user.setPassword(newPassword);
+        saveAll();
+    }
+
+    public void changeProfileImage(String path, String username) {
+        User user = (User)findByUsername(username);
+
+        if (user == null)
+            throw new IllegalArgumentException("ไม่พบบัญชีผู้ใช้งานในระบบ");
+
+        user.setProfileImage(path);
+        saveAll();
+    }
+
+    public void updateUserStatusByUsername(boolean status, String username) {
+        User user = (User)findByUsername(username);
+
+        if (user == null)
+            throw new IllegalArgumentException("ไม่พบบัญชีผู้ใช้งานในระบบ");
+
+        user.setStatus(status);
         saveAll();
     }
 

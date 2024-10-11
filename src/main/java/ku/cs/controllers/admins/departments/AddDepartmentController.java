@@ -44,12 +44,12 @@ public class AddDepartmentController {
 
     @FXML
     private void onClickConfirm() {
+        String code = DepartmentCodeTextField.getText().trim().toUpperCase();
+        String name = DepartmentNameTextField.getText().trim();
+        Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
+
         try {
-            departmentList.addNewDepartment(
-                    DepartmentCodeTextField.getText().trim().toUpperCase(),
-                    DepartmentNameTextField.getText().trim(),
-                    FacultyListComboBox.getSelectionModel().getSelectedItem()
-            );
+            departmentList.addNewDepartment(code, name, faculty);
 
             Modal.close();
             clearAllTextFields();

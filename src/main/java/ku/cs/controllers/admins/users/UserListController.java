@@ -196,12 +196,21 @@ public class UserListController {
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        boolean isSuspended = !SuspendComboBox.getSelectionModel().getSelectedItem().equals("ระงับ");
+        boolean status = !SuspendComboBox
+                .getSelectionModel()
+                .getSelectedItem()
+                .equals("ระงับ");
 
-        selectedUser.setStatus(isSuspended);
-        userList.saveAll();
+        try {
+            userList.updateUserStatusByUsername(
+                    status,
+                    selectedUser.getUsername()
+            );
 
-        reloadUserList();
-        setTableViewData();
+            reloadUserList();
+            setTableViewData();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
+        }
     }
 }

@@ -1,4 +1,4 @@
-package ku.cs.models.requests.courses;
+package ku.cs.models.requests.types;
 
 public class Course {
     private String id;

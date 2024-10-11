@@ -62,8 +62,9 @@ public class DepartmentsListController {
             return new SimpleStringProperty(faculty.getName());
         });
 
+        String keyword = SearchTextField.getText();
         List<Department> departments = departmentList.getDepartments(
-                new FilterDepartmentByName(SearchTextField.getText(), true)
+                new FilterDepartmentByName(keyword, true)
         );
 
         Table.getItems().clear();

@@ -115,6 +115,9 @@ public class FacultyListController {
 
     @FXML
     private void onClickUpdateButton() {
+        String code = FacultyCodeTextField.getText().trim().toUpperCase();
+        String name = FacultyNameTextField.getText().trim();
+
         if (selectedFaculty == null) {
             FXAlert.showWarning("โปรดเลือกคณะก่อนดำเนินการอื่น ๆ");
             return;
@@ -123,15 +126,15 @@ public class FacultyListController {
         if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        facultyList.updateFacultyByCode(
-                FacultyCodeTextField.getText().trim().toUpperCase(),
-                FacultyNameTextField.getText().trim(),
-                selectedFaculty.getCode()
-        );
-
-        reloadFacultyList();
-        setTableViewData();
-        clearSelectedFacultyInfo();
+        try {
+            facultyList.updateFacultyByCode(code, name, selectedFaculty.getCode());
+            
+            reloadFacultyList();
+            setTableViewData();
+            clearSelectedFacultyInfo();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
+        }
     }
 
     @FXML

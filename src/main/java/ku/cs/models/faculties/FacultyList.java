@@ -57,6 +57,12 @@ public class FacultyList {
     }
 
     public void addNewFaculty(String code, String name) {
+        if (code.isEmpty())
+            throw new IllegalArgumentException("รหัสคณะต้องไม่ว่างเปล่า");
+
+        if (name.isEmpty())
+            throw new IllegalArgumentException("ชื่อคณะต้องไม่ว่างเปล่า");
+
         if (!validator.isAlphaNumber(code))
             throw new IllegalArgumentException("รหัสคณะต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
 
@@ -74,6 +80,12 @@ public class FacultyList {
     }
 
     public void updateFacultyByCode(String code, String name, String oldCode) {
+        if (code.isEmpty() || oldCode.isEmpty())
+            throw new IllegalArgumentException("รหัสคณะต้องไม่ว่างเปล่า");
+
+        if (name.isEmpty())
+            throw new IllegalArgumentException("ชื่อคณะต้องไม่ว่างเปล่า");
+
         if (!validator.isAlphaNumber(code))
             throw new IllegalArgumentException("รหัสคณะต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
 

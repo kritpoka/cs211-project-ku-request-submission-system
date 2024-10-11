@@ -1,10 +1,6 @@
 package ku.cs.services.datasources.requests;
 
-
-import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.courses.Course;
-import ku.cs.models.users.ApproverList;
-import ku.cs.models.users.roles.Approver;
+import ku.cs.models.requests.types.Course;
 import ku.cs.services.Datasource;
 
 import java.io.BufferedReader;

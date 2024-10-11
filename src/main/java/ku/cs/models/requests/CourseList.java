@@ -1,5 +1,6 @@
-package ku.cs.models.requests.courses;
+package ku.cs.models.requests;
 
+import ku.cs.models.requests.types.Course;
 import ku.cs.services.datasources.requests.CourseListDatasource;
 
 import java.util.ArrayList;
@@ -13,7 +14,7 @@ public class CourseList {
     public CourseList(){
         datasource = new CourseListDatasource(
           "data/requests",
-          "request-course-list.csv"
+          "course-list.csv"
         );
         courses = datasource.read();
     }

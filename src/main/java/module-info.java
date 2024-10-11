@@ -42,8 +42,7 @@ module ku.cs {
     exports ku.cs.models.requests;
     exports ku.cs.models.requests.types;
     exports ku.cs.models.requests.enums;
-    exports ku.cs.models.requests.approvers;
-    exports ku.cs.models.requests.courses;
+    exports ku.cs.models.requests.logging;
     exports ku.cs.models.admins;
 
     // Open Bases
@@ -54,8 +53,7 @@ module ku.cs {
     opens ku.cs.models.requests to javafx.base;
     opens ku.cs.models.requests.types to javafx.base;
     opens ku.cs.models.requests.enums to javafx.base;
-    opens ku.cs.models.requests.approvers to javafx.base;
-    opens ku.cs.models.requests.courses to javafx.base;
+    opens ku.cs.models.requests.logging to javafx.base;
 
     // Open Controllers
     opens ku.cs.cs211671project to javafx.fxml;

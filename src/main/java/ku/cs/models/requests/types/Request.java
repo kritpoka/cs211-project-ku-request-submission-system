@@ -1,17 +1,16 @@
 package ku.cs.models.requests.types;
 
-import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.enums.RequestApproverStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestType;
+import ku.cs.models.requests.logging.RequestApprovalHistory;
 import ku.cs.models.users.roles.Advisor;
-import ku.cs.models.users.roles.Approver;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Utils;
 
 import java.util.ArrayList;
-import java.util.UUID;
+import java.util.List;
+import java.util.Objects;
 
 public class Request {
     private String id;
@@ -26,14 +25,14 @@ public class Request {
     private String reason;
 
     private Advisor advisor;
-    private ArrayList<RequestApprover> approvers;
+    private ArrayList<RequestApprovalHistory> approvalHistories;
 
     private String attachFile;
 
     private Long createdAt;
     private Long updatedAt;
 
-    public Request(String id, RequestType type, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprover> approvers, String attachFile, Long createdAt, Long updatedAt) {
+    public Request(String id, RequestType type, RequestStatus status, RequestStatusDetail statusDetail, String rejectReason, Student student, Integer academicLevel, String phoneNumber, String reason, Advisor advisor, ArrayList<RequestApprovalHistory> approvalHistories, String attachFile, Long createdAt, Long updatedAt) {
         this.id = id;
         this.type = type;
         this.status = status;
@@ -44,7 +43,7 @@ public class Request {
         this.phoneNumber = phoneNumber;
         this.reason = reason;
         this.advisor = advisor;
-        this.approvers = approvers == null ? new ArrayList<>() : approvers;
+        this.approvalHistories = approvalHistories == null ? new ArrayList<>() : approvalHistories;
         this.attachFile = attachFile;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
@@ -102,8 +101,11 @@ public class Request {
         return advisor;
     }
 
-    public ArrayList<RequestApprover> getApprovers() {
-        return approvers;
+    public List<RequestApprovalHistory> getApprovalHistories() {
+        return approvalHistories
+                .stream()
+                .filter(Objects::nonNull)
+                .toList();
     }
 
     public String getAttachFile() {
@@ -118,8 +120,8 @@ public class Request {
         return updatedAt;
     }
 
-    public void addApprover(RequestApprover approver) {
-        approvers.add(approver);
+    public void addApprovalHistory(RequestApprovalHistory approvalHistory) {
+        approvalHistories.add(approvalHistory);
     }
 
     public boolean isId(String id) {
@@ -159,5 +161,9 @@ public class Request {
 
     public void setRejectReason(String rejectReason) {
         this.rejectReason = rejectReason;
+    }
+
+    public void setUpdatedAt(Long updatedAt) {
+        this.updatedAt = updatedAt;
     }
 }

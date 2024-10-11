@@ -1,10 +1,9 @@
 package ku.cs.services.datasources.requests;
 
-
-import ku.cs.models.requests.approvers.RequestApprover;
-import ku.cs.models.requests.approvers.RequestApproverList;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.logging.RequestApprovalHistory;
+import ku.cs.models.requests.logging.RequestApprovalHistoryList;
 import ku.cs.models.requests.types.LateRegistration;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.StudentList;
@@ -27,7 +26,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
 
         StudentList studentList = new StudentList();
         AdvisorList advisorList = new AdvisorList();
-        RequestApproverList requestApproverList = new RequestApproverList();
+        RequestApprovalHistoryList approvalHistoryList = new RequestApprovalHistoryList();
 
         try (BufferedReader buffer = this.readBuffer()) {
             String line = "";
@@ -48,10 +47,11 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                 String reason = data[7].trim();
                 Advisor advisor = advisorList.findByCode(data[8].trim());
 
-                ArrayList<RequestApprover> requestApprovers = new ArrayList<>();
-                for (String str : data[9].trim().split("|")) {
-                    requestApprovers.add(
-                            requestApproverList.findById(str.trim())
+                ArrayList<RequestApprovalHistory> approvalHistories = new ArrayList<>();
+
+                for (String str : data[9].trim().split("\\|")) {
+                    approvalHistories.add(
+                            approvalHistoryList.findById(str.trim())
                     );
                 }
 
@@ -71,7 +71,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                         phoneNumber,
                         reason,
                         advisor,
-                        requestApprovers,
+                        approvalHistories,
                         attachFile,
                         createdAt,
                         updatedAt,
@@ -89,12 +89,10 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
     public void write(ArrayList<LateRegistration> data) {
         try (BufferedWriter buffer = this.writeBuffer()) {
             for (LateRegistration request : data) {
-                ArrayList<String> approversId = new ArrayList<>();
+                ArrayList<String> historiesId = new ArrayList<>();
 
-
-                for (RequestApprover approver : request.getApprovers())
-                    if (approver != null)
-                        approversId.add(approver.getId());
+                for (RequestApprovalHistory history : request.getApprovalHistories())
+                        historiesId.add(history.getId());
 
                 buffer.append(
                         String.join(",",
@@ -107,7 +105,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
-                                String.join("|", approversId),
+                                String.join("\\|", historiesId),
                                 request.getAttachFile(),
                                 request.getCreatedAt().toString(),
                                 request.getUpdatedAt().toString(),

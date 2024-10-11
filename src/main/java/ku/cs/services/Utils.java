@@ -4,6 +4,7 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
+import ku.cs.models.requests.enums.RequestApprovalLevel;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.enums.RequestType;
@@ -70,6 +71,14 @@ public class Utils {
             case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา" + suffix;
             case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา" + suffix;
             case ACTING_DEPARTMENT_HEAD -> "รักษาการแทนหัวหน้าภาควิชา" + suffix;
+        };
+    }
+
+    public static String getApprovalLevelLabel(RequestApprovalLevel level) {
+        return switch (level) {
+            case ADVISOR -> "ระดับอาจารย์";
+            case DEPARTMENT -> "ระดับหัวหน้าภาควิชา";
+            case FACULTY -> "ระดับคณบดี";
         };
     }
 
