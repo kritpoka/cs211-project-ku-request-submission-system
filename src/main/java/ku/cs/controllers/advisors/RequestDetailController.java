@@ -7,6 +7,9 @@ import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import ku.cs.controllers.components.requests.*;
 import ku.cs.models.requests.RequestList;
+import ku.cs.models.requests.enums.RequestApprovalLevel;
+import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.User;
@@ -76,24 +79,26 @@ public class RequestDetailController {
             if(eSignatureFile == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
-            Long createAt = Utils.getTimestampNow();
-
-            // requestList.approveRequest(
-            //         approver,
-            //         createAt,
-            //         request.getId()
-            // );
-
+            requestList.acceptRequest(
+                    request.getId(),
+                    RequestStatus.ADVISOR_ACCEPTED,
+                    RequestStatusDetail.PENDING_TO_DEPARTMENT_HEAD,
+                    user.getFirstName(),
+                    user.getLastName(),
+                    RequestApprovalLevel.ADVISOR
+            );
             writeFile(true);
-            FXRouter.goTo("advisor/request-list");
 
+            FXRouter.goTo("advisor/request-list");
         }catch (IllegalArgumentException e){
             FXAlert.showWarning(e.getMessage());
         }
     }
 
     @FXML
-    private void onClickReject() throws Exception{
+    private void onClickReject() throws Exception {
+        String reason = ReasonTextField.getText().trim();
+
         if(!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
@@ -101,16 +106,16 @@ public class RequestDetailController {
             if (eSignatureFile == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
-            Long createAt = Utils.getTimestampNow();
-
-            // requestList.rejectRequest(
-            //         approver,
-            //         ReasonTextField.getText(),
-            //         createAt,
-            //         request.getId()
-            // );
-
+            requestList.rejectRequest(
+                    request.getId(),
+                    RequestStatus.ADVISOR_REJECTED,
+                    reason,
+                    user.getFirstName(),
+                    user.getLastName(),
+                    RequestApprovalLevel.ADVISOR
+            );
             writeFile(false);
+
             FXRouter.goTo("advisor/request-list");
 
         } catch (IllegalArgumentException e) {

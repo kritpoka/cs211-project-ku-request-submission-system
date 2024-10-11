@@ -34,11 +34,21 @@ public class RequestDetailController {
 
     private RequestList requestList;
     private Request request;
+    private String requestId, backUrl;
 
     @FXML
     private void initialize() {
+        String parameters[] = FXRouter.getData().toString().split("\\|");
+
+        if (parameters.length > 1) {
+            requestId = parameters[0];
+            backUrl = parameters[1];
+        } else {
+            requestId = parameters[0];
+        }
+
         requestList = new RequestList();
-        request = (Request) requestList.findById((String)FXRouter.getData());
+        request = (Request) requestList.findById(requestId);
 
         RequestHeaderController.init(request);
         RequestPdfViewerController.init(new File(request.getAttachFile()));
@@ -98,7 +108,11 @@ public class RequestDetailController {
     @FXML
     private void onClickBack() {
         try {
-            FXRouter.goTo("student/request-list");
+            FXRouter.goTo(backUrl != null ?
+                    backUrl :
+                    "student/request-list",
+                    request.getStudent().getStudentId()
+            );
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

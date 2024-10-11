@@ -10,6 +10,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
+import ku.cs.models.requests.RequestList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.UserRole;
 import ku.cs.models.users.roles.Advisor;
@@ -17,6 +18,7 @@ import ku.cs.models.users.roles.Student;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
+import ku.cs.services.filters.requests.FilterRequestByStudentId;
 import ku.cs.services.filters.users.FilterUserByAdvisorCode;
 import ku.cs.services.filters.users.FilterUserByRole;
 import ku.cs.services.filters.users.FilterUserByStudentId;
@@ -35,11 +37,13 @@ public class StudentListController {
 
     UserList userList;
     Advisor user;
+    RequestList requestList;
 
     @FXML
     public void initialize() {
         userList = new UserList();
         user = (Advisor) userList.findByUsername(Credential.getUsername());
+        requestList = new RequestList();
 
         setTableViewData();
         initTableViewListener();
@@ -63,7 +67,9 @@ public class StudentListController {
         FullNameColumn.setCellValueFactory(new PropertyValueFactory<Student, String>("fullName"));
         EmailColumn.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
         RequestCountColumn.setCellValueFactory(data -> {
-            return new SimpleIntegerProperty(0).asObject();
+            return new SimpleIntegerProperty(requestList.getRequests(
+                    new FilterRequestByStudentId(data.getValue().getStudentId())
+            ).size()).asObject();
         });
 
         String keyword = SearchTextField.getText().trim();
