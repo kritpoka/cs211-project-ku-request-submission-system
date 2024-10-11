@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane prefHeight="600.0" prefWidth="960.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.StudentAddController">
+<AnchorPane prefHeight="600.0" prefWidth="560.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.StudentAddController">
    <children>
       <HBox alignment="CENTER" layoutX="49.0" layoutY="40.0" spacing="15.0">
          <children>
@@ -44,98 +44,83 @@
       </HBox>
       <VBox layoutX="49.0" layoutY="124.0" spacing="20.0">
          <children>
-            <HBox spacing="50.0">
+            <HBox spacing="20.0">
                <children>
-                  <VBox spacing="10.0">
+                  <VBox spacing="5.0">
                      <children>
-                        <HBox spacing="15.0">
-                           <children>
-                              <Label text="Firstname">
-                                 <styleClass>
-                                    <String fx:value="font-medium" />
-                                    <String fx:value="text-xs" />
-                                 </styleClass></Label>
-                           </children>
-                        </HBox>
+                        <Label text="Firstname">
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
                         <Pane>
                            <children>
                               <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="StudentFirstName" prefHeight="40.0" prefWidth="400.0" promptText="ชื่อจริง" />
+                              <TextField fx:id="StudentFirstName" prefHeight="40.0" prefWidth="220.0" promptText="ชื่อจริง" />
                            </children>
                         </Pane>
                      </children>
                   </VBox>
-                  <VBox spacing="10.0">
+                  <VBox spacing="5.0">
                      <children>
-                        <HBox spacing="15.0">
-                           <children>
-                              <Label text="Lastname">
-                                 <styleClass>
-                                    <String fx:value="font-medium" />
-                                    <String fx:value="text-xs" />
-                                 </styleClass></Label>
-                           </children>
-                        </HBox>
+                        <Label text="Lastname">
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
                         <Pane>
                            <children>
                               <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="StudentLastName" prefHeight="40.0" prefWidth="400.0" promptText="นามสกุล" />
+                              <TextField fx:id="StudentLastName" prefHeight="40.0" prefWidth="220.0" promptText="นามสกุล" />
                            </children>
                         </Pane>
                      </children>
                   </VBox>
                </children>
             </HBox>
-            <VBox spacing="10.0">
+            <VBox spacing="5.0">
                <children>
-                  <HBox spacing="15.0">
-                     <children>
-                        <Label text="Email">
-                           <styleClass>
-                              <String fx:value="font-medium" />
-                              <String fx:value="text-xs" />
-                           </styleClass></Label>
-                     </children>
-                  </HBox>
+                  <Label text="Email">
+                     <styleClass>
+                        <String fx:value="font-medium" />
+                        <String fx:value="text-md" />
+                     </styleClass>
+                  </Label>
                   <Pane>
                      <children>
                         <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="StudentEmail" prefHeight="40.0" prefWidth="850.0" promptText="อีเมล" />
+                        <TextField fx:id="StudentEmail" prefHeight="40.0" prefWidth="460.0" promptText="อีเมล" />
                      </children>
                   </Pane>
                </children>
             </VBox>
-            <VBox spacing="10.0">
+            <VBox spacing="5.0">
                <children>
-                  <HBox spacing="15.0">
-                     <children>
-                        <Label text="Student ID">
-                           <styleClass>
-                              <String fx:value="font-medium" />
-                              <String fx:value="text-xs" />
-                           </styleClass></Label>
-                     </children>
-                  </HBox>
+                  <Label text="Student ID">
+                     <styleClass>
+                        <String fx:value="font-medium" />
+                        <String fx:value="text-md" />
+                     </styleClass>
+                  </Label>
                   <Pane>
                      <children>
                         <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="StudentId" prefHeight="40.0" prefWidth="850.0" promptText="รหัสนิสิต" />
+                        <TextField fx:id="StudentId" prefHeight="40.0" prefWidth="460.0" promptText="รหัสนิสิต" />
                      </children>
                   </Pane>
                </children>
             </VBox>
-            <VBox spacing="10.0">
+            <VBox spacing="5.0">
                <children>
-                  <HBox spacing="15.0">
-                     <children>
-                        <Label text="Advisor">
-                           <styleClass>
-                              <String fx:value="font-medium" />
-                              <String fx:value="text-xs" />
-                           </styleClass></Label>
-                     </children>
-                  </HBox>
-                  <ComboBox fx:id="AdvisorComboBox" prefHeight="40.0" prefWidth="850.0" />
+                  <Label text="Advisor">
+                     <styleClass>
+                        <String fx:value="font-medium" />
+                        <String fx:value="text-md" />
+                     </styleClass>
+                  </Label>
+                  <ComboBox fx:id="AdvisorComboBox" prefHeight="40.0" prefWidth="460.0" />
                </children>
             </VBox>
             <HBox alignment="CENTER_RIGHT" spacing="15.0">

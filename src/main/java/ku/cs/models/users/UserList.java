@@ -251,4 +251,27 @@ public class UserList {
 
         saveAll();
     }
+
+    public void updateStudentByUsername(String firstName, String lastName, String email, String studentId, Advisor advisor, String username) {
+        Student student = (Student)findByUsername(username);
+
+        if (student == null)
+            throw new IllegalArgumentException("ไม่พบบัญชีผู้ใช้งานในระบบ");
+
+        if (firstName.isEmpty() || lastName.isEmpty())
+            throw new IllegalArgumentException("กรุณากรอกชื่อจริงและนามสกุล");
+
+        if (!validator.isThai(firstName) || !validator.isThai(lastName))
+            throw new IllegalArgumentException("ชื่อจริงและนามสกุลต้องเป็นภาษาไทยเท่านั้น");
+
+        if (!student.isId(studentId) && findByStudentId(studentId) != null)
+            throw new IllegalArgumentException("รหัสนิสิตนี้มีอยู่ในระบบอยู่แล้ว");
+
+        student.setFirstName(firstName);
+        student.setLastName(lastName);
+        student.setEmail(email);
+        student.setStudentId(studentId);
+        student.setAdvisor(advisor);
+        saveAll();
+    }
 }

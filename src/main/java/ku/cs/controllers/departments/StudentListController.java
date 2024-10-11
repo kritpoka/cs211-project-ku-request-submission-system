@@ -4,10 +4,10 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
@@ -17,15 +17,17 @@ import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
+import ku.cs.services.filters.users.FilterStudentByAdvisor;
 import ku.cs.services.filters.users.FilterUserByRole;
 import ku.cs.services.filters.users.FilterUserByStudentId;
 
 import java.io.IOException;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class StudentListController {
     private UserList userList;
-    private Student student;
 
     @FXML private TableColumn<Student, ImageView> ProfileImage;
 
@@ -39,9 +41,22 @@ public class StudentListController {
 
     @FXML private TableColumn<Student, String> email;
 
-    @FXML private TableColumn<Student, String> department;
-
     @FXML private TableColumn<Student, String> advisor;
+
+    @FXML private MenuButton FilterMenuButton;
+
+    private enum Filter {
+        FILTER_BY_NO_ADVISOR
+    }
+
+    private final Map<String, Filter> filters = new LinkedHashMap<>() {
+        {
+            put("ทั้งหมด", null);
+            put("ไม่มีอาจารย์ที่ปรึกษา", Filter.FILTER_BY_NO_ADVISOR);
+        }
+    };
+
+    private Filter selectedFilter;
 
     @FXML
     void initialize(){
@@ -49,13 +64,13 @@ public class StudentListController {
         setTableView();
 
         initTextFieldListener();
+        setFiltersMenuButton();
 
         studentListTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>(){
             @Override
             public void changed(ObservableValue observable, Student oldValue, Student newValue) {
                 if (newValue != null) {
                     try {
-                        // FXRouter.goTo สามารถส่งข้อมูลไปยังหน้าที่ต้องการได้ โดยกำหนดเป็น parameter ที่สอง
                         FXRouter.goTo("department/student-detail", newValue.getStudentId());
                     } catch (IOException e) {
                         throw new RuntimeException(e);
@@ -81,23 +96,18 @@ public class StudentListController {
         studentId.setCellValueFactory(new PropertyValueFactory<Student, String>("studentId"));
         name.setCellValueFactory(new PropertyValueFactory<Student, String>("fullName"));
         email.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
-        department.setCellValueFactory(data -> {
-            return new SimpleStringProperty(data
-                    .getValue()
-                    .getDepartment()
-                    .getName()
-            );
-        });
         advisor.setCellValueFactory(cellData -> {
             Advisor advisor = cellData.getValue().getAdvisor();
             return new SimpleStringProperty(advisor == null ? "ไม่ระบุ" : advisor.getFullName());
         });
 
-
         String keyword = SearchTextField.getText();
         List<Object> users = userList.getUsers(
                 new FilterUserByRole(UserRole.STUDENT),
-                new FilterUserByStudentId(keyword, true)
+                new FilterUserByStudentId(keyword, true),
+                new FilterStudentByAdvisor(
+                        selectedFilter == Filter.FILTER_BY_NO_ADVISOR
+                )
         );
 
         studentListTableView.getItems().clear();
@@ -119,9 +129,31 @@ public class StudentListController {
         });
     }
 
+    private void setFiltersMenuButton() {
+        EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e) {
+                String status = ((MenuItem)e.getSource()).getText();
+
+                FilterMenuButton.setText(status);
+                selectedFilter = filters.get(status);
+
+                setTableView();
+            }
+        };
+
+        for (Map.Entry<String, Filter> entry : filters.entrySet()) {
+            MenuItem item = new MenuItem();
+
+            item.setText(entry.getKey());
+            item.setOnAction(event);
+
+            filters.put(entry.getKey(), entry.getValue());
+            FilterMenuButton.getItems().add(item);
+        }
+    }
+
     @FXML
     private void onClickAddStudent() throws IOException {
-//        FXRouter.goTo("department/student-add");
         Modal.create("/ku/cs/views/departments/student-add-view.fxml");
         Modal.getStage().setOnHiding(e -> {
             reloadUserList();

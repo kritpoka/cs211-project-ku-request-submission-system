@@ -5,25 +5,28 @@ import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
+import ku.cs.services.Utils;
 import ku.cs.services.converters.AdvisorNameConverter;
 
-
 public class StudentDetailController {
+    @FXML private ImageView ProfileImageView;
+    @FXML private Label StudentIDLabel;
+    @FXML private Label StudentNameLabel;
+    @FXML private Label LastLoginLabel;
+
     @FXML TextField StudentFirstName;
     @FXML TextField StudentLastName;
+    @FXML TextField StudentUsername;
     @FXML TextField StudentEmail;
     @FXML TextField StudentId;
     @FXML ComboBox<Advisor> AdvisorComboBox;
 
-    @FXML Label FirstNameErrorLabel;
-    @FXML Label LastNameErrorLabel;
-    @FXML Label EmailErrorLabel;
-    @FXML Label StudentIdErrorLabel;
 
     private UserList userList;
     private Student student;
@@ -37,13 +40,24 @@ public class StudentDetailController {
         String studentId = (String) FXRouter.getData();
         student = (Student)userList.findByStudentId(studentId);
 
-        showStudent(student);
+        setStudentData();
         setAdvisorComboBox();
     }
 
-    private void showStudent(Student student) {
+    private void setStudentData() {
+        Utils.setImageView(ProfileImageView,
+                student.getProfileImage(),
+                128,
+                128,
+                10
+        );
+        StudentIDLabel.setText("#" + student.getStudentId());
+        StudentNameLabel.setText(student.getFullName());
+        LastLoginLabel.setText(Utils.getDateTimeFormatter(student.getLastLogin()));
+
         StudentFirstName.setText(student.getFirstName());
         StudentLastName.setText(student.getLastName());
+        StudentUsername.setText(student.getUsername());
         StudentEmail.setText(student.getEmail());
         StudentId.setText(student.getStudentId());
     }
@@ -57,7 +71,6 @@ public class StudentDetailController {
         }
 
         AdvisorComboBox.setConverter(new AdvisorNameConverter());
-
         AdvisorComboBox.getSelectionModel().select(student.getAdvisor());
     }
 
@@ -74,19 +87,19 @@ public class StudentDetailController {
         String id = StudentId.getText();
         Advisor advisor = AdvisorComboBox.getSelectionModel().getSelectedItem();
 
-        if(firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || id.isEmpty()){
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            userList.updateStudentByUsername(
+                    firstName,
+                    lastName,
+                    email,
+                    id,
+                    advisor,
+                    student.getUsername()
+            );
+
+            FXRouter.goTo("department/student-list");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        student.setFirstName(firstName);
-        student.setLastName(lastName);
-        student.setEmail(email);
-        student.setStudentId(id);
-        student.setAdvisor(advisor);
-
-        userList.saveAll();
-
-        FXRouter.goTo("department/student-list");
     }
 }

@@ -56,7 +56,6 @@ public class StudentAddController {
         }
 
         AdvisorComboBox.setConverter(new AdvisorNameConverter());
-
         AdvisorComboBox.getSelectionModel().selectFirst();
     }
 
@@ -76,11 +75,9 @@ public class StudentAddController {
                     user.getFaculty(),
                     user.getDepartment()
             );
+            Modal.close();
         } catch (IllegalArgumentException e) {
             FXAlert.showWarning(e.getMessage());
         }
-
-        Modal.close();
     }
-
 }
