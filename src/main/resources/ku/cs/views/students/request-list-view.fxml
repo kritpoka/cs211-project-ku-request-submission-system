@@ -62,7 +62,7 @@
                               </HBox>
                            </children>
                         </HBox>
-                        <TableView fx:id="Table" focusTraversable="false" prefHeight="525.0" stylesheets="@../../styles/components/table.css">
+                        <TableView fx:id="Table" focusTraversable="false" prefHeight="525.0">
                            <columns>
                               <TableColumn fx:id="IDColumn" minWidth="210.0" prefWidth="-1.0" resizable="false">
                                  <graphic>
