@@ -33,11 +33,8 @@ module ku.cs {
     exports ku.cs.controllers.faculties;
     exports ku.cs.controllers.components.navbar;
     exports ku.cs.controllers.components.requests;
-<<<<<<< HEAD
-    exports ku.cs.controllers.about;
-=======
     exports ku.cs.controllers.components.requests.details;
->>>>>>> 315789d8e01b7fb46d650fbc94b70ed0bb886041
+    exports ku.cs.controllers.about;
 
     // Export Models
     exports ku.cs.models.users.roles;
