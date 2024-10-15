@@ -14,7 +14,6 @@ public class DepartmentList {
     private Validator validator = new Validator();
 
     public DepartmentList() {
-
         datasource = new DepartmentListDatasource(
                 "data/faculties",
                 "department-list.csv"

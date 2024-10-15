@@ -113,6 +113,7 @@ public class PDFWriter {
     }
 
     public void close() {
+        form.flattenFields();
         pdf.close();
 
         if (requireToSwapFile) {
