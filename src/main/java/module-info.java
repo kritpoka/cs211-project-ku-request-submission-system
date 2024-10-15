@@ -33,6 +33,7 @@ module ku.cs {
     exports ku.cs.controllers.faculties;
     exports ku.cs.controllers.components.navbar;
     exports ku.cs.controllers.components.requests;
+    exports ku.cs.controllers.components.requests.details;
 
     // Export Models
     exports ku.cs.models.users.roles;
@@ -71,4 +72,5 @@ module ku.cs {
     opens ku.cs.controllers.students.forms to javafx.fxml;
     opens ku.cs.controllers.components.navbar to javafx.fxml;
     opens ku.cs.controllers.components.requests to javafx.fxml;
+    opens ku.cs.controllers.components.requests.details to javafx.fxml;
 }

@@ -53,6 +53,7 @@
                                     <fx:include fx:id="RequestPdfViewer" source="../../components/requests/request-pdf-viewer-view.fxml" />
                                  </children>
                               </VBox>
+                              <fx:include fx:id="RequestFormDetail" source="../../components/requests/request-form-viewer-view.fxml" />
                               <fx:include fx:id="RequestApprovalHistory" source="../../components/requests/reuqest-approval-history-view.fxml" />
                               <VBox fx:id="RejectReasonView" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="980.0" styleClass="card">
                                  <children>

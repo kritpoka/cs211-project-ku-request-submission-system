@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane style="-fx-background-color: transparent;" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.requests.details.LeaveOfAbsenceDetailController">
+   <children>
+      <VBox prefWidth="942.0" spacing="15.0">
+         <children>
+            <HBox spacing="20.0">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="เบอร์ติดต่อ">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="PhoneNumberTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="280.0" promptText="เบอร์ติดต่อ" />
+                              <FontIcon iconLiteral="remixmz-phone-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="ที่อยู่ปัจจุบัน">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="AddressTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="642.0" promptText="ที่อยู่ปัจจุบัน" />
+                              <FontIcon iconLiteral="remixal-home-5-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="เหตุผลที่ลา">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <styleClass>
+                        <String fx:value="font-medium" />
+                        <String fx:value="text-md" />
+                     </styleClass>
+                  </Label>
+                  <Pane>
+                     <children>
+                        <TextField fx:id="ReasonTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="942.0" promptText="เหตุผล..." />
+                        <FontIcon iconLiteral="remixmz-menu-fold-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                     </children>
+                  </Pane>
+               </children>
+            </VBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Separator prefHeight="0.0" prefWidth="30.0" />
+                  <Label text="ข้อมูลการขอลาพักการศึกษา">
+                     <styleClass>
+                        <String fx:value="text-small" />
+                        <String fx:value="font-semibold" />
+                     </styleClass>
+                  </Label>
+                  <Separator prefHeight="0.0" prefWidth="698.0" />
+               </children>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox spacing="20.0">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="จำนวนภาคที่ลา">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="AmountOfAbsenceTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="จำนวนภาคเรียนที่ลา" />
+                              <FontIcon iconLiteral="remixmz-survey-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="จากภาคเรียนที่">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="FromSemesterTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="200.0" promptText="เริ่มภาคเรียนที่" />
+                              <FontIcon iconLiteral="remixmz-sun-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="จากปีการศึกษาที่">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="FromAcademicYearTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="375.0" promptText="เริ่มปีการศึกษา" />
+                              <FontIcon iconLiteral="remixal-briefcase-4-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox spacing="20.0">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="ถึงภาคเรียนที่">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="ToSemesterTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="200.0" promptText="ถึงภาคเรียนที่" />
+                              <FontIcon iconLiteral="remixmz-sun-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="ถึงปีการศึกษาที่">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="ToAcademicYearTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="375.0" promptText="ถึงปีการศึกษา" />
+                              <FontIcon iconLiteral="remixal-briefcase-4-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Separator prefHeight="0.0" prefWidth="30.0" />
+                  <Label text="วิชาที่ได้ลงทะเบียนไว้แล้วในภาคการศึกษาปัจจุบัน">
+                     <styleClass>
+                        <String fx:value="text-small" />
+                        <String fx:value="font-semibold" />
+                     </styleClass>
+                  </Label>
+                  <Separator prefHeight="4.0" prefWidth="575.0" />
+               </children>
+               <VBox.margin>
+                  <Insets top="15.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox spacing="20.0">
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="ภาคเรียนที่">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="AtSemesterTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="200.0" promptText="ภาคเรียนที่" />
+                              <FontIcon iconLiteral="remixmz-sun-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="ปีการศึกษาที่">
+                           <font>
+                              <Font size="16.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-medium" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <TextField fx:id="AtAcademicYearTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="280.0" promptText="ปีการศึกษา" />
+                              <FontIcon iconLiteral="remixal-briefcase-4-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox prefHeight="200.0" prefWidth="100.0" spacing="5.0">
+               <children>
+                  <TableView fx:id="CourseTableView" maxWidth="685.0" minHeight="300.0" prefHeight="300.0" prefWidth="685.0">
+                     <columns>
+                        <TableColumn fx:id="IDColumn" minWidth="140.0" prefWidth="-1.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="ลำดับ">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-hashtag" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn fx:id="CourseCodeColumn" minWidth="240.0" prefWidth="-1.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="รหัสวิชา">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-barcode-box-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn fx:id="LecturerNameColumn" minWidth="300.0" prefWidth="-1.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="อาจารย์ประจำวิชา">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixmz-map-pin-user-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
