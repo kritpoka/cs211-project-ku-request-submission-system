@@ -30,7 +30,7 @@
                         </Label>
                         <Pane>
                            <children>
-                              <TextField fx:id="PhoneNumberTextField" focusTraversable="false" prefHeight="40.0" prefWidth="280.0" promptText="เบอร์ติดต่อ" />
+                              <TextField fx:id="PhoneNumberTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="280.0" promptText="เบอร์ติดต่อ" />
                               <FontIcon iconLiteral="remixmz-phone-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                            </children>
                         </Pane>
@@ -49,7 +49,7 @@
                         </Label>
                         <Pane>
                            <children>
-                              <TextField fx:id="EmailTextField" focusTraversable="false" prefHeight="40.0" prefWidth="400.0" promptText="อีเมล" />
+                              <TextField fx:id="EmailTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="400.0" promptText="อีเมล" />
                               <FontIcon iconLiteral="remixmz-mail-unread-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                            </children>
                         </Pane>
@@ -70,7 +70,7 @@
                   </Label>
                   <Pane>
                      <children>
-                        <TextField fx:id="ReasonTextField" focusTraversable="false" prefHeight="40.0" prefWidth="942.0" promptText="เหตุผล..." />
+                        <TextField fx:id="ReasonTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="942.0" promptText="เหตุผล..." />
                         <FontIcon iconLiteral="remixmz-menu-fold-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                      </children>
                   </Pane>
