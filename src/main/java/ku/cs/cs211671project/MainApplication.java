@@ -23,6 +23,9 @@ public class MainApplication extends Application {
         FXRouter.when("register", viewPath + "auth/register-view.fxml");
         FXRouter.when("setup-new-password", viewPath + "auth/setup-new-password.fxml");
 
+        //about
+        FXRouter.when("about", viewPath + "about/about-us-view.fxml");
+
         // general
         FXRouter.when("account-setting", viewPath + "accounts/setting-view.fxml");
 

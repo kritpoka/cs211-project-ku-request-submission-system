@@ -24,7 +24,7 @@
             <Font size="18.0" />
          </font></Label>
       <ImageView fx:id="userProfileImage" fitHeight="40.0" fitWidth="40.0" layoutX="23.0" layoutY="27.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="23.0" layoutY="620.0" styleClass="font-semibold" text="การตั้งค่า">
+      <Label layoutX="23.0" layoutY="580.0" styleClass="font-semibold" text="การตั้งค่า">
          <font>
             <Font size="20.0" />
          </font>
@@ -34,7 +34,7 @@
             <Font size="20.0" />
          </font>
       </Label>
-      <VBox layoutX="15.0" layoutY="663.0" prefHeight="87.0" prefWidth="230.0" spacing="5.0">
+      <VBox layoutX="15.0" layoutY="623.0" prefWidth="230.0" spacing="5.0">
          <children>
             <BorderPane id="account-setting" fx:id="accountSettingMenu" onMouseClicked="#onClickAccountSetting" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
@@ -44,6 +44,21 @@
                      </font>
                      <graphic>
                         <FontIcon iconColor="#5d5d5d" iconLiteral="remixmz-settings-4-line" iconSize="18" />
+                     </graphic>
+                  </Label>
+               </left>
+               <padding>
+                  <Insets left="10.0" right="10.0" />
+               </padding>
+            </BorderPane>
+            <BorderPane id="account-setting" fx:id="accountSettingMenu1" onMouseClicked="#onClickAbout" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+               <left>
+                  <Label graphicTextGap="6.0" styleClass="font-medium" text="เกี่ยวกับ" textFill="#5d5d5d" BorderPane.alignment="CENTER">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <graphic>
+                        <FontIcon iconColor="#5d5d5d" iconLiteral="remixmz-spam-2-line" iconSize="18" />
                      </graphic>
                   </Label>
                </left>

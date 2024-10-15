@@ -47,6 +47,11 @@ public class NavbarController {
         FXRouter.goTo("login");
     }
 
+    @FXML
+    private void onClickAbout() throws IOException {
+        FXRouter.goTo("about");
+    }
+
     private void setAccountInfo() {
         setProfileImage();
         nameLabel.setText(((User)user).getFullName());
