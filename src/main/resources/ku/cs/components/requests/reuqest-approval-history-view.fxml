@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane style="-fx-background-color: transparent;" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.requests.RequestApprovalHistoryController">
+   <children>
+      <VBox prefWidth="980.0" styleClass="card">
+         <children>
+            <VBox styleClass="card-header">
+               <children>
+                  <Label text="Approval History">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                     <styleClass>
+                        <String fx:value="font-semibold" />
+                        <String fx:value="text-md" />
+                     </styleClass>
+                  </Label>
+                  <Label text="ประวัติการดำเนินการคำร้อง">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                     <styleClass>
+                        <String fx:value="font-regular" />
+                        <String fx:value="text-sm" />
+                     </styleClass>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+               </padding>
+            </VBox>
+            <VBox alignment="CENTER_LEFT" prefWidth="978.0" spacing="20.0">
+               <padding>
+                  <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+               </padding>
+               <children>
+                  <TableView fx:id="Table" prefHeight="300.0">
+                     <columns>
+                        <TableColumn fx:id="IDColumn" minWidth="140.0" prefWidth="-1.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="ลำดับ">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-hashtag" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn fx:id="NameColumn" minWidth="240.0" prefWidth="-1.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="ผู้ดำเนินการ">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn fx:id="StatusColumn" minWidth="300.0" prefWidth="-1.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="รายละเอียดสถานะ">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-bar-chart-horizontal-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                        <TableColumn fx:id="CreatedAtColumn" minWidth="240.0" prefWidth="-1.0">
+                           <graphic>
+                              <Label styleClass="font-medium" text="วันที่และเวลาที่บันทึก">
+                                 <graphic>
+                                    <FontIcon iconLiteral="remixal-history-line" iconSize="18" />
+                                 </graphic>
+                              </Label>
+                           </graphic>
+                        </TableColumn>
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

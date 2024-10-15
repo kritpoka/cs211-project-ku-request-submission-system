@@ -1,8 +1,8 @@
 package ku.cs.services.datasources.requests.logging;
 
 
+import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.logging.RequestApprovalHistory;
-import ku.cs.models.requests.enums.RequestApprovalLevel;
 import ku.cs.services.Datasource;
 
 import java.io.BufferedReader;
@@ -31,9 +31,8 @@ public class RequestApprovalHistoryListDatasource extends Datasource<RequestAppr
                 String requestId = data[1].trim();
                 String firstName = data[2].trim();
                 String lastName = data[3].trim();
-                RequestApprovalLevel level = RequestApprovalLevel.values()[Integer.parseInt(data[4].trim())];
-                boolean accepted = Boolean.parseBoolean(data[5].trim());
-                Long createdAt = Long.parseLong(data[6].trim());
+                RequestStatus status = RequestStatus.values()[Integer.parseInt(data[4].trim())];
+                Long createdAt = Long.parseLong(data[5].trim());
 
                 histories.add(
                         new RequestApprovalHistory(
@@ -41,8 +40,7 @@ public class RequestApprovalHistoryListDatasource extends Datasource<RequestAppr
                                 requestId,
                                 firstName,
                                 lastName,
-                                level,
-                                accepted,
+                                status,
                                 createdAt
                         )
                 );
@@ -65,8 +63,7 @@ public class RequestApprovalHistoryListDatasource extends Datasource<RequestAppr
                                 history.getRequestId(),
                                 history.getFirstName(),
                                 history.getLastName(),
-                                String.valueOf(history.getLevel().ordinal()),
-                                String.valueOf(history.isAccepted()),
+                                String.valueOf(history.getStatus().ordinal()),
                                 history.getCreatedAt().toString()
                         )
                 );

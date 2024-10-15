@@ -8,17 +8,15 @@ public class RequestApprovalHistory {
     private String requestId;
     private String firstName;
     private String lastName;
-    private RequestApprovalLevel level;
-    private boolean accepted;
+    private RequestStatus status;
     private Long createdAt;
 
-    public RequestApprovalHistory(String id, String requestId, String firstName, String lastName, RequestApprovalLevel level, boolean accepted, Long createdAt) {
+    public RequestApprovalHistory(String id, String requestId, String firstName, String lastName, RequestStatus status, Long createdAt) {
         this.id = id;
         this.requestId = requestId;
         this.firstName = firstName;
         this.lastName = lastName;
-        this.level = level;
-        this.accepted = accepted;
+        this.status = status;
         this.createdAt = createdAt;
     }
 
@@ -42,16 +40,8 @@ public class RequestApprovalHistory {
         return firstName + " " + lastName;
     }
 
-    public RequestApprovalLevel getLevel() {
-        return level;
-    }
-
-    public String getLevelLabel() {
-        return Utils.getApprovalLevelLabel(level);
-    }
-
-    public boolean isAccepted() {
-        return accepted;
+    public RequestStatus getStatus() {
+        return status;
     }
 
     public Long getCreatedAt() {

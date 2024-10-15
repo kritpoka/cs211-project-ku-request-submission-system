@@ -74,14 +74,6 @@ public class Utils {
         };
     }
 
-    public static String getApprovalLevelLabel(RequestApprovalLevel level) {
-        return switch (level) {
-            case ADVISOR -> "ระดับอาจารย์";
-            case DEPARTMENT -> "ระดับหัวหน้าภาควิชา";
-            case FACULTY -> "ระดับคณบดี";
-        };
-    }
-
     public static void goToMainPageOfRole(UserRole role) throws IOException {
         switch (role) {
             case STUDENT -> FXRouter.goTo("student/request-list");

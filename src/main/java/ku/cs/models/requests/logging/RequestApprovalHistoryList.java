@@ -1,6 +1,7 @@
 package ku.cs.models.requests.logging;
 
 import ku.cs.models.requests.enums.RequestApprovalLevel;
+import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.services.Utils;
 import ku.cs.services.datasources.requests.logging.RequestApprovalHistoryListDatasource;
 
@@ -48,7 +49,7 @@ public class RequestApprovalHistoryList {
         return histories;
     }
 
-    public RequestApprovalHistory addHistory(String requestId, String firstName, String lastName, RequestApprovalLevel level, boolean accepted) {
+    public RequestApprovalHistory addHistory(String requestId, String firstName, String lastName, RequestStatus status) {
         String id = UUID.randomUUID().toString();
         Long createAt = Utils.getTimestampNow();
 
@@ -57,8 +58,7 @@ public class RequestApprovalHistoryList {
                 requestId,
                 firstName,
                 lastName,
-                level,
-                accepted,
+                status,
                 createAt
         );
 

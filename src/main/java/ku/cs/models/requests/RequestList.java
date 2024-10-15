@@ -87,8 +87,7 @@ public class RequestList {
                 requestId,
                 firstName,
                 lastName,
-                level,
-                false
+                status
         );
 
         request.addApprovalHistory(approvalHistory);
@@ -110,8 +109,7 @@ public class RequestList {
                 requestId,
                 firstName,
                 lastName,
-                level,
-                true
+                status
         );
 
         request.addApprovalHistory(approvalHistory);
