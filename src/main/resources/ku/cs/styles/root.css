@@ -104,3 +104,7 @@ AnchorPane {
 .text-danger {
     -fx-text-fill: -fx-danger-color;
 }
+
+.text-secondary {
+    -fx-text-fill: -fx-secondary-color;
+}

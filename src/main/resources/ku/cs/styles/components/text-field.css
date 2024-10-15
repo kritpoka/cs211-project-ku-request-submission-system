@@ -10,6 +10,8 @@
 
 .text-field:disabled {
     -fx-border-color: -fx-primary-border-color;
-    -fx-text-fill: #ADADAD;
+    -fx-background-color: rgba(217, 218, 219, 0.2);
+    -fx-text-fill: -fx-primary-color;
+    -fx-background-radius: 8px;
     -fx-opacity: 1;
 }

@@ -3,6 +3,7 @@ package ku.cs.controllers.students;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import ku.cs.controllers.components.requests.RequestApprovalHistoryController;
+import ku.cs.controllers.components.requests.RequestFormDetailController;
 import ku.cs.controllers.components.requests.RequestHeaderController;
 import ku.cs.controllers.components.requests.RequestPdfViewerController;
 import ku.cs.models.requests.RequestList;
@@ -14,6 +15,7 @@ import java.io.IOException;
 
 public class RequestDetailController {
     @FXML private RequestHeaderController RequestHeaderController;
+    @FXML private RequestFormDetailController RequestFormDetailController;
     @FXML private RequestPdfViewerController RequestPdfViewerController;
     @FXML private RequestApprovalHistoryController RequestApprovalHistoryController;
 
@@ -38,6 +40,7 @@ public class RequestDetailController {
         request = (Request) requestList.findById(requestId);
 
         RequestHeaderController.init(request);
+        RequestFormDetailController.init(request);
         RequestPdfViewerController.init(new File(request.getAttachFile()));
         RequestApprovalHistoryController.init(request.getApprovalHistories());
 
