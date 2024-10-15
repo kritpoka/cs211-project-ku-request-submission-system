@@ -5,6 +5,8 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
+import ku.cs.controllers.components.requests.RequestApprovalHistoryController;
+import ku.cs.controllers.components.requests.RequestFormDetailController;
 import ku.cs.controllers.components.requests.RequestHeaderController;
 import ku.cs.controllers.components.requests.RequestPdfViewerController;
 import ku.cs.models.requests.RequestList;
@@ -21,6 +23,11 @@ import ku.cs.services.*;
 import ku.cs.services.converters.ApproverConverter;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -29,6 +36,8 @@ public class RequestDetailController {
 
     @FXML private RequestHeaderController RequestHeaderController;
     @FXML private RequestPdfViewerController RequestPdfViewerController;
+    @FXML private RequestFormDetailController RequestFormDetailController;
+    @FXML private RequestApprovalHistoryController RequestApprovalHistoryController;
 
     @FXML private Label AdvisorNameLabel;
     @FXML private ImageView AdvisorProfileImage;
@@ -42,7 +51,7 @@ public class RequestDetailController {
     private RequestList requestList;
     private Request request;
 
-    private File eSignatureFile;
+    private File file;
 
     private Personnel user;
     private UserList userList;
@@ -59,6 +68,8 @@ public class RequestDetailController {
 
         RequestHeaderController.init(request);
         RequestPdfViewerController.init(new File(request.getAttachFile()));
+        RequestFormDetailController.init(request);
+        RequestApprovalHistoryController.init(request.getApprovalHistories());
 
         setAdvisor();
         setApproverComboBox();
@@ -91,7 +102,7 @@ public class RequestDetailController {
             if (approver == null)
                 throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
 
-            if(eSignatureFile == null)
+            if(file == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
             requestList.acceptRequest(
@@ -102,7 +113,7 @@ public class RequestDetailController {
                     approver.getLastName(),
                     RequestApprovalLevel.DEPARTMENT
             );
-            writeFile(true, approver);
+            updateFile();
 
             FXRouter.goTo("department/request-list");
         }catch (IllegalArgumentException e){
@@ -121,66 +132,55 @@ public class RequestDetailController {
             if (approver == null)
                 throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
 
-            if (eSignatureFile == null)
+            if (file == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
             requestList.rejectRequest(
                     request.getId(),
                     RequestStatus.DEPARTMENT_HEAD_REJECTED,
                     Reason.getText(),
-                    approver.getFullName(),
+                    approver.getFirstName(),
                     approver.getLastName(),
                     RequestApprovalLevel.DEPARTMENT
             );
-            writeFile(false, approver);
+            updateFile();
 
             FXRouter.goTo("department/request-list");
         } catch (IllegalArgumentException e) {
             FXAlert.showWarning(e.getMessage());
         }
-
-    }
-
-    private void writeFile(boolean accept, Approver approver) {
-        Date date = new Date(request.getUpdatedAt());
-
-        PDFWriter pdf = new PDFWriter(
-                request.getAttachFile(),
-                request.getAttachFile()
-        );
-
-        if (accept)
-            pdf.write("HEAD_DEPARTMENT_ACCEPT", "Yes");
-        else
-            pdf.write("HEAD_DEPARTMENT_REJECT", "Yes");
-
-        pdf.write("HEAD_DEPARTMENT_NAME", approver.getFullName());
-        pdf.write("HEAD_DEPARTMENT_DAY", new SimpleDateFormat("dd").format(date));
-        pdf.write("HEAD_DEPARTMENT_MONTH", new SimpleDateFormat("MM").format(date));
-        pdf.write("HEAD_DEPARTMENT_YEAR", new SimpleDateFormat("yyyy").format(date));
-        pdf.writeSignature("HEAD_DEPARTMENT_SIGNATURE", eSignatureFile);
-        pdf.close();
     }
 
     @FXML
     private void onClickUploadFile() throws Exception{
         FileChooser fileChooser = new FileChooser();
         fileChooser.setInitialDirectory(new File(System.getProperty("user.dir")));
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select images", "*.png", "*.jpg", "*.jpeg"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select pdf", "*.pdf"));
 
-        eSignatureFile = fileChooser.showOpenDialog(null);
+        file = fileChooser.showOpenDialog(null);
 
-        if(eSignatureFile == null)
+        if(file == null)
             return;
 
-        double fileSizeInMB = (eSignatureFile.length() / 1024) / 1024;
+        double fileSizeInMB = (file.length() / 1024) / 1024;
 
         if(fileSizeInMB > 1.0){
             FXAlert.showWarning("ขนาดไฟล์เกิน 1 MB");
             return;
         }
 
-        AttachFileNameLabel.setText(String.format("%s (%.1f MB)", eSignatureFile.getName(), fileSizeInMB));
+        AttachFileNameLabel.setText(String.format("%s (%.1f MB)", file.getName(), fileSizeInMB));
+    }
+
+    private void updateFile() {
+        try {
+            Files.copy(file.toPath(),
+                    new File(request.getAttachFile()).toPath(),
+                    StandardCopyOption.REPLACE_EXISTING
+            );
+        } catch (IOException e){
+            throw new RuntimeException(e);
+        }
     }
 
     private void setApproverComboBox(){
