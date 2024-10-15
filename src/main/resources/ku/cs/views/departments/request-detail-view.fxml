@@ -18,14 +18,14 @@
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.departments.RequestDetailController">
-    <children>
-        <BorderPane prefHeight="768.0" prefWidth="1366.0">
-            <center>
-                <Pane stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
-                    <children>
+   <children>
+      <BorderPane prefHeight="768.0" prefWidth="1366.0">
+         <center>
+            <Pane stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
+               <children>
                   <ScrollPane fx:id="scrollPane" fitToHeight="true" fitToWidth="true" focusTraversable="false" minViewportHeight="768.0" minViewportWidth="1096.0" prefViewportHeight="768.0" prefViewportWidth="1096.0" scaleShape="false" style="-fx-border-color: none;">
-                    <content>
-                      <AnchorPane>
+                     <content>
+                        <AnchorPane>
                            <padding>
                               <Insets bottom="30.0" />
                            </padding>
@@ -37,11 +37,11 @@
                                  <children>
                                     <HBox alignment="CENTER_LEFT">
                                        <children>
-                                                <Label style="-fx-font-size: 30;" styleClass="font-regular" text="รายละเอียดคำร้อง">
-                                                    <font>
-                                                        <Font size="30.0" />
-                                                    </font>
-                                                </Label>
+                                          <Label style="-fx-font-size: 30;" styleClass="font-regular" text="รายละเอียดคำร้อง">
+                                             <font>
+                                                <Font size="30.0" />
+                                             </font>
+                                          </Label>
                                           <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="769.0">
                                              <children>
                                                 <Button mnemonicParsing="false" onMouseClicked="#onClickBack" text="ย้อนกลับ">
@@ -256,14 +256,14 @@
                               </VBox>
                            </children>
                         </AnchorPane>
-                    </content>
+                     </content>
                   </ScrollPane>
-                    </children>
-                </Pane>
-            </center>
+               </children>
+            </Pane>
+         </center>
          <left>
             <fx:include source="../../components/navbar/navbar.fxml" />
          </left>
-        </BorderPane>
-    </children>
+      </BorderPane>
+   </children>
 </AnchorPane>

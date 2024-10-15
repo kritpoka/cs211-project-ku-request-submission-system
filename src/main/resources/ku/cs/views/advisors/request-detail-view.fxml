@@ -64,6 +64,8 @@
                                           <fx:include fx:id="RequestPdfViewer" source="../../components/requests/request-pdf-viewer-view.fxml" />
                                        </children>
                                     </VBox>
+                                    <fx:include fx:id="RequestFormDetail" source="../../components/requests/request-form-viewer-view.fxml" />
+                                    <fx:include fx:id="RequestApprovalHistory" source="../../components/requests/reuqest-approval-history-view.fxml" />
                                     <VBox prefWidth="800.0" spacing="10.0" styleClass="card">
                                        <children>
                                           <VBox>
@@ -97,7 +99,7 @@
                                              <children>
                                                 <VBox>
                                                    <children>
-                                                      <Label text="Upload Signature">
+                                                      <Label text="Upload PDF File">
                                                          <styleClass>
                                                             <String fx:value="font-medium" />
                                                             <String fx:value="text-md" />
@@ -106,7 +108,7 @@
                                                       <Label fx:id="AttachFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 1 MB)" />
                                                    </children>
                                                 </VBox>
-                                                <Button mnemonicParsing="false" onAction="#onClickUploadFile" styleClass="bg-primary" text="ลายเซนต์">
+                                                <Button mnemonicParsing="false" onAction="#onClickUploadFile" styleClass="bg-primary" text="อัพโหลดไฟล์">
                                                    <graphic>
                                                       <FontIcon iconColor="WHITE" iconLiteral="remixal-file-upload-line" />
                                                    </graphic>

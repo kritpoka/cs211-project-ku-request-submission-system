@@ -15,17 +15,18 @@ import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.User;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
-import ku.cs.services.PDFWriter;
-import ku.cs.services.Utils;
 
 import java.io.File;
 import java.io.IOException;
-import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 public class RequestDetailController {
     @FXML private RequestHeaderController RequestHeaderController;
     @FXML private RequestPdfViewerController RequestPdfViewerController;
+    @FXML private RequestFormDetailController RequestFormDetailController;
+    @FXML private RequestApprovalHistoryController RequestApprovalHistoryController;
+
 
     @FXML private Label AttachFileNameLabel;
     @FXML private TextField ReasonTextField;
@@ -35,7 +36,7 @@ public class RequestDetailController {
     private UserList userList;
     private User user;
 
-    private File eSignatureFile;
+    private File file;
 
     @FXML
     public void initialize() {
@@ -47,27 +48,29 @@ public class RequestDetailController {
 
         RequestHeaderController.init(request);
         RequestPdfViewerController.init(new File(request.getAttachFile()));
+        RequestFormDetailController.init(request);
+        RequestApprovalHistoryController.init(request.getApprovalHistories());
     }
 
     @FXML
     private void onClickUploadFile() throws Exception{
         FileChooser fileChooser = new FileChooser();
         fileChooser.setInitialDirectory(new File(System.getProperty("user.dir")));
-        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select images", "*.png", "*.jpg", "*.jpeg"));
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("select pdf", "*.pdf"));
 
-        eSignatureFile = fileChooser.showOpenDialog(null);
+        file = fileChooser.showOpenDialog(null);
 
-        if(eSignatureFile == null)
+        if(file == null)
             return;
 
-        double fileSizeInMB = (eSignatureFile.length() / 1024) / 1024;
+        double fileSizeInMB = (file.length() / 1024) / 1024;
 
         if(fileSizeInMB > 1.0){
             FXAlert.showWarning("ขนาดไฟล์เกิน 1 MB");
             return;
         }
 
-        AttachFileNameLabel.setText(String.format("%s (%.1f MB)", eSignatureFile.getName(), fileSizeInMB));
+        AttachFileNameLabel.setText(String.format("%s (%.1f MB)", file.getName(), fileSizeInMB));
     }
 
     @FXML
@@ -76,7 +79,7 @@ public class RequestDetailController {
             return;
 
         try{
-            if(eSignatureFile == null)
+            if(file == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
             requestList.acceptRequest(
@@ -87,7 +90,7 @@ public class RequestDetailController {
                     user.getLastName(),
                     RequestApprovalLevel.ADVISOR
             );
-            writeFile(true);
+            updateFile();
 
             FXRouter.goTo("advisor/request-list");
         }catch (IllegalArgumentException e){
@@ -103,7 +106,7 @@ public class RequestDetailController {
             return;
 
         try {
-            if (eSignatureFile == null)
+            if (file == null)
                 throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
 
             requestList.rejectRequest(
@@ -114,35 +117,21 @@ public class RequestDetailController {
                     user.getLastName(),
                     RequestApprovalLevel.ADVISOR
             );
-            writeFile(false);
+            updateFile();
 
             FXRouter.goTo("advisor/request-list");
-
         } catch (IllegalArgumentException e) {
             FXAlert.showWarning(e.getMessage());
         }
-
     }
 
-    private void writeFile(boolean accept) {
-        Date date = new Date(request.getUpdatedAt());
-
-        PDFWriter pdf = new PDFWriter(
-                request.getAttachFile(),
-                request.getAttachFile()
-        );
-
-        if (accept)
-            pdf.write("ADVISOR_ACCEPT", "Yes");
-        else
-            pdf.write("ADVISOR_REJECT", "Yes");
-
-        pdf.write("ADVISOR_NAME", user.getFullName());
-        pdf.write("ADVISOR_DAY", new SimpleDateFormat("dd").format(date));
-        pdf.write("ADVISOR_MONTH", new SimpleDateFormat("MM").format(date));
-        pdf.write("ADVISOR_YEAR", new SimpleDateFormat("yyyy").format(date));
-        pdf.writeSignature("ADVISOR_SIGNATURE", eSignatureFile);
-        pdf.close();
+    private void updateFile() {
+        try {
+            File target = new File(request.getAttachFile());
+            Files.copy(file.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @FXML
