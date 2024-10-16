@@ -88,4 +88,12 @@ public class Approver {
     public boolean isFullName(String fullName) {
         return this.fullName.equals(fullName);
     }
+
+    public boolean isFaculty(Faculty faculty) {
+        return this.faculty.equals(faculty);
+    }
+
+    public boolean isDepartment(Department department) {
+        return this.department.equals(department);
+    }
 }

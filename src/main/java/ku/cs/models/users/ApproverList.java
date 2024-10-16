@@ -73,8 +73,16 @@ public class ApproverList {
         return approvers;
     }
 
-    public List<Approver> getFacultyApprovers() {
-        return findMany(approver -> approver.getDepartment() == null);
+    public List<Approver> getApproversByFaculty(Faculty faculty, Predicate<Approver>... predicates) {
+        Predicate<Approver> filters = Stream
+                .of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return findMany(approver -> {
+            return approver.isFaculty(faculty) &&
+                    approver.getDepartment() == null;
+        }, filters);
     }
 
     public void addNewApprover(String firstName, String lastName, ApproverRole role, Faculty faculty, Department department) {

@@ -15,6 +15,9 @@ import ku.cs.models.users.roles.Approver;
 import ku.cs.services.Credential;
 import ku.cs.services.Modal;
 import ku.cs.services.converters.ApproverRoleConverter;
+import ku.cs.services.filters.users.FilterApproverByFullName;
+
+import java.util.List;
 
 public class ApproverListController {
     @FXML TextField SearchTextField;
@@ -68,10 +71,13 @@ public class ApproverListController {
         Table.getItems().clear();
 
         String keyword = SearchTextField.getText().trim();
+        List<Approver> approvers = approverList.getApproversByFaculty(
+                user.getFaculty(),
+                new FilterApproverByFullName(keyword, true)
+        );
 
-        for (Approver approver : approverList.getFacultyApprovers())  {
-            if (keyword.isEmpty() || approver.isFullNameContains(keyword))
-                Table.getItems().add(approver);
+        for (Approver approver : approvers)  {
+            Table.getItems().add(approver);
         }
     }
 

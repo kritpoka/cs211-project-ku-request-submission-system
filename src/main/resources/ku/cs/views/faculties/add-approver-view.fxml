@@ -47,7 +47,7 @@
                   </Label>
                   <Pane>
                      <children>
-                        <TextField fx:id="DepartmentCodeTextField" focusTraversable="false" prefHeight="40.0" prefWidth="400.0" promptText="ชื่อจริง" />
+                        <TextField fx:id="FirstNameTextField" focusTraversable="false" prefHeight="40.0" prefWidth="400.0" promptText="ชื่อจริง" />
                         <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                      </children>
                   </Pane>
@@ -62,7 +62,7 @@
                   </Label>
                   <Pane>
                      <children>
-                        <TextField fx:id="DepartmentNameTextField" focusTraversable="false" prefHeight="40.0" prefWidth="400.0" promptText="นามสกุล" />
+                        <TextField fx:id="LastNameTextField" focusTraversable="false" prefHeight="40.0" prefWidth="400.0" promptText="นามสกุล" />
                         <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                      </children>
                   </Pane>
@@ -75,7 +75,7 @@
                         <Font size="16.0" />
                      </font>
                   </Label>
-                  <ComboBox fx:id="FacultyListComboBox" prefHeight="40.0" prefWidth="400.0" promptText="ตำแหน่ง" />
+                  <ComboBox fx:id="RoleListComboBox" prefHeight="40.0" prefWidth="400.0" promptText="ตำแหน่ง" />
                </children>
             </VBox>
          </children>

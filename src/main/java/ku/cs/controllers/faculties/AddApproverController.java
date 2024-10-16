@@ -4,50 +4,58 @@ import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
-import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
-import ku.cs.models.faculties.Faculty;
-import ku.cs.models.faculties.FacultyList;
+import ku.cs.models.users.ApproverList;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.ApproverRole;
+import ku.cs.models.users.interfaces.Personnel;
+import ku.cs.services.Credential;
 import ku.cs.services.Modal;
-import ku.cs.services.converters.FacultyConverter;
+import ku.cs.services.converters.ApproverRoleConverter;
 
 public class AddApproverController {
-    @FXML TextField DepartmentCodeTextField;
-    @FXML TextField DepartmentNameTextField;
-    @FXML ComboBox<Faculty> FacultyListComboBox;
+    @FXML TextField FirstNameTextField;
+    @FXML TextField LastNameTextField;
+    @FXML ComboBox<ApproverRole> RoleListComboBox;
 
-    private FacultyList facultyList;
+    private ApproverList approverList;
     private DepartmentList departmentList;
+    private UserList userList;
+    private Personnel user;
 
     @FXML
     public void initialize() {
-        facultyList = new FacultyList();
+        approverList = new ApproverList();
         departmentList = new DepartmentList();
+        userList = new UserList();
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
 
-        setFacultiesComboBox();
+        setRoleListComboBox();
     }
 
-    private void setFacultiesComboBox() {
-        FacultyListComboBox.setConverter(new FacultyConverter());
+    private void setRoleListComboBox() {
+        RoleListComboBox.setConverter(new ApproverRoleConverter(user.getFaculty().getName()));
 
-        for (Faculty faculty : facultyList.getFaculties()) {
-            FacultyListComboBox.getItems().add(faculty);
+        for(ApproverRole role : ApproverRole.values()){
+            if(role.toString().contains("DEAN")){
+                RoleListComboBox.getItems().add(role);
+            }
         }
     }
 
     private void clearAllTextFields() {
-        DepartmentCodeTextField.clear();
-        DepartmentNameTextField.clear();
-        FacultyListComboBox.getSelectionModel().selectFirst();
+        FirstNameTextField.clear();
+        LastNameTextField.clear();
+        RoleListComboBox.getSelectionModel().selectFirst();
     }
 
     @FXML
     private void onClickConfirm() {
-        String code = DepartmentCodeTextField.getText().trim();
-        String name = DepartmentNameTextField.getText().trim();
-        Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
+        String code = FirstNameTextField.getText().trim();
+        String name = LastNameTextField.getText().trim();
+        ApproverRole role = RoleListComboBox.getSelectionModel().getSelectedItem();
 
-        if (code.isEmpty() || name.isEmpty() || faculty == null) {
+        if (code.isEmpty() || name.isEmpty() || role == null) {
             FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
             return;
         }
@@ -66,7 +74,13 @@ public class AddApproverController {
             return;
         }
 
-        //departmentList.addNewDepartment(new Department(code, name, faculty.getCode()));
+        approverList.addNewApprover(
+                FirstNameTextField.getText().trim(),
+                LastNameTextField.getText().trim(),
+                RoleListComboBox.getSelectionModel().getSelectedItem(),
+                user.getFaculty(),
+                null
+        );
 
         Modal.close();
         clearAllTextFields();
