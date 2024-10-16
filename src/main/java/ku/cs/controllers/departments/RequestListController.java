@@ -28,9 +28,6 @@ import java.util.Map;
 
 public class RequestListController {
     private RequestList requestList;
-    private RequestStatus selectedRequestStatus;
-
-    private Map<String, RequestStatus> filters;
 
     @FXML private TextField SearchTextField;
     @FXML private MenuButton FilterMenuButton;
@@ -45,10 +42,8 @@ public class RequestListController {
     @FXML
     void initialize() {
         requestList = new RequestList();
-        filters = new HashMap<>();
 
         setTableView();
-        setFilterMenuButton();
         initTableViewListener();
         initTextFieldListener();
     }
@@ -130,41 +125,5 @@ public class RequestListController {
                 }
             }
         });
-    }
-
-    private void setFilterMenuButton(){
-        EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
-            public void handle(ActionEvent e) {
-                String status = ((MenuItem)e.getSource()).getText();
-
-                FilterMenuButton.setText(status);
-                selectedRequestStatus = filters.get(status);
-
-                setTableView();
-            }
-        };
-
-        filters.put("ทั้งหมด", null);
-        MenuItem defaultItem = new MenuItem();
-
-        defaultItem.setText("ทั้งหมด");
-        defaultItem.setOnAction(event);
-        FilterMenuButton.getItems().add(defaultItem);
-
-        for (RequestStatus status : RequestStatus.values()) {
-            MenuItem item = new MenuItem();
-            String label = Utils.getRequestStatusLabel(status);
-
-            item.setText(label);
-            item.setOnAction(event);
-
-            filters.put(label, status);
-            FilterMenuButton.getItems().add(item);
-        }
-    }
-
-    @FXML
-    private void onClickRequestDetail() throws Exception{
-        FXRouter.goTo("department/request-detail");
     }
 }

@@ -4,9 +4,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.VBox;
-import ku.cs.controllers.components.requests.details.LateRegistrationDetailController;
-import ku.cs.controllers.components.requests.details.LeaveOfAbsenceDetailController;
-import ku.cs.controllers.components.requests.details.OverCreditRegistrationDetailController;
+import ku.cs.controllers.components.requests.details.*;
 import ku.cs.models.requests.types.Request;
 
 import java.io.IOException;

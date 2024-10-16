@@ -51,7 +51,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane id="department/student-list" onMouseClicked="#onClickApproverList" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="department/approver-list" onMouseClicked="#onClickApproverList" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" text="จัดการผู้อนุมัติ" BorderPane.alignment="CENTER">
                      <font>

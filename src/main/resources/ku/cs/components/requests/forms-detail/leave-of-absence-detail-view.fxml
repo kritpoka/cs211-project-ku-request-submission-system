@@ -16,7 +16,7 @@
 
 <AnchorPane style="-fx-background-color: transparent;" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.components.requests.details.LeaveOfAbsenceDetailController">
    <children>
-      <VBox prefWidth="942.0" spacing="15.0">
+      <VBox prefWidth="920.0" spacing="15.0">
          <children>
             <HBox spacing="20.0">
                <children>
@@ -52,7 +52,7 @@
                         </Label>
                         <Pane>
                            <children>
-                              <TextField fx:id="AddressTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="642.0" promptText="ที่อยู่ปัจจุบัน" />
+                              <TextField fx:id="AddressTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="620.0" promptText="ที่อยู่ปัจจุบัน" />
                               <FontIcon iconLiteral="remixal-home-5-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                            </children>
                         </Pane>
@@ -73,7 +73,7 @@
                   </Label>
                   <Pane>
                      <children>
-                        <TextField fx:id="ReasonTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="942.0" promptText="เหตุผล..." />
+                        <TextField fx:id="ReasonTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="920.0" promptText="เหตุผล..." />
                         <FontIcon iconLiteral="remixmz-menu-fold-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                      </children>
                   </Pane>
@@ -147,7 +147,7 @@
                         </Label>
                         <Pane>
                            <children>
-                              <TextField fx:id="FromAcademicYearTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="375.0" promptText="เริ่มปีการศึกษา" />
+                              <TextField fx:id="FromAcademicYearTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="380.0" promptText="เริ่มปีการศึกษา" />
                               <FontIcon iconLiteral="remixal-briefcase-4-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                            </children>
                         </Pane>

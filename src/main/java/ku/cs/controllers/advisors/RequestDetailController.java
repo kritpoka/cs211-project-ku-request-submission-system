@@ -7,9 +7,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.FileChooser;
 import ku.cs.controllers.components.requests.*;
 import ku.cs.models.requests.RequestList;
-import ku.cs.models.requests.enums.RequestApprovalLevel;
-import ku.cs.models.requests.enums.RequestStatus;
-import ku.cs.models.requests.enums.RequestStatusDetail;
+import ku.cs.models.requests.enums.*;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.User;
@@ -63,10 +61,10 @@ public class RequestDetailController {
         if(file == null)
             return;
 
-        double fileSizeInMB = (file.length() / 1024) / 1024;
+        double fileSizeInMB = (double) (file.length() / 1024) / 1024;
 
-        if(fileSizeInMB > 1.0){
-            FXAlert.showWarning("ขนาดไฟล์เกิน 1 MB");
+        if(fileSizeInMB > 5.0){
+            FXAlert.showWarning("ขนาดไฟล์เกิน 5 MB");
             return;
         }
 
@@ -107,7 +105,7 @@ public class RequestDetailController {
 
         try {
             if (file == null)
-                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
+                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ที่ลงนามแล้ว");
 
             requestList.rejectRequest(
                     request.getId(),

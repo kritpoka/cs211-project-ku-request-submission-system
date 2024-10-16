@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
@@ -24,12 +23,9 @@
          <center>
             <Pane stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                <children>
-                  <ScrollPane fx:id="scrollPane" fitToHeight="true" fitToWidth="true" focusTraversable="false" minViewportHeight="768.0" minViewportWidth="1096.0" prefViewportHeight="768.0" prefViewportWidth="1096.0" scaleShape="false" style="-fx-border-color: none;">
+                  <ScrollPane fitToHeight="true" fitToWidth="true" focusTraversable="false" minViewportHeight="768.0" minViewportWidth="1096.0" prefViewportHeight="768.0" prefViewportWidth="1096.0" scaleShape="false" style="-fx-border-color: none;">
                      <content>
                         <AnchorPane>
-                           <padding>
-                              <Insets bottom="30.0" />
-                           </padding>
                            <opaqueInsets>
                               <Insets />
                            </opaqueInsets>
@@ -38,20 +34,24 @@
                                  <children>
                                     <HBox alignment="CENTER_LEFT">
                                        <children>
-                                          <Label style="-fx-font-size: 30;" styleClass="font-regular" text="รายละเอียดคำร้อง">
+                                          <Label text="รายละเอียดคำร้อง">
                                              <font>
                                                 <Font size="30.0" />
                                              </font>
+                                             <styleClass>
+                                                <String fx:value="text-4xl" />
+                                                <String fx:value="font-semibold" />
+                                             </styleClass>
                                           </Label>
-                                          <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="769.0">
+                                          <HBox alignment="CENTER_RIGHT" prefHeight="50.0" prefWidth="790.0">
                                              <children>
                                                 <Button mnemonicParsing="false" onMouseClicked="#onClickBack" text="ย้อนกลับ">
                                                    <styleClass>
                                                       <String fx:value="bg-white" />
-                                                      <String fx:value="button-secondary-outline" />
+                                                      <String fx:value="button-danger-outline" />
                                                    </styleClass>
                                                    <graphic>
-                                                      <FontIcon iconLiteral="remixal-arrow-left-line" />
+                                                      <FontIcon fill="#f13e3e" iconLiteral="remixal-arrow-left-line" />
                                                    </graphic>
                                                 </Button>
                                              </children>
@@ -66,96 +66,112 @@
                                     </VBox>
                                     <fx:include fx:id="RequestFormDetail" source="../../components/requests/request-form-viewer-view.fxml" />
                                     <fx:include fx:id="RequestApprovalHistory" source="../../components/requests/reuqest-approval-history-view.fxml" />
-                                    <VBox prefWidth="800.0" spacing="10.0" styleClass="card">
+                                    <VBox prefWidth="980.0" styleClass="card">
                                        <children>
-                                          <VBox>
+                                          <VBox styleClass="card-header">
                                              <children>
                                                 <Label text="Process Request">
                                                    <font>
-                                                      <Font size="18.0" />
+                                                      <Font size="16.0" />
                                                    </font>
                                                    <styleClass>
-                                                      <String fx:value="font-medium" />
-                                                      <String fx:value="text-lg" />
+                                                      <String fx:value="font-semibold" />
+                                                      <String fx:value="text-md" />
                                                    </styleClass>
                                                 </Label>
-                                                <HBox spacing="15.0">
+                                                <Label text="ดำเนินการคำร้อง">
+                                                   <font>
+                                                      <Font size="14.0" />
+                                                   </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-regular" />
+                                                      <String fx:value="text-sm" />
+                                                   </styleClass>
+                                                </Label>
+                                             </children>
+                                             <padding>
+                                                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+                                             </padding>
+                                          </VBox>
+                                          <VBox alignment="CENTER_LEFT" prefWidth="978.0" spacing="15.0">
+                                             <padding>
+                                                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+                                             </padding>
+                                             <children>
+                                                <HBox spacing="30.0">
                                                    <children>
-                                                      <Label text="ดำเนินการคำร้อง">
+                                                      <VBox spacing="5.0">
+                                                         <children>
+                                                            <Label text="Reason">
+                                                               <font>
+                                                                  <Font size="16.0" />
+                                                               </font>
+                                                               <styleClass>
+                                                                  <String fx:value="font-medium" />
+                                                                  <String fx:value="text-md" />
+                                                               </styleClass>
+                                                            </Label>
+                                                            <Pane>
+                                                               <children>
+                                                                  <TextField fx:id="ReasonTextField" focusTraversable="false" prefHeight="40.0" prefWidth="920.0" promptText="เหตุผล..." />
+                                                                  <FontIcon iconLiteral="remixmz-menu-fold-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                                               </children>
+                                                            </Pane>
+                                                         </children>
+                                                      </VBox>
+                                                   </children>
+                                                </HBox>
+                                                <VBox prefHeight="100.0" prefWidth="280.0">
+                                                   <children>
+                                                      <Label text="Upload PDF File">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
-                                                         <styleClass>
-                                                            <String fx:value="font-regular" />
-                                                            <String fx:value="text-md" />
-                                                         </styleClass>
-                                                      </Label>
-                                                   </children>
-                                                </HBox>
-                                             </children>
-                                          </VBox>
-                                          <Line endX="920.0" startX="1.0" stroke="#c6c6c6" />
-                                          <VBox spacing="10.0">
-                                             <children>
-                                                <VBox>
-                                                   <children>
-                                                      <Label text="Upload PDF File">
                                                          <styleClass>
                                                             <String fx:value="font-medium" />
                                                             <String fx:value="text-md" />
                                                          </styleClass>
                                                       </Label>
-                                                      <Label fx:id="AttachFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 1 MB)" />
+                                                      <Label fx:id="AttachFileNameLabel1" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 5 MB)" />
+                                                      <Button mnemonicParsing="false" onAction="#onClickUploadFile" prefHeight="40.0" text="เอกสาร" textFill="WHITE">
+                                                         <graphic>
+                                                            <FontIcon iconColor="WHITE" iconLiteral="remixmz-upload-2-line" iconSize="18" />
+                                                         </graphic>
+                                                         <styleClass>
+                                                            <String fx:value="bg-primary" />
+                                                            <String fx:value="font-medium" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
+                                                         <VBox.margin>
+                                                            <Insets top="10.0" />
+                                                         </VBox.margin>
+                                                      </Button>
                                                    </children>
+                                                   <VBox.margin>
+                                                      <Insets top="10.0" />
+                                                   </VBox.margin>
                                                 </VBox>
-                                                <Button mnemonicParsing="false" onAction="#onClickUploadFile" styleClass="bg-primary" text="อัพโหลดไฟล์">
-                                                   <graphic>
-                                                      <FontIcon iconColor="WHITE" iconLiteral="remixal-file-upload-line" />
-                                                   </graphic>
-                                                </Button>
-                                             </children>
-                                          </VBox>
-                                          <VBox spacing="5.0">
-                                             <children>
-                                                <Label text="Reason (กรณีปฏิเสธคำร้อง)">
-                                                   <font>
-                                                      <Font size="16.0" />
-                                                   </font>
-                                                   <styleClass>
-                                                      <String fx:value="font-medium" />
-                                                      <String fx:value="text-md" />
-                                                   </styleClass>
-                                                </Label>
-                                                <Pane>
+                                                <HBox alignment="CENTER_RIGHT" spacing="20.0">
                                                    <children>
-                                                      <TextField fx:id="ReasonTextField" focusTraversable="false" prefHeight="40.0" prefWidth="920.0" promptText="เหตุผล..." />
-                                                      <FontIcon iconLiteral="remixmz-menu-fold-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
+                                                      <Button mnemonicParsing="false" onAction="#onClickReject" styleClass="bg-danger" text="ปฏิเสธคำร้อง" textFill="WHITE">
+                                                         <graphic>
+                                                            <FontIcon iconColor="WHITE" iconLiteral="remixal-close-circle-line" iconSize="18" />
+                                                         </graphic>
+                                                      </Button>
+                                                      <Button mnemonicParsing="false" onAction="#onClickApprove" styleClass="bg-primary" text="ยืนยันการอนุมัติ" textFill="WHITE">
+                                                         <graphic>
+                                                            <FontIcon iconColor="WHITE" iconLiteral="remixmz-user-follow-line" iconSize="18" />
+                                                         </graphic>
+                                                      </Button>
                                                    </children>
-                                                </Pane>
+                                                </HBox>
                                              </children>
                                           </VBox>
-                                          <HBox alignment="CENTER_RIGHT" spacing="20.0">
-                                             <children>
-                                                <Button mnemonicParsing="false" onAction="#onClickReject" styleClass="bg-danger" text="ปฏิเสธคำร้อง" textFill="WHITE">
-                                                   <graphic>
-                                                      <FontIcon iconColor="WHITE" iconLiteral="remixal-close-circle-line" iconSize="18" />
-                                                   </graphic>
-                                                </Button>
-                                                <Button mnemonicParsing="false" onAction="#onClickApprove" styleClass="bg-primary" text="ยืนยันการอนุมัติ" textFill="WHITE">
-                                                   <graphic>
-                                                      <FontIcon iconColor="WHITE" iconLiteral="remixmz-user-follow-line" iconSize="18" />
-                                                   </graphic>
-                                                </Button>
-                                             </children>
-                                          </HBox>
                                        </children>
-                                       <padding>
-                                          <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
-                                       </padding>
                                     </VBox>
                                  </children>
                                  <padding>
-                                    <Insets bottom="30.0" top="30.0" />
+                                    <Insets bottom="50.0" top="50.0" />
                                  </padding>
                                  <opaqueInsets>
                                     <Insets />
