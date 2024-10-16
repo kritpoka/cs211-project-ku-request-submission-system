@@ -9,7 +9,10 @@ import ku.cs.models.requests.RequestList;
 import ku.cs.models.requests.enums.*;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.ApproverList;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Approver;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.converters.ApproverConverter;
 
@@ -17,6 +20,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+import java.util.List;
 
 public class RequestDetailController {
     @FXML private RequestHeaderController RequestHeaderController;
@@ -31,12 +35,17 @@ public class RequestDetailController {
     private Request request;
     private File file;
     private ApproverList approverList;
+    private UserList userList;
+    private Personnel user;
 
     @FXML
     public void initialize() {
         requestList = new RequestList();
+        userList = new UserList();
         request = (Request) requestList.findById((String) FXRouter.getData());
         approverList = new ApproverList();
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
+
         RequestHeaderController.init(request);
         RequestPdfViewerController.init(new File(request.getAttachFile()));
         RequestFormDetailController.init(request);
@@ -61,7 +70,7 @@ public class RequestDetailController {
                 throw new IllegalArgumentException("กรุณาเลือกผู้อนุมัติ");
 
             if(file == null)
-                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ลายเซ็นต์");
+                throw new IllegalArgumentException("กรุณาอัพโหลดไฟล์ที่ลงนามแล้ว");
 
             requestList.acceptRequest(
                     request.getId(),
@@ -145,7 +154,9 @@ public class RequestDetailController {
         ApproverComboBox.getItems().clear();
         ApproverComboBox.setConverter(new ApproverConverter());
 
-        for(Approver approver : approverList.getApprovers()){
+        List<Approver> approvers = approverList.getApproversByDepartment(user.getDepartment());
+
+        for(Approver approver : approvers){
             ApproverComboBox.getItems().add(approver);
         }
 

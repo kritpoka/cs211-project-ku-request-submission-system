@@ -112,7 +112,7 @@ public class OverCreditRegistrationListDatasource extends Datasource<OverCreditR
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
-                                String.join("\\|", historiesId),
+                                String.join("|", historiesId),
                                 request.getAttachFile(),
                                 request.getCreatedAt().toString(),
                                 request.getUpdatedAt().toString(),

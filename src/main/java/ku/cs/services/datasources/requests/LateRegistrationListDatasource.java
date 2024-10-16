@@ -105,7 +105,7 @@ public class LateRegistrationListDatasource extends Datasource<LateRegistration>
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
-                                String.join("\\|", historiesId),
+                                String.join("|", historiesId),
                                 request.getAttachFile(),
                                 request.getCreatedAt().toString(),
                                 request.getUpdatedAt().toString(),

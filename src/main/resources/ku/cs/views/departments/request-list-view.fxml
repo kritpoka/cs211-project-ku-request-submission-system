@@ -45,9 +45,9 @@
                         </HBox>
                         <TableView fx:id="RequestListTableView" prefHeight="525.0">
                           <columns>
-                            <TableColumn fx:id="RequestIdColumn" minWidth="210.0" prefWidth="-1.0">
+                            <TableColumn fx:id="IdColumn" minWidth="100.0" prefWidth="-1.0">
                                  <graphic>
-                                    <Label styleClass="font-medium" text="หมายเลขคำร้อง">
+                                    <Label styleClass="font-medium" text="ลำดับ">
                                        <graphic>
                                           <FontIcon iconLiteral="remixal-hashtag" iconSize="18" />
                                        </graphic>
@@ -63,7 +63,25 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="RequestStatusColumn" minWidth="200.0" prefWidth="-1.0">
+                              <TableColumn fx:id="StudentIDColumn" minWidth="160.0" prefWidth="-1.0">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="รหัสนิสิต">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="AuthorColumn" minWidth="200.0" prefWidth="-1.0">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="ผู้เขียนคำร้อง">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixal-ball-pen-line" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="RequestStatusColumn" minWidth="140.0" prefWidth="-1.0">
                                  <graphic>
                                     <Label styleClass="font-medium" text="สถานะ">
                                        <graphic>
@@ -72,18 +90,9 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="RequestDescriptionColumn" minWidth="200.0" prefWidth="-1.0">
+                              <TableColumn fx:id="UpdateAtColumn" minWidth="200.0" prefWidth="-1.0">
                                  <graphic>
-                                    <Label styleClass="font-medium" text="คำบรรยาย">
-                                       <graphic>
-                                          <FontIcon iconLiteral="remixal-bar-chart-horizontal-line" iconSize="18" />
-                                       </graphic>
-                                    </Label>
-                                 </graphic>
-                              </TableColumn>
-                              <TableColumn fx:id="CreatedAtColumn" minWidth="200.0" prefWidth="-1.0">
-                                 <graphic>
-                                    <Label styleClass="font-medium" text="อัพเดทล่าสุด">
+                                    <Label styleClass="font-medium" text="วันที่และเวลา">
                                        <graphic>
                                           <FontIcon iconLiteral="remixmz-time-line" iconSize="18" />
                                        </graphic>

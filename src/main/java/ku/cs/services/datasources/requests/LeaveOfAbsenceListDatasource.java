@@ -137,7 +137,7 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
                                 request.getPhoneNumber().toString(),
                                 request.getReason(),
                                 request.getAdvisor().getAdvisorCode(),
-                                String.join("\\|", historiesId),
+                                String.join("|", historiesId),
                                 request.getAttachFile(),
                                 request.getCreatedAt().toString(),
                                 request.getUpdatedAt().toString(),
@@ -149,7 +149,7 @@ public class LeaveOfAbsenceListDatasource extends Datasource<LeaveOfAbsence> {
                                 request.getToAcademicYear().toString(),
                                 request.getAtSemester().toString(),
                                 request.getAtAcademicYear().toString(),
-                                String.join("\\|", coursesId)
+                                String.join("|", coursesId)
                         )
                 );
                 buffer.append("\n");

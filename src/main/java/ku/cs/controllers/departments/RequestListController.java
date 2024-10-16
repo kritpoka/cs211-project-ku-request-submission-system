@@ -1,43 +1,37 @@
 package ku.cs.controllers.departments;
 
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import ku.cs.models.requests.RequestList;
-import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.RequestUpdateAtComparator;
-import ku.cs.services.filters.requests.FilterRequestByStatus;
 import ku.cs.services.filters.requests.FilterRequestByStatusDetail;
 import ku.cs.services.filters.requests.FilterRequestByTypeLabel;
 
-import javax.swing.*;
 import java.io.IOException;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class RequestListController {
     private RequestList requestList;
 
     @FXML private TextField SearchTextField;
-    @FXML private MenuButton FilterMenuButton;
 
     @FXML private TableView<Request> RequestListTableView;
-    @FXML private TableColumn<Request, String> RequestIdColumn;
+    @FXML private TableColumn<Request, Integer> IdColumn;
     @FXML private TableColumn<Request, String> RequestTypeColumn;
+    @FXML private TableColumn<Request, String> StudentIDColumn;
+    @FXML private TableColumn<Request, String> AuthorColumn;
     @FXML private TableColumn<Request, Object> RequestStatusColumn;
-    @FXML private TableColumn<Request, Object> RequestDescriptionColumn;
-    @FXML private TableColumn<Request, String> CreatedAtColumn;
+    @FXML private TableColumn<Request, String> UpdateAtColumn;
 
     @FXML
     void initialize() {
@@ -49,46 +43,28 @@ public class RequestListController {
     }
 
     private void setTableView() {
-        RequestIdColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("id"));
+        IdColumn.setCellValueFactory(data -> {
+            return new SimpleIntegerProperty(
+                    RequestListTableView
+                            .getItems()
+                            .indexOf(data.getValue()) + 1
+            ).asObject();
+        });
         RequestTypeColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("typeLabel"));
-
+        StudentIDColumn.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data.getValue().getStudent().getStudentId());
+        });
+        AuthorColumn.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data.getValue().getStudent().getFullName());
+        });
         RequestStatusColumn.setCellValueFactory(data -> {
-            Request request = data.getValue();
-            ku.cs.models.requests.enums.RequestStatus status = request.getStatus();
-            Label label = new Label(request.getStatusLabel());
-            String styleClass = "text-sm ";
-
-            if (status.equals(RequestStatus.NEW_REQUEST))
-                styleClass = "badge-blue";
-            else if (status.name().contains("ACCEPT"))
-                styleClass = "badge-green";
-            else
-                styleClass = "badge-red";
-
-            label.getStyleClass().add(styleClass);
+            Label label = new Label("รอดำเนินการ");
+            label.getStyleClass().add("text-sm");
+            label.getStyleClass().add("badge-primary");
 
             return new SimpleObjectProperty<>(label);
         });
-
-        RequestDescriptionColumn.setCellValueFactory(data -> {
-            Request request = data.getValue();
-            RequestStatusDetail status = request.getStatusDetail();
-            Label label = new Label(request.getStatusDetailLabel());
-            String styleClass = "text-sm ";
-
-            if (status.name().equals("DONE"))
-                styleClass = "badge-green";
-            else if (status.name().contains("REJECT"))
-                styleClass = "badge-red";
-            else
-                styleClass = "badge-primary";
-
-            label.getStyleClass().add(styleClass);
-
-            return new SimpleObjectProperty<>(label);
-        });
-
-        CreatedAtColumn.setCellValueFactory(data -> {
+        UpdateAtColumn.setCellValueFactory(data -> {
             return new SimpleStringProperty(Utils.getDateTimeFormatter(data.getValue().getUpdatedAt()));
         });
 

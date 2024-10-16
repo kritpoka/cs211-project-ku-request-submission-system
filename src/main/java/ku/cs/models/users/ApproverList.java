@@ -85,6 +85,15 @@ public class ApproverList {
         }, filters);
     }
 
+    public List<Approver> getApproversByDepartment(Department department, Predicate<Approver>... predicates) {
+        Predicate<Approver> filters = Stream
+                .of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return findMany(approver -> approver.isDepartment(department), filters);
+    }
+
     public void addNewApprover(String firstName, String lastName, ApproverRole role, Faculty faculty, Department department) {
         if (firstName.isEmpty() || lastName.isEmpty())
             throw new IllegalArgumentException("กรุณากรอกชื่อจริงและนามสกุล");

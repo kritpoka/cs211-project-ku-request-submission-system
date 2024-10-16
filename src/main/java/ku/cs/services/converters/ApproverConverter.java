@@ -6,7 +6,7 @@ import ku.cs.models.users.roles.Approver;
 public class ApproverConverter extends StringConverter<Approver> {
     @Override
     public String toString(Approver approver) {
-        return approver.getFullName();
+        return approver == null ? "" : approver.getFullName();
     }
 
     @Override
