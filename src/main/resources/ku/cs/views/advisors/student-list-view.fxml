@@ -19,7 +19,7 @@
             <fx:include source="../../components/navbar/navbar.fxml" />
          </left>
          <center>
-            <Pane prefHeight="200.0" prefWidth="200.0" stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
+            <Pane stylesheets="@../../styles/root.css" BorderPane.alignment="CENTER">
                <children>
                   <Label layoutX="50.0" layoutY="50.0" text="รายชื่อนิสิตในที่ปรึกษา">
                      <font>
@@ -35,11 +35,20 @@
                         <Pane>
                            <children>
                               <FontIcon iconLiteral="remixmz-search-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="SearchTextField" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหารหัสนิสิต...." styleClass="font-medium" />
+                              <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหารหัสนิสิต...." styleClass="font-medium" />
                            </children>
                         </Pane>
                         <TableView fx:id="Table" prefHeight="525.0">
                           <columns>
+                              <TableColumn fx:id="IdColumn" minWidth="100.0" prefWidth="-1.0">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="ลำดับ">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixal-hashtag" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
                             <TableColumn fx:id="ProfileImageColumn" prefWidth="150.0">
                                  <graphic>
                                     <Label styleClass="font-medium" text="รูปภาพ">
@@ -49,7 +58,7 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                            <TableColumn fx:id="StudentIDColumn" minWidth="180.0" prefWidth="-1.0">
+                            <TableColumn fx:id="StudentIDColumn" minWidth="160.0" prefWidth="-1.0">
                                  <graphic>
                                     <Label styleClass="font-medium" text="รหัสนิสิต">
                                        <graphic>
@@ -76,7 +85,7 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="RequestCountColumn" minWidth="180.0" prefWidth="-1.0">
+                              <TableColumn fx:id="RequestCountColumn" minWidth="160.0" prefWidth="-1.0">
                                  <graphic>
                                     <Label styleClass="font-medium" text="จำนวนคำร้อง">
                                        <graphic>

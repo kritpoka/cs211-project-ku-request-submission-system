@@ -1,5 +1,6 @@
 package ku.cs.controllers.advisors;
 
+import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
@@ -24,10 +25,11 @@ import java.util.List;
 public class RequestListController {
     @FXML private TextField SearchTextField;
     @FXML private TableView<Request> Table;
-    @FXML private TableColumn<Request, String> IdColumn;
+    @FXML private TableColumn<Request, Integer> IdColumn;
     @FXML private TableColumn<Request, String> TypeColumn;
-    @FXML private TableColumn<Request, Object> StatusColumn;
+    @FXML private TableColumn<Request, String> StudentIdColumn;
     @FXML private TableColumn<Request, String> AuthorColumn;
+    @FXML private TableColumn<Request, Object> StatusColumn;
     @FXML private TableColumn<Request, String> UpdateAtColumn;
 
     private RequestList requestList;
@@ -42,19 +44,26 @@ public class RequestListController {
     }
 
     private void setTableViewData() {
-        IdColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("id"));
+        IdColumn.setCellValueFactory(data -> {
+            return new SimpleIntegerProperty(
+                    Table
+                            .getItems()
+                            .indexOf(data.getValue()) + 1
+            ).asObject();
+        });
         TypeColumn.setCellValueFactory(new PropertyValueFactory<Request, String>("typeLabel"));
-        StatusColumn.setCellValueFactory(data -> {
-            Request request = data.getValue();
-
-            Label label = new Label(request.getStatusLabel());
-            label.getStyleClass().add("text-sm");
-            label.getStyleClass().add("badge-blue");
-
-            return new SimpleObjectProperty<>(label);
+        StudentIdColumn.setCellValueFactory(data -> {
+            return new SimpleStringProperty(data.getValue().getStudent().getStudentId());
         });
         AuthorColumn.setCellValueFactory(data -> {
             return new SimpleObjectProperty<>(data.getValue().getStudent().getFullName());
+        });
+        StatusColumn.setCellValueFactory(data -> {
+            Label label = new Label("รอดำเนินการ");
+            label.getStyleClass().add("text-sm");
+            label.getStyleClass().add("badge-primary");
+
+            return new SimpleObjectProperty<>(label);
         });
         UpdateAtColumn.setCellValueFactory(data -> {
             return new SimpleStringProperty(Utils.getDateTimeFormatter(data.getValue().getUpdatedAt()));
@@ -65,7 +74,7 @@ public class RequestListController {
         String keyword = SearchTextField.getText().trim();
         List<Object> requests = requestList.getRequests(
                 new FilterRequestByStatusDetail(RequestStatusDetail.PENDING_TO_ADVISOR),
-                new FilterRequestByTypeLabel(keyword)
+                new FilterRequestByStudentId(keyword, true)
         );
 
         Table.getItems().clear();

@@ -26,14 +26,14 @@
                         <Pane>
                            <children>
                               <FontIcon iconLiteral="remixmz-search-2-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาประเภทคำร้อง...." />
+                              <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหารหัสนิสิต...." />
                            </children>
                         </Pane>
                         <TableView fx:id="Table" prefHeight="500.0">
                           <columns>
-                            <TableColumn fx:id="IdColumn" minWidth="210.0" prefWidth="-1.0">
+                            <TableColumn fx:id="IdColumn" minWidth="100.0" prefWidth="-1.0">
                                  <graphic>
-                                    <Label styleClass="font-medium" text="เลขคำร้อง">
+                                    <Label styleClass="font-medium" text="ลำดับ">
                                        <graphic>
                                           <FontIcon iconLiteral="remixal-hashtag" iconSize="18" />
                                        </graphic>
@@ -49,11 +49,11 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="StatusColumn" minWidth="200.0" prefWidth="-1.0">
+                              <TableColumn fx:id="StudentIdColumn" minWidth="160.0" prefWidth="-1.0">
                                  <graphic>
-                                    <Label styleClass="font-medium" text="สถานะคำร้อง">
+                                    <Label styleClass="font-medium" text="รหัสนิสิต">
                                        <graphic>
-                                          <FontIcon iconLiteral="remixmz-signal-tower-line" iconSize="18" />
+                                          <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" />
                                        </graphic>
                                     </Label>
                                  </graphic>
@@ -63,6 +63,15 @@
                                     <Label styleClass="font-medium" text="ผู้เขียนคำร้อง">
                                        <graphic>
                                           <FontIcon iconLiteral="remixal-ball-pen-line" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="StatusColumn" minWidth="140.0" prefWidth="-1.0">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="สถานะ">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixmz-signal-tower-line" iconSize="18" />
                                        </graphic>
                                     </Label>
                                  </graphic>

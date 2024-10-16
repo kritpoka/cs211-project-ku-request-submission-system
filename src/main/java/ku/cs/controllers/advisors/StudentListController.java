@@ -29,6 +29,7 @@ import java.util.List;
 public class StudentListController {
     @FXML private TextField SearchTextField;
     @FXML private TableView<Student> Table;
+    @FXML private TableColumn<Student, Integer> IdColumn;
     @FXML private TableColumn<Student, ImageView> ProfileImageColumn;
     @FXML private TableColumn<Student, String> StudentIDColumn;
     @FXML private TableColumn<Student, String> FullNameColumn;
@@ -51,6 +52,13 @@ public class StudentListController {
     }
 
     private void setTableViewData() {
+        IdColumn.setCellValueFactory(data -> {
+            return new SimpleIntegerProperty(
+                    Table
+                            .getItems()
+                            .indexOf(data.getValue()) + 1
+            ).asObject();
+        });
         ProfileImageColumn.setCellValueFactory(data -> {
             javafx.scene.image.ImageView imageView = new javafx.scene.image.ImageView();
 
