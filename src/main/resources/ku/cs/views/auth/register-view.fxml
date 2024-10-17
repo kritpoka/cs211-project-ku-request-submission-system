@@ -175,7 +175,7 @@
                         </VBox>
                      </children>
                   </HBox>
-                  <Button fx:id="RegisterButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickRegister" prefHeight="45.0" text="สมัครสมาชิก" textFill="WHITE">
+                  <Button fx:id="RegisterButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickRegister" prefHeight="45.0" text="ลงทะเบียน" textFill="WHITE">
                      <VBox.margin>
                         <Insets top="10.0" />
                      </VBox.margin>
