@@ -7,6 +7,6 @@ import java.util.Comparator;
 public class ReportCountComparator implements Comparator<Report> {
     @Override
     public int compare(Report report, Report other) {
-        return (other.getCount() - report.getCount());
+        return other.getCount().compareTo(report.getCount());
     }
 }

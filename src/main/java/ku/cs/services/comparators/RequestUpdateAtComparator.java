@@ -7,6 +7,6 @@ import java.util.Comparator;
 public class RequestUpdateAtComparator implements Comparator<Request> {
     @Override
     public int compare(Request request, Request other) {
-        return (int)(other.getUpdatedAt() - request.getUpdatedAt());
+        return other.getUpdatedAt().compareTo(request.getUpdatedAt());
     }
 }

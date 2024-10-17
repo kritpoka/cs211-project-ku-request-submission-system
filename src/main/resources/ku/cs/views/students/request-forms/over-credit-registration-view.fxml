@@ -154,7 +154,7 @@
                               </Label>
                               <Pane>
                                  <children>
-                                    <TextField fx:id="EmailTextField" focusTraversable="false" prefHeight="40.0" prefWidth="450.0" promptText="อีเมล" />
+                                    <TextField fx:id="EmailTextField" disable="true" focusTraversable="false" prefHeight="40.0" prefWidth="450.0" promptText="อีเมล" />
                                     <FontIcon iconLiteral="remixmz-mail-unread-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
                                  </children>
                               </Pane>

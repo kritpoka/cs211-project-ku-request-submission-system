@@ -51,7 +51,7 @@
                   <Insets left="10.0" right="10.0" />
                </padding>
             </BorderPane>
-            <BorderPane id="account-setting" fx:id="accountSettingMenu1" onMouseClicked="#onClickAbout" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
+            <BorderPane id="about-us" fx:id="aboutUsMenu" onMouseClicked="#onClickAboutUs" prefHeight="40.0" prefWidth="150.0" styleClass="nav-item">
                <left>
                   <Label graphicTextGap="6.0" styleClass="font-medium" text="เกี่ยวกับ" textFill="#5d5d5d" BorderPane.alignment="CENTER">
                      <font>

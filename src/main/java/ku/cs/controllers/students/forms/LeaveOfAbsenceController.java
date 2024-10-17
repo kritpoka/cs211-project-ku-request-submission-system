@@ -18,7 +18,9 @@ import ku.cs.models.users.roles.Student;
 import ku.cs.services.*;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.UUID;
 
@@ -295,7 +297,6 @@ public class LeaveOfAbsenceController {
             }
             courseList.save();
 
-            // request to pdf
             PDFWriter pdf = new PDFWriter(
                     "data/requests/prototype-forms/LEAVE_OF_ABSENCE.pdf",
                     request.getAttachFile()

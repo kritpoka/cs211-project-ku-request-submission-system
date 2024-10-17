@@ -178,7 +178,7 @@ public class UserList {
         if (!validator.min(newPassword, 6))
             throw new IllegalArgumentException("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
 
-        if (user.comparePassword(oldPassword))
+        if (!user.comparePassword(oldPassword))
             throw new IllegalArgumentException("รหัสผ่านเก่าไม่ถูกต้อง");
 
         user.setPassword(newPassword);

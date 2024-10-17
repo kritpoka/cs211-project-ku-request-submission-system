@@ -26,6 +26,7 @@ public class NavbarController {
     @FXML private Label roleLabel;
     @FXML private Pane menuItemPane;
     @FXML private BorderPane accountSettingMenu;
+    @FXML private BorderPane aboutUsMenu;
 
     User user;
 
@@ -49,8 +50,8 @@ public class NavbarController {
     }
 
     @FXML
-    private void onClickAbout() throws IOException {
-        FXRouter.goTo("about");
+    private void onClickAboutUs() throws IOException {
+        FXRouter.goTo("about-us");
     }
 
     private void setAccountInfo() {
@@ -125,9 +126,12 @@ public class NavbarController {
     private void setNavbarActive() {
         String routeLabel = FXRouter.getCurrentRouteLabel();
 
-        if (routeLabel.equals("account-setting")) {
+        if (routeLabel.equals("account-setting"))
             accountSettingMenu.getStyleClass().add("active");
-        } else {
+        else if (routeLabel.equals("about-us"))
+            aboutUsMenu.getStyleClass().add("active");
+        else
+        {
             Node navbarItem = menuItemPane.lookup("#" + routeLabel);
 
             if (navbarItem == null)
