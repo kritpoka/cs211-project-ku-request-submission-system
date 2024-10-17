@@ -141,17 +141,15 @@ public class UserList {
             throw new IllegalArgumentException("ชื่อบัญชีผู้ใช้งานมีอยู่ในระบบอยู่แล้ว");
 
         Student student = (Student)findByStudentId(studentId);
-
         if (student == null)
             throw new IllegalArgumentException("ไม่สามารถสมัครสมาชิกได้เนื่องจากไม่พบข้อมูลนิสิตในระบบ");
 
-        if (!student.getUsername().isEmpty())
+        if (!student.getUsername().equals("null"))
             throw new IllegalArgumentException("พบนิสิตในระบบอยู่แล้ว ไม่สามารถสมัครสมาชิกซ้ำได้");
 
-        student.setFirstName(firstName);
-        student.setLastName(lastName);
-        student.setStudentId(studentId);
-        student.setEmail(email);
+        if (!student.isFullName(firstName + " " + lastName) || !student.isEmail(email))
+            throw new IllegalArgumentException("ข้อมูลนิสิตไม่ตรงกับข้อมูลในระบบเจ้าหน้าที่");
+
         student.setUsername(username);
         student.setPassword(password);
         saveAll();

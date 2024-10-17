@@ -30,7 +30,7 @@ public class RegisterController {
         String firstName = FirstName.getText().trim();
         String lastName = LastName.getText().trim();
         String studentId = Id.getText().trim();
-        String email = Email.getText().trim();
+        String email = Email.getText().trim().toLowerCase();
         String username = Username.getText().trim().toLowerCase();
         String password = Password.getText().trim();
         String confirmPassword = PasswordConfirm.getText().trim();

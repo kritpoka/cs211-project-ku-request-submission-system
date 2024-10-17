@@ -97,7 +97,7 @@ public class FacultyList {
         if (!faculty.isCode(code) && findByCode(code) != null)
             throw new IllegalArgumentException("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
 
-        if (!faculty.isName(code) && findByName(name) != null)
+        if (!faculty.isName(name) && findByName(name) != null)
             throw new IllegalArgumentException("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
 
         faculty.setCode(code);

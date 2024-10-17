@@ -98,7 +98,7 @@ public class DepartmentList {
         if (!department.isCode(code) && findByCode(code) != null)
                 throw new IllegalArgumentException("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
 
-        if (!department.isName(code) && findByName(name) != null)
+        if (!department.isName(name) && findByName(name) != null)
                 throw new IllegalArgumentException("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
 
         department.setCode(code);
