@@ -24,7 +24,7 @@ public class Utils {
     }
 
     public static Long getTimestampNow() {
-        return System.currentTimeMillis() / 1000L;
+        return System.currentTimeMillis();
     }
 
     public static String getDateTimeFormatter(long timestamp) {

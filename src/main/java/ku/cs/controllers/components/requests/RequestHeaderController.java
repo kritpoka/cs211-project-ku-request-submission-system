@@ -59,6 +59,7 @@ public class RequestHeaderController {
         else
             styleClass = "badge-red";
 
+        StatusLabel.getStyleClass().clear();
         StatusLabel.getStyleClass().add(styleClass);
     }
 
@@ -66,13 +67,13 @@ public class RequestHeaderController {
         String styleClass = "";
         RequestStatusDetail status = request.getStatusDetail();
 
-        if (status.name().equals("DONE"))
-            styleClass = "badge-green";
-        else if (status.name().contains("REJECT"))
-            styleClass = "badge-red";
-        else
-            styleClass = "badge-primary";
+        switch (status) {
+            case DONE -> styleClass = "badge-green";
+            case REJECTED -> styleClass = "badge-red";
+            default -> styleClass = "badge-primary";
+        }
 
+        StatusDetailLabel.getStyleClass().clear();
         StatusDetailLabel.getStyleClass().add(styleClass);
     }
 }
