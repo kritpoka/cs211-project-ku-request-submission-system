@@ -167,7 +167,7 @@
                                                       <ComboBox fx:id="RoleComboBox" prefHeight="40.0" prefWidth="320.0" promptText="ตำแหน่ง" />
                                                    </children>
                                                 </VBox>
-                                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickAddButton" prefHeight="45.0" styleClass="bg-primary" text="เพิ่มข้อมูล" textFill="WHITE">
+                                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickAddButton" prefHeight="45.0" styleClass="bg-primary" text="บันทึกข้อมูล" textFill="WHITE">
                                                    <graphic>
                                                       <FontIcon iconColor="WHITE" iconLiteral="remixmz-save-3-line" iconSize="20" />
                                                    </graphic>

@@ -120,6 +120,18 @@
                   <Insets top="30.0" />
                </VBox.margin>
             </HBox>
+            <Button mnemonicParsing="false" onAction="#onClickDocument" text="คู่มือการใช้งาน" textFill="#475467">
+               <styleClass>
+                  <String fx:value="button-transparent" />
+                  <String fx:value="text-sm" />
+               </styleClass>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+               <graphic>
+                  <FontIcon iconColor="#475467" iconLiteral="remixal-file-text-line" iconSize="16" />
+               </graphic>
+            </Button>
          </children>
       </VBox>
       <ImageView fitHeight="627.0" fitWidth="700.0" layoutX="79.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">

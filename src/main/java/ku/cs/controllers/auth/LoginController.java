@@ -86,4 +86,9 @@ public class LoginController {
     private void onClickRegister() throws IOException {
         FXRouter.goTo("register");
     }
+
+    @FXML
+    private void onClickDocument() {
+
+    }
 }
