@@ -15,10 +15,8 @@ import com.itextpdf.layout.element.Image;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.roles.Student;
 
-import java.io.File;
-import java.io.IOException;
+import java.io.*;
 import java.net.MalformedURLException;
-import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Map;
@@ -30,18 +28,7 @@ public class PDFWriter {
     private final Map<String, PdfFormField> fields;
     private final PdfAcroForm form;
 
-    private File file;
-    private boolean requireToSwapFile = false;
-    private final String FILE_SWAPPER_EXTENSION = ".swap";
-
     public PDFWriter(String src, String dest) {
-        file = new File(src);
-
-        if (src.equals(dest)) {
-            requireToSwapFile = true;
-            dest += FILE_SWAPPER_EXTENSION;
-        }
-
         try {
             this.pdf = new PdfDocument(new PdfReader(src), new PdfWriter(dest));
             this.document = new Document(this.pdf);
@@ -63,6 +50,7 @@ public class PDFWriter {
 
     public void write(String key, String value) {
         fields.get(key).setValue(value, true);
+        fields.get(key).setReadOnly(true);
     }
 
     public void writeSignature(String key, File file) {
@@ -78,6 +66,7 @@ public class PDFWriter {
             );
             image.scaleAbsolute(100, 16);
             document.add(image);
+            field.setReadOnly(true);
         } catch (MalformedURLException e) {
             throw new RuntimeException(e);
         }
@@ -87,22 +76,28 @@ public class PDFWriter {
         Student student = request.getStudent();
         Date date = new Date(request.getUpdatedAt());
 
-        fields.get("DEAR_ADVISOR_NAME").setValue(student.getAdvisor().getFullName());
-        fields.get("FULL_NAME").setValue(request.getStudent().getFullName());
+        write("DEAR_ADVISOR_NAME", student.getAdvisor().getFullName());
+        write("FULL_NAME", request.getStudent().getFullName());
 
         String[] studentId = student.getStudentId().split("");
         for (int i = 1; i <= 10; ++i) {
-            fields.get("STD_ID_" + i).setValue(studentId[i - 1]);
+            write("STD_ID_" + i, studentId[i - 1]);
         }
 
-        fields.get("ACADEMIC_LEVEL").setValue(request.getAcademicLevel().toString());
-        fields.get("FACULTY_NAME").setValue(student.getFaculty().getName());
-        fields.get("DEPARTMENT_NAME").setValue(student.getDepartment().getName());
-        fields.get("PHONE_NUMBER").setValue(request.getPhoneNumber());
-        fields.get("REASON").setValue(request.getReason());
-        fields.get("DAY").setValue(new SimpleDateFormat("dd").format(date));
-        fields.get("MONTH").setValue(new SimpleDateFormat("MM").format(date));
-        fields.get("YEAR").setValue(new SimpleDateFormat("yyyy").format(date));
+        write("ACADEMIC_LEVEL", request.getAcademicLevel().toString());
+        write("FACULTY_NAME", student.getFaculty().getName());
+        write("DEPARTMENT_NAME", student.getDepartment().getName());
+        write("PHONE_NUMBER", request.getPhoneNumber());
+        write("REASON", request.getReason());
+        write("DAY", new SimpleDateFormat("dd").format(date));
+        write("MONTH", new SimpleDateFormat("MM").format(date));
+        write("YEAR", new SimpleDateFormat("yyyy").format(date));
+
+        if (fields.get("SIGN_DAY") != null) {
+            write("SIGN_DAY", new SimpleDateFormat("dd").format(date));
+            write("SIGN_MONTH", new SimpleDateFormat("MM").format(date));
+            write("SIGN_YEAR", new SimpleDateFormat("yyyy").format(date));
+        }
     }
 
     public void merge(PdfDocument other) {
@@ -114,17 +109,5 @@ public class PDFWriter {
 
     public void close() {
         pdf.close();
-
-        if (requireToSwapFile) {
-            try {
-                Files.deleteIfExists(file.toPath());
-                new File(file.toPath() + FILE_SWAPPER_EXTENSION)
-                        .renameTo(file);
-
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-        }
-
     }
 }

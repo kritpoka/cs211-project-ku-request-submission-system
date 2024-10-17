@@ -17,7 +17,9 @@ import ku.cs.models.users.roles.Student;
 import ku.cs.services.*;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.UUID;
 
 public class LateRegistrationController {
@@ -60,6 +62,7 @@ public class LateRegistrationController {
         FirstNameTextField.setText(student.getFirstName());
         LastNameTextField.setText(student.getLastName());
         StudentIDTextField.setText(student.getStudentId());
+        EmailTextField.setText(student.getEmail());
     }
 
     @FXML
@@ -142,11 +145,11 @@ public class LateRegistrationController {
                     student.getUsername()
             );
 
-            // request to pdf
             PDFWriter pdf = new PDFWriter(
                     "data/requests/prototype-forms/LATE_REGISTRATION.pdf",
                     request.getAttachFile()
             );
+
             pdf.writeHeaderRequestForm(request);
             pdf.write("EMAIL", email);
             pdf.writeSignature("STUDENT_SIGNATURE", eSignatureFile);

@@ -65,6 +65,7 @@ public class OverCreditRegistrationController {
         FirstNameTextField.setText(student.getFirstName());
         LastNameTextField.setText(student.getLastName());
         StudentIDTextField.setText(student.getStudentId());
+        EmailTextField.setText(student.getEmail());
     }
 
     @FXML

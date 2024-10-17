@@ -42,7 +42,7 @@ public class ChangePasswordController {
 
             clearInputTextFiles();
             FXAlert.showInfo("เปลี่ยรหัสผ่านสำเร็จแล้ว");
-        } catch (IllegalStateException e) {
+        } catch (IllegalArgumentException e) {
             FXAlert.showWarning(e.getMessage());
         }
     }

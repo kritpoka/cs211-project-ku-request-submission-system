@@ -13,10 +13,15 @@ import ku.cs.models.requests.RequestList;
 import ku.cs.models.requests.enums.RequestStatus;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.Student;
+import ku.cs.models.users.roles.User;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.RequestUpdateAtComparator;
 import ku.cs.services.filters.requests.FilterRequestByStatus;
+import ku.cs.services.filters.requests.FilterRequestByStudentId;
 import ku.cs.services.filters.requests.FilterRequestByTypeLabel;
 
 import java.io.IOException;
@@ -36,6 +41,8 @@ public class RequestListController {
     @FXML private MenuButton FilterMenuButton;
 
     private RequestList requestList;
+    private UserList userList;
+    private Student user;
     private RequestStatus selectedRequestStatus;
 
     private Map<String, RequestStatus> filters;
@@ -43,6 +50,8 @@ public class RequestListController {
     @FXML
     public void initialize() {
         requestList = new RequestList();
+        userList = new UserList();
+        user = (Student)userList.findByUsername(Credential.getUsername());
         filters = new LinkedHashMap<>();
 
         setTableViewData();
@@ -97,6 +106,7 @@ public class RequestListController {
 
         String keyword = SearchTextField.getText().trim();
         List<Object> requests = requestList.getRequests(
+                new FilterRequestByStudentId(user.getStudentId()),
                 new FilterRequestByStatus(selectedRequestStatus),
                 new FilterRequestByTypeLabel(keyword)
         );
