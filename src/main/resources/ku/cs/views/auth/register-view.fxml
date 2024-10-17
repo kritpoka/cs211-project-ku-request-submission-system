@@ -134,7 +134,7 @@
                         <Pane>
                            <children>
                               <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
-                              <TextField fx:id="Username" prefHeight="45.0" prefWidth="455.0" promptText="ชื่อบัญชีผู้ใ้ช้" />
+                              <TextField fx:id="Username" prefHeight="45.0" prefWidth="455.0" promptText="ชื่อบัญชีผู้ใช้" />
                            </children>
                         </Pane>
                      </children>
