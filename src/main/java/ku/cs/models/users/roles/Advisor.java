@@ -58,4 +58,12 @@ public class Advisor extends User implements Personnel {
                 .getCode()
                 .equals(department.getCode());
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Advisor other))
+            return false;
+
+        return this.advisorCode.equals(other.getAdvisorCode());
+    }
 }
