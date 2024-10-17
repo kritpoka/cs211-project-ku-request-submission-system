@@ -16,6 +16,7 @@ import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.interfaces.Personnel;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.filters.requests.FilterRequestByFaculty;
@@ -44,6 +45,8 @@ public class RequestListController {
     @FXML
     void initialize() {
         requestList = new RequestList();
+        userList = new UserList();
+        personnel = (Personnel) userList.findByUsername(Credential.getUsername());
 
         setTableView();
         initTextFieldListener();
