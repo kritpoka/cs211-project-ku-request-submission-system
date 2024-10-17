@@ -12,12 +12,15 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
 import ku.cs.services.filters.users.FilterStudentByAdvisor;
+import ku.cs.services.filters.users.FilterUserByDepartment;
 import ku.cs.services.filters.users.FilterUserByRole;
 import ku.cs.services.filters.users.FilterUserByStudentId;
 
@@ -29,6 +32,7 @@ import java.util.function.Predicate;
 
 public class StudentListController {
     private UserList userList;
+    private Personnel user;
 
     @FXML private TableColumn<Student, ImageView> ProfileImage;
 
@@ -58,6 +62,7 @@ public class StudentListController {
     @FXML
     void initialize(){
         userList = new UserList();
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
         setTableView();
 
         initTextFieldListener();
@@ -101,6 +106,7 @@ public class StudentListController {
         String keyword = SearchTextField.getText();
         List<Object> users = userList.getUsers(
                 new FilterUserByRole(UserRole.STUDENT),
+                new FilterUserByDepartment(user.getDepartment()),
                 new FilterUserByStudentId(keyword, true),
                 new FilterStudentByAdvisor(selectedFilter)
         );

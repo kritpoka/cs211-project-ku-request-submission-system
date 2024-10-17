@@ -8,6 +8,7 @@ import javafx.scene.control.TextField;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.UserRole;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.DepartmentStaff;
 import ku.cs.models.users.roles.Student;
@@ -15,7 +16,10 @@ import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.converters.AdvisorNameConverter;
+import ku.cs.services.filters.users.FilterUserByDepartment;
+import ku.cs.services.filters.users.FilterUserByRole;
 
+import java.util.List;
 import java.util.Objects;
 
 public class StudentAddController {
@@ -29,14 +33,12 @@ public class StudentAddController {
     private StudentList studentList;
     private DepartmentStaff user;
     private Student student;
-    private AdvisorList advisorList;
 
     @FXML
     public void initialize() {
         userList = new UserList();
         studentList = new StudentList();
         user = (DepartmentStaff) userList.findByUsername(Credential.getUsername());
-        advisorList = new AdvisorList();
 
         setAdvisorComboBox();
     }
@@ -51,8 +53,13 @@ public class StudentAddController {
         AdvisorComboBox.getItems().clear();
         AdvisorComboBox.getItems().add(null);
 
-        for(Advisor advisor : advisorList.getAdvisors()){
-            AdvisorComboBox.getItems().add(advisor);
+        List<Object> advisors = userList.getUsers(
+                new FilterUserByRole(UserRole.ADVISOR),
+                new FilterUserByDepartment(user.getDepartment()
+        ));
+
+        for(Object advisor : advisors){
+            AdvisorComboBox.getItems().add((Advisor) advisor);
         }
 
         AdvisorComboBox.setConverter(new AdvisorNameConverter());

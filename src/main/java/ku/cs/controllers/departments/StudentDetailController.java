@@ -8,11 +8,17 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.converters.AdvisorNameConverter;
+import ku.cs.services.filters.users.FilterUserByDepartment;
+import ku.cs.services.filters.users.FilterUserByRole;
+
+import java.util.List;
 
 public class StudentDetailController {
     @FXML private ImageView ProfileImageView;
@@ -66,8 +72,13 @@ public class StudentDetailController {
         AdvisorComboBox.getItems().clear();
         AdvisorComboBox.getItems().add(null);
 
-        for(Advisor advisor : advisorList.getAdvisors()){
-            AdvisorComboBox.getItems().add(advisor);
+        List<Object> advisors = userList.getUsers(
+                new FilterUserByRole(UserRole.ADVISOR),
+                new FilterUserByDepartment(student.getDepartment())
+        );
+
+        for(Object obj : advisors){
+            AdvisorComboBox.getItems().add((Advisor) obj);
         }
 
         AdvisorComboBox.setConverter(new AdvisorNameConverter());

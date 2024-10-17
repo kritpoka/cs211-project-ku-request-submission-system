@@ -14,6 +14,9 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import ku.cs.models.requests.RequestList;
 import ku.cs.models.requests.enums.*;
 import ku.cs.models.requests.types.Request;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.roles.Advisor;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.*;
@@ -33,10 +36,14 @@ public class RequestListController {
     @FXML private TableColumn<Request, String> UpdateAtColumn;
 
     private RequestList requestList;
+    private UserList userList;
+    private Advisor user;
 
     @FXML
     public void initialize() {
         requestList = new RequestList();
+        userList = new UserList();
+        user = (Advisor)userList.findByUsername(Credential.getUsername());
 
         setTableViewData();
         initTableViewListener();
@@ -74,6 +81,7 @@ public class RequestListController {
         String keyword = SearchTextField.getText().trim();
         List<Object> requests = requestList.getRequests(
                 new FilterRequestByStatusDetail(RequestStatusDetail.PENDING_TO_ADVISOR),
+                new FilterRequestByAdvisor(user),
                 new FilterRequestByStudentId(keyword, true)
         );
 
