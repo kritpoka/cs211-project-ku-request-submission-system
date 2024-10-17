@@ -14,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane prefHeight="600.0" prefWidth="960.0" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.staffs.AddStaffController">
+<AnchorPane prefHeight="600.0" prefWidth="960.0" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.personnel.AddPersonnelController">
    <children>
       <HBox alignment="CENTER" layoutX="49.0" layoutY="40.0" spacing="15.0">
          <children>

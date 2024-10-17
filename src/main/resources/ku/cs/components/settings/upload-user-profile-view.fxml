@@ -28,7 +28,7 @@
                               <String fx:value="text-3xl" />
                            </styleClass>
                         </Label>
-                        <Label text="เปลี่ยนรูปภาพโปรไฟล์ของคุณได้ตรงนี้">
+                        <Label text="เปลี่ยนรูปภาพโปรไฟล์ของคุณได้ตรงนี้ (ขนาดที่แนะนำคือ 512x512 px)">
                            <font>
                               <Font size="16.0" />
                            </font>

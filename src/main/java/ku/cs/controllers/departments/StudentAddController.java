@@ -63,8 +63,9 @@ public class StudentAddController {
     private void onClickSave() throws Exception{
         String firstName = StudentFirstName.getText();
         String lastName = StudentLastName.getText();
-        String email = StudentEmail.getText();
+        String email = StudentEmail.getText().toLowerCase();
         String studentId = StudentId.getText();
+        Advisor advisor = AdvisorComboBox.getSelectionModel().getSelectedItem();
 
         try {
             studentList.addNewStudent(
@@ -73,7 +74,8 @@ public class StudentAddController {
                     lastName,
                     studentId,
                     user.getFaculty(),
-                    user.getDepartment()
+                    user.getDepartment(),
+                    advisor
             );
             Modal.close();
         } catch (IllegalArgumentException e) {

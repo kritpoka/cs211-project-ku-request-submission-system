@@ -55,7 +55,7 @@ public class StudentList {
         return students;
     }
 
-    public void addNewStudent(String email, String firstName, String lastName, String studentId, Faculty faculty, Department department) {
+    public void addNewStudent(String email, String firstName, String lastName, String studentId, Faculty faculty, Department department, Advisor advisor) {
         if (!validator.isEmail(email))
             throw new IllegalArgumentException("รูปแบบอีเมลไม่ถูกต้อง");
 
@@ -87,7 +87,7 @@ public class StudentList {
                         studentId,
                         faculty,
                         department,
-                        null
+                        advisor
                 )
         );
         save();

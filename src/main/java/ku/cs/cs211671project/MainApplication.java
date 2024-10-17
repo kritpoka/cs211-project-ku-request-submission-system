@@ -58,9 +58,8 @@ public class MainApplication extends Application {
         FXRouter.when("admin/user-list", viewPath + "admins/users/user-list-view.fxml");
         FXRouter.when("admin/faculty-list", viewPath + "admins/faculties/faculty-list-view.fxml");
         FXRouter.when("admin/department-list", viewPath + "admins/departments/department-list-view.fxml");
-
-        FXRouter.when("admin/staff-list", viewPath + "admins/staffs/staff-list-view.fxml");
-        FXRouter.when("admin/edit-staff", viewPath + "admins/staffs/edit-staff-view.fxml");
+        FXRouter.when("admin/personnel-list", viewPath + "admins/personnels/personnel-list-view.fxml");
+        FXRouter.when("admin/edit-personnel", viewPath + "admins/personnels/edit-personnel-view.fxml");
     }
 
     public static void main(String[] args) {

@@ -25,6 +25,7 @@ import java.io.IOException;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Predicate;
 
 public class StudentListController {
     private UserList userList;
@@ -45,18 +46,14 @@ public class StudentListController {
 
     @FXML private MenuButton FilterMenuButton;
 
-    private enum Filter {
-        FILTER_BY_NO_ADVISOR
-    }
-
-    private final Map<String, Filter> filters = new LinkedHashMap<>() {
+    private final Map<String, FilterStudentByAdvisor.Type> filters = new LinkedHashMap<>() {
         {
-            put("ทั้งหมด", null);
-            put("ไม่มีอาจารย์ที่ปรึกษา", Filter.FILTER_BY_NO_ADVISOR);
+            put("ทั้งหมด", FilterStudentByAdvisor.Type.ALL);
+            put("ไม่มีอาจารย์ที่ปรึกษา", FilterStudentByAdvisor.Type.NO_ADVISOR);
         }
     };
 
-    private Filter selectedFilter;
+    private FilterStudentByAdvisor.Type selectedFilter = FilterStudentByAdvisor.Type.ALL;
 
     @FXML
     void initialize(){
@@ -105,9 +102,7 @@ public class StudentListController {
         List<Object> users = userList.getUsers(
                 new FilterUserByRole(UserRole.STUDENT),
                 new FilterUserByStudentId(keyword, true),
-                new FilterStudentByAdvisor(
-                        selectedFilter == Filter.FILTER_BY_NO_ADVISOR
-                )
+                new FilterStudentByAdvisor(selectedFilter)
         );
 
         studentListTableView.getItems().clear();
@@ -141,7 +136,7 @@ public class StudentListController {
             }
         };
 
-        for (Map.Entry<String, Filter> entry : filters.entrySet()) {
+        for (Map.Entry<String, FilterStudentByAdvisor.Type> entry : filters.entrySet()) {
             MenuItem item = new MenuItem();
 
             item.setText(entry.getKey());

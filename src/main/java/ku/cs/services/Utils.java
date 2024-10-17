@@ -43,7 +43,7 @@ public class Utils {
 
         imageView.setClip(clip);
         imageView.setPreserveRatio(true);
-        imageView.setImage(new Image(file.toURI().toString()));
+        imageView.setImage(new Image(file.toURI().toString(), height * 2, width * 2, false, false));
     }
 
     public static String getRoleLabel(UserRole userRole) {

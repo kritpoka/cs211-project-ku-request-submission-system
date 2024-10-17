@@ -7,6 +7,7 @@ import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.models.users.roles.User;
+import ku.cs.services.Utils;
 import ku.cs.services.Validator;
 
 import java.util.ArrayList;
@@ -101,7 +102,7 @@ public class UserList {
         return users.stream().filter(allPredicate).toList();
     }
 
-    public void sort(Comparator<Object> cmp){
+    public void sort(Comparator cmp){
         Collections.sort(users, cmp);
     }
 
@@ -166,6 +167,7 @@ public class UserList {
             throw new IllegalArgumentException("รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร");
 
         user.setPassword(password);
+        user.setLastLogin(Utils.getTimestampNow());
         saveAll();
     }
 
@@ -252,8 +254,8 @@ public class UserList {
         saveAll();
     }
 
-    public void updateStudentByUsername(String firstName, String lastName, String email, String studentId, Advisor advisor, String username) {
-        Student student = (Student)findByUsername(username);
+    public void updateStudentByStudentId(String firstName, String lastName, String email, String studentId, Advisor advisor, String oldStudentId) {
+        Student student = (Student)findByStudentId(oldStudentId);
 
         if (student == null)
             throw new IllegalArgumentException("ไม่พบบัญชีผู้ใช้งานในระบบ");

@@ -83,18 +83,18 @@ public class StudentDetailController {
     private void onClickSave() throws Exception{
         String firstName = StudentFirstName.getText();
         String lastName = StudentLastName.getText();
-        String email = StudentEmail.getText();
+        String email = StudentEmail.getText().toLowerCase();
         String id = StudentId.getText();
         Advisor advisor = AdvisorComboBox.getSelectionModel().getSelectedItem();
 
         try {
-            userList.updateStudentByUsername(
+            userList.updateStudentByStudentId(
                     firstName,
                     lastName,
                     email,
                     id,
                     advisor,
-                    student.getUsername()
+                    student.getStudentId()
             );
 
             FXRouter.goTo("department/student-list");

@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Font?>
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.staffs.StaffListController">
+<AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.personnel.PersonnelListController">
    <children>
       <BorderPane prefHeight="768.0" prefWidth="1366.0">
          <left>
@@ -34,14 +34,14 @@
                         <String fx:value="text-4xl" />
                      </styleClass>
                   </Label>
-                  <VBox layoutX="50.0" layoutY="125.0" prefHeight="596.0" prefWidth="981.0" spacing="20.0">
+                  <VBox layoutX="50.0" layoutY="125.0" prefHeight="596.0" prefWidth="999.0" spacing="20.0">
                      <children>
                         <HBox alignment="CENTER_LEFT" prefWidth="875.0">
                            <children>
                               <Pane>
                                  <children>
                                     <FontIcon iconLiteral="remixmz-search-2-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                                    <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาบัญชีผู้ใช้งาน...." />
+                                    <TextField fx:id="SearchTextField" focusTraversable="false" prefHeight="40.0" prefWidth="300.0" promptText="ค้นหาชื่อบุคลากร...." />
                                  </children>
                               </Pane>
                               <HBox alignment="CENTER_RIGHT" prefHeight="41.0" prefWidth="698.0" spacing="15.0">
@@ -76,16 +76,7 @@
                         </HBox>
                         <TableView fx:id="Table" focusTraversable="false" prefHeight="533.0" prefWidth="967.0" stylesheets="@../../../styles/components/table.css">
                            <columns>
-                              <TableColumn fx:id="ProfileImageColumn" minWidth="100.0" prefWidth="-1.0" resizable="false">
-                                 <graphic>
-                                    <Label styleClass="font-medium" text="รูปภาพ">
-                                       <graphic>
-                                          <FontIcon iconLiteral="remixal-image-2-line" iconSize="18" />
-                                       </graphic>
-                                    </Label>
-                                 </graphic>
-                              </TableColumn>
-                              <TableColumn fx:id="UsernameColumn" minWidth="180.0" prefWidth="-1.0" resizable="false">
+                              <TableColumn fx:id="UsernameColumn" minWidth="160.0" prefWidth="-1.0" resizable="false">
                                  <graphic>
                                     <Label styleClass="font-medium" text="ชื่อบัญชีผู้ใช้">
                                        <graphic>
@@ -94,7 +85,16 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="RoleColumn" minWidth="160.0" prefWidth="-1.0" resizable="false">
+                              <TableColumn fx:id="FullNameColumn" minWidth="180.0" prefWidth="-1.0" resizable="false">
+                                 <graphic>
+                                    <Label styleClass="font-medium" text="ชื่อบุคลากร">
+                                       <graphic>
+                                          <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" />
+                                       </graphic>
+                                    </Label>
+                                 </graphic>
+                              </TableColumn>
+                              <TableColumn fx:id="RoleColumn" minWidth="140.0" prefWidth="-1.0" resizable="false">
                                  <graphic>
                                     <Label styleClass="font-medium" text="ตำแหน่ง">
                                        <graphic>
@@ -121,7 +121,7 @@
                                     </Label>
                                  </graphic>
                               </TableColumn>
-                              <TableColumn fx:id="AdvisorCodeColumn" minWidth="180.0" prefWidth="160.0" resizable="false" sortType="DESCENDING">
+                              <TableColumn fx:id="AdvisorCodeColumn" minWidth="160.0" prefWidth="-1.0" resizable="false" sortType="DESCENDING">
                                  <graphic>
                                     <Label styleClass="font-medium" text="รหัสอาจารย์">
                                        <graphic>

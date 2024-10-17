@@ -1,4 +1,4 @@
-package ku.cs.controllers.admins.staffs;
+package ku.cs.controllers.admins.personnel;
 
 import com.dustinredmond.fxalert.FXAlert;
 import javafx.beans.value.ChangeListener;
@@ -16,9 +16,6 @@ import ku.cs.models.faculties.FacultyList;
 import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.DepartmentStaffList;
 import ku.cs.models.users.FacultyStaffList;
-import ku.cs.models.users.roles.Advisor;
-import ku.cs.models.users.roles.DepartmentStaff;
-import ku.cs.models.users.roles.FacultyStaff;
 import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
@@ -31,7 +28,7 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 
-public class AddStaffController {
+public class AddPersonnelController {
     @FXML ComboBox<String> RoleListComboBox;
     @FXML TextField FirstNameTextField;
     @FXML TextField LastNameTextField;

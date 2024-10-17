@@ -14,8 +14,10 @@ import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
+import ku.cs.services.Credential;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.UserLastLoginComparator;
+import ku.cs.services.filters.users.FilterUserByExceptUsername;
 import ku.cs.services.filters.users.FilterUserByRole;
 import ku.cs.services.filters.users.FilterUserByUsername;
 
@@ -102,7 +104,8 @@ public class UserListController {
         String keyword = SearchTextField.getText().trim();
         List<Object> users = userList.getUsers(
                 new FilterUserByRole(selectUserRoleFilter),
-                new FilterUserByUsername(keyword, true)
+                new FilterUserByUsername(keyword, true),
+                new FilterUserByExceptUsername(Credential.getUsername())
         );
 
         Table.getItems().clear();

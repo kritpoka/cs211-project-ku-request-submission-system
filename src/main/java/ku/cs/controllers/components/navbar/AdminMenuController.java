@@ -28,6 +28,6 @@ public class AdminMenuController {
 
     @FXML
     private void onClickStaffsManagement() throws IOException {
-        FXRouter.goTo("admin/staff-list");
+        FXRouter.goTo("admin/personnel-list");
     }
 }

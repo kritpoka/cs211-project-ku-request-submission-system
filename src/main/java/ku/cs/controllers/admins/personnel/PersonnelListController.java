@@ -1,4 +1,4 @@
-package ku.cs.controllers.admins.staffs;
+package ku.cs.controllers.admins.personnel;
 
 import com.dustinredmond.fxalert.FXAlert;
 import javafx.beans.property.SimpleObjectProperty;
@@ -20,6 +20,7 @@ import ku.cs.models.users.enums.UserRole;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
+import ku.cs.services.filters.users.FilterUserByFullName;
 import ku.cs.services.filters.users.FilterUserByRole;
 import ku.cs.services.filters.users.FilterUserByUsername;
 
@@ -28,13 +29,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class StaffListController {
+public class PersonnelListController {
     @FXML TextField SearchTextField;
     @FXML MenuButton FilterMenuButton;
 
     @FXML TableView<User> Table;
-    @FXML TableColumn<User, ImageView> ProfileImageColumn;
     @FXML TableColumn<User, String> UsernameColumn;
+    @FXML TableColumn<User, String> FullNameColumn;
     @FXML TableColumn<User, String> RoleColumn;
     @FXML TableColumn<User, String> FacultyNameColumn;
     @FXML TableColumn<User, String> DepartmentNameColumn;
@@ -67,19 +68,8 @@ public class StaffListController {
     }
 
     private void setTableViewData() {
-        ProfileImageColumn.setCellValueFactory(data -> {
-            ImageView imageView = new ImageView();
-
-            Utils.setImageView(imageView,
-                    data.getValue().getProfileImage(),
-                    24,
-                    24,
-                    10
-            );
-
-            return new SimpleObjectProperty<>(imageView);
-        });
         UsernameColumn.setCellValueFactory(new PropertyValueFactory<User, String>("username"));
+        FullNameColumn.setCellValueFactory(new PropertyValueFactory<User, String>("fullName"));
         RoleColumn.setCellValueFactory(data -> {
             return new SimpleStringProperty(data.getValue().getRoleLabel());
         });
@@ -115,7 +105,7 @@ public class StaffListController {
                         UserRole.DEPARTMENT_STAFF
                 ),
                 new FilterUserByRole(selectedUserRoleFilter),
-                new FilterUserByUsername(keyword, true)
+                new FilterUserByFullName(keyword, true)
         );
 
         Table.getItems().clear();
@@ -132,7 +122,7 @@ public class StaffListController {
             @Override
             public void changed(ObservableValue<? extends User> observable, User oldValue, User newValue) {
                 try {
-                    FXRouter.goTo("admin/edit-staff", newValue.getUsername());
+                    FXRouter.goTo("admin/edit-personnel", newValue.getUsername());
                 } catch (IOException e) {
                     FXAlert.showException(e, "เกิดข้อผิดพลาด", "");
                 }
@@ -173,7 +163,7 @@ public class StaffListController {
 
     @FXML
     private void onClickAddStaff() {
-        Modal.create("/ku/cs/views/admins/staffs/add-staff-view.fxml");
+        Modal.create("/ku/cs/views/admins/personnels/add-personnel-view.fxml");
         Modal.getStage().setOnHiding(e -> {
             reloadUserList();
             setTableViewData();

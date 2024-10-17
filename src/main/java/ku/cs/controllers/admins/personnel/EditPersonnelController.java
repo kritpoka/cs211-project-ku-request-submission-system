@@ -1,4 +1,4 @@
-package ku.cs.controllers.admins.staffs;
+package ku.cs.controllers.admins.personnel;
 
 import com.dustinredmond.fxalert.FXAlert;
 import javafx.beans.value.ChangeListener;
@@ -25,7 +25,7 @@ import ku.cs.services.filters.faculties.FilterDepartmentByFaculty;
 import java.io.IOException;
 import java.util.List;
 
-public class EditStaffController {
+public class EditPersonnelController {
 
     @FXML Label UsernameLabel;
     @FXML Label FullNameLabel;
@@ -137,7 +137,7 @@ public class EditStaffController {
 
     @FXML
     private void onClickCancel() throws IOException {
-        FXRouter.goTo("admin/staff-list");
+        FXRouter.goTo("admin/personnel-list");
     }
 
     @FXML
@@ -160,7 +160,7 @@ public class EditStaffController {
             setUserInfo();
             reloadUser();
 
-            FXAlert.showInfo("ดำเนินการแก้ไขสำเร็จ");
+            FXRouter.goTo("admin/personnel-list");
         } catch (IllegalArgumentException e) {
             FXAlert.showWarning(e.getMessage());
         }

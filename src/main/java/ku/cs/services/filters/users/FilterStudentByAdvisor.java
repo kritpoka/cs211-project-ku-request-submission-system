@@ -4,10 +4,15 @@ import ku.cs.models.users.roles.Student;
 import java.util.function.Predicate;
 
 public class FilterStudentByAdvisor implements Predicate<Object> {
-    private final boolean isNull;
+    public enum Type {
+        ALL,
+        NO_ADVISOR
+    }
 
-    public FilterStudentByAdvisor(boolean isNull) {
-        this.isNull = isNull;
+    private Type type;
+
+    public FilterStudentByAdvisor(Type type) {
+        this.type = type;
     }
 
     @Override
@@ -15,6 +20,9 @@ public class FilterStudentByAdvisor implements Predicate<Object> {
         if (!(object instanceof Student student))
             return false;
 
-        return isNull == (student.getAdvisor() == null);
+        return switch (type) {
+            case ALL -> true;
+            case NO_ADVISOR -> (student.getAdvisor() == null);
+        };
     }
 }

@@ -28,7 +28,7 @@ module ku.cs {
     exports ku.cs.controllers.admins.users;
     exports ku.cs.controllers.admins.faculties;
     exports ku.cs.controllers.admins.departments;
-    exports ku.cs.controllers.admins.staffs;
+    exports ku.cs.controllers.admins.personnel;
     exports ku.cs.controllers.departments;
     exports ku.cs.controllers.faculties;
     exports ku.cs.controllers.components.navbar;
@@ -67,7 +67,7 @@ module ku.cs {
     opens ku.cs.controllers.admins.dashboards to javafx.fxml;
     opens ku.cs.controllers.admins.faculties to javafx.fxml;
     opens ku.cs.controllers.admins.departments to javafx.fxml;
-    opens ku.cs.controllers.admins.staffs to javafx.fxml;
+    opens ku.cs.controllers.admins.personnel to javafx.fxml;
     opens ku.cs.controllers.departments to javafx.fxml;
     opens ku.cs.controllers.faculties to javafx.fxml;
     opens ku.cs.controllers.students.forms to javafx.fxml;

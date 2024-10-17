@@ -54,8 +54,6 @@ public class LoginController {
                         boolean isNeverLogin = user.getLastLogin() == 0;
 
                         Credential.set(username);
-                        user.setLastLogin(Utils.getTimestampNow());
-                        userList.saveAll();
 
                         if (
                                 user.isRole(
@@ -67,7 +65,12 @@ public class LoginController {
                         )
                             FXRouter.goTo("setup-new-password");
                         else
+                        {
+                            user.setLastLogin(Utils.getTimestampNow());
+                            userList.saveAll();
+
                             Utils.goToMainPageOfRole(user.getRole());
+                        }
 
                     } catch (IllegalArgumentException e) {
                         FXAlert.showWarning(e.getMessage());
