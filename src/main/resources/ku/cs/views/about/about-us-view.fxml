@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.lang.String?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
@@ -19,83 +20,122 @@
          <center>
             <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="499.0" layoutY="70.0" text="Our Team">
+                  <Label layoutX="469.0" layoutY="30.0" text="Our Team">
                      <styleClass>
-                        <String fx:value="font-semibold" />
+                        <String fx:value="font-medium" />
                         <String fx:value="text-5xl" />
                      </styleClass>
                   </Label>
-                  <VBox layoutX="383.0" layoutY="160.0" spacing="50.0">
+                  <VBox layoutX="215.0" layoutY="95.0" spacing="30.0">
                      <children>
-                        <HBox spacing="100.0">
+                        <HBox spacing="70.0">
                            <children>
-                              <VBox>
+                              <VBox alignment="CENTER" prefWidth="284.5" styleClass="card">
                                  <children>
-                                    <ImageView fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fx:id="imageProfile1" fitHeight="200.0" fitWidth="160.0" pickOnBounds="true">
                                        <image>
                                           <Image url="@../../../../images/about/ekkamon-profile.jpg" />
                                        </image>
                                     </ImageView>
-                                    <Label text="name lastname">
+                                    <Label text="เอกมันต์ หมั่นศรี (บี)">
+                                       <styleClass>
+                                          <String fx:value="font-regular" />
+                                          <String fx:value="text-xl" />
+                                       </styleClass>
+                                    </Label>
+                                    <Label text="6610402281">
                                        <styleClass>
                                           <String fx:value="font-regular" />
                                           <String fx:value="text-xl" />
                                        </styleClass>
                                     </Label>
                                  </children>
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
                               </VBox>
-                              <VBox>
+                              <VBox alignment="CENTER" prefWidth="284.5" styleClass="card">
                                  <children>
-                                    <ImageView fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fx:id="imageProfile2" fitHeight="200.0" fitWidth="160.0" pickOnBounds="true">
                                        <image>
-                                          <Image url="@../../../../images/about/ekkamon-profile.jpg" />
+                                          <Image url="@../../../../images/about/saharat-profile.jpg" />
                                        </image>
                                     </ImageView>
-                                    <Label text="name lastname">
+                                    <Label text="สหรัฐ เลิศวนัสวงศ์ (โชกุน)">
+                                       <styleClass>
+                                          <String fx:value="font-regular" />
+                                          <String fx:value="text-xl" />
+                                       </styleClass>
+                                    </Label>
+                                    <Label text="6610402256">
                                        <styleClass>
                                           <String fx:value="font-regular" />
                                           <String fx:value="text-xl" />
                                        </styleClass>
                                     </Label>
                                  </children>
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
                               </VBox>
                            </children>
                         </HBox>
-                        <HBox spacing="100.0">
+                        <HBox spacing="70.0">
                            <children>
-                              <VBox>
+                              <VBox alignment="CENTER" prefWidth="284.5" styleClass="card">
                                  <children>
-                                    <ImageView fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fx:id="imageProfile3" fitHeight="200.0" fitWidth="160.0" pickOnBounds="true">
                                        <image>
-                                          <Image url="@../../../../images/about/ekkamon-profile.jpg" />
+                                          <Image url="@../../../../images/about/krit-profile.jpg" />
                                        </image>
                                     </ImageView>
-                                    <Label text="name lastname">
+                                    <Label text="กฤษณ์ โภคา (กิต)">
+                                       <styleClass>
+                                          <String fx:value="font-regular" />
+                                          <String fx:value="text-xl" />
+                                       </styleClass>
+                                    </Label>
+                                    <Label text="6610401926">
                                        <styleClass>
                                           <String fx:value="font-regular" />
                                           <String fx:value="text-xl" />
                                        </styleClass>
                                     </Label>
                                  </children>
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
                               </VBox>
-                              <VBox>
+                              <VBox alignment="CENTER" styleClass="card">
                                  <children>
-                                    <ImageView fitHeight="200.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                                    <ImageView fx:id="imageProfile4" fitHeight="200.0" fitWidth="160.0" pickOnBounds="true">
                                        <image>
-                                          <Image url="@../../../../images/about/ekkamon-profile.jpg" />
+                                          <Image url="@../../../../images/about/jirawit-profile.jpeg" />
                                        </image>
                                     </ImageView>
-                                    <Label text="name lastname">
+                                    <Label text="จิรวิทย์ เจริญพูนพาณิชย (ซานต้า)">
+                                       <styleClass>
+                                          <String fx:value="font-regular" />
+                                          <String fx:value="text-xl" />
+                                       </styleClass>
+                                    </Label>
+                                    <Label text="6610401942">
                                        <styleClass>
                                           <String fx:value="font-regular" />
                                           <String fx:value="text-xl" />
                                        </styleClass>
                                     </Label>
                                  </children>
+                                 <padding>
+                                    <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                 </padding>
                               </VBox>
                            </children>
                         </HBox>
                      </children>
+                     <padding>
+                        <Insets bottom="15.0" left="20.0" right="20.0" top="15.0" />
+                     </padding>
                   </VBox>
                </children>
             </Pane>
