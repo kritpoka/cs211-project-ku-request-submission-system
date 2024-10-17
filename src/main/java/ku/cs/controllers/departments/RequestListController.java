@@ -11,9 +11,13 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import ku.cs.models.requests.RequestList;
 import ku.cs.models.requests.enums.RequestStatusDetail;
 import ku.cs.models.requests.types.Request;
+import ku.cs.models.users.UserList;
+import ku.cs.models.users.interfaces.Personnel;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.RequestUpdateAtComparator;
+import ku.cs.services.filters.requests.FilterRequestByDepartment;
 import ku.cs.services.filters.requests.FilterRequestByStatusDetail;
 import ku.cs.services.filters.requests.FilterRequestByTypeLabel;
 
@@ -22,6 +26,8 @@ import java.util.List;
 
 public class RequestListController {
     private RequestList requestList;
+    private UserList userList;
+    private Personnel user;
 
     @FXML private TextField SearchTextField;
 
@@ -36,6 +42,8 @@ public class RequestListController {
     @FXML
     void initialize() {
         requestList = new RequestList();
+        userList = new UserList();
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
 
         setTableView();
         initTableViewListener();
@@ -73,6 +81,7 @@ public class RequestListController {
         String keyword = SearchTextField.getText().trim();
         List<Object> requests = requestList.getRequests(
                 new FilterRequestByStatusDetail(RequestStatusDetail.PENDING_TO_DEPARTMENT_HEAD),
+                new FilterRequestByDepartment(user.getDepartment()),
                 new FilterRequestByTypeLabel(keyword)
         );
 
