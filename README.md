@@ -1,4 +1,4 @@
-# CS211 Project ภาคต้น 2567
+x# CS211 Project ภาคต้น 2567
 
 ## ชื่อทีม klai-taek-group
 
@@ -111,17 +111,20 @@
 ## วิธีการติดตั้งและรันโปรแกรม
 ### คู่มือการใช้งานโปรแกรม
 ```
-data/manual.pdf
+data/Manual.pdf
 ```
+### วิธีรันโปรแกรม
+1. ไปที่ Directory "releases"
+2. พิมพ์คำสั่ง Run โปรแกรมโดยเลือกจาก OS ด้านล่าง
 
 ### MacOS (Arm64)
 ```shell
-java -jar cs211-671-project-4.0.0-shaded-mac-arm64.jar 
+java -jar ku-request-submission-system-4.0.1-shaded-mac-arm64.jar 
 ```
 
 ### Windows (x86)
 ```shell
-java -jar cs211-671-project-4.0.0-shaded-windows-x86.jar 
+java -jar ku-request-submission-system-4.0.1-shaded-windows-x86.jar 
 ```
 
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ (username, password) 
