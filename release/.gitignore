@@ -1,3 +1,6 @@
 *
+!data/
+!images/
 !*.jar
+!*.pdf
 !.gitignore
