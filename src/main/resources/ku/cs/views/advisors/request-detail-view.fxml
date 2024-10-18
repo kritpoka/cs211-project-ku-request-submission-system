@@ -132,7 +132,7 @@
                                                             <String fx:value="text-md" />
                                                          </styleClass>
                                                       </Label>
-                                                      <Label fx:id="AttachFileNameLabel1" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 5 MB)" />
+                                                      <Label fx:id="AttachFileNameLabel" styleClass="text-sm" text="โปรดเลือกไฟล์ PDF (ขนาดไม่เกิน 5 MB)" />
                                                       <Button mnemonicParsing="false" onAction="#onClickUploadFile" prefHeight="40.0" text="เอกสาร" textFill="WHITE">
                                                          <graphic>
                                                             <FontIcon iconColor="WHITE" iconLiteral="remixmz-upload-2-line" iconSize="18" />
