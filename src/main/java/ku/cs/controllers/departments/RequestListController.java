@@ -19,6 +19,7 @@ import ku.cs.services.Utils;
 import ku.cs.services.comparators.RequestUpdateAtComparator;
 import ku.cs.services.filters.requests.FilterRequestByDepartment;
 import ku.cs.services.filters.requests.FilterRequestByStatusDetail;
+import ku.cs.services.filters.requests.FilterRequestByStudentId;
 import ku.cs.services.filters.requests.FilterRequestByTypeLabel;
 
 import java.io.IOException;
@@ -82,7 +83,7 @@ public class RequestListController {
         List<Object> requests = requestList.getRequests(
                 new FilterRequestByStatusDetail(RequestStatusDetail.PENDING_TO_DEPARTMENT_HEAD),
                 new FilterRequestByDepartment(user.getDepartment()),
-                new FilterRequestByTypeLabel(keyword)
+                new FilterRequestByStudentId(keyword, true)
         );
 
         RequestListTableView.getItems().clear();
