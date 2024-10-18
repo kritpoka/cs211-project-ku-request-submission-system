@@ -104,19 +104,23 @@ public class User {
         this.status = status;
     }
 
-    public boolean isRole(UserRole userRole) {
-        if (userRole == null)
+    public boolean comparePassword(String password) {
+        return BCrypt.verifyer().verify(password.toCharArray(), this.password).verified;
+    }
+
+    public boolean isRole(UserRole ... userRoles) {
+        if (userRoles[0] == null)
             return true;
 
-        return this.userRole == userRole;
+        for (UserRole role : userRoles)
+            if (this.getRole().equals(role))
+                return true;
+
+        return false;
     }
 
     public boolean isUsername(String username) {
         return this.username.equals(username);
-    }
-
-    public boolean isUsernameContains(String username) {
-        return this.username.contains(username);
     }
 
     public boolean isFullName(String fullName) {
@@ -125,7 +129,11 @@ public class User {
 
     public boolean isEmail(String email) { return email.equals(this.email); }
 
-    public boolean comparePassword(String password) {
-        return BCrypt.verifyer().verify(password.toCharArray(), this.password).verified;
+    public boolean isLoggedIn() {
+        return this.getLastLogin() != 0;
+    }
+
+    public boolean isSuspended() {
+        return !this.getStatus();
     }
 }

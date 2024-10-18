@@ -1,12 +1,17 @@
 package ku.cs.models.faculties;
 
+import ku.cs.services.Validator;
 import ku.cs.services.datasources.faculties.DepartmentListDatasource;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 public class DepartmentList {
     private ArrayList<Department> departments;
     private DepartmentListDatasource datasource;
+    private Validator validator = new Validator();
 
     public DepartmentList() {
         datasource = new DepartmentListDatasource(
@@ -20,48 +25,85 @@ public class DepartmentList {
         datasource.write(departments);
     }
 
-    public ArrayList<Department> getDepartments() {
-        return departments;
+    @SafeVarargs
+    private Department findOne(Predicate<Department>... predicates) {
+        Predicate<Department> filters = Stream
+                .of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return departments
+                .stream()
+                .filter(filters)
+                .findFirst()
+                .orElse(null);
     }
 
-    public void addNewDepartment(Department department) {
-        departments.add(department);
+    public Department findByCode(String code) {
+        return findOne(department -> department.isCode(code));
+    }
+
+    public Department findByName(String name) {
+        return findOne(department -> department.isName(name));
+    }
+
+    @SafeVarargs
+    public final List<Department> getDepartments(Predicate<Department>... predicates) {
+        Predicate<Department> allPredicate = Stream.of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return departments.stream().filter(allPredicate).toList();
+    }
+
+    public void addNewDepartment(String code, String name, Faculty faculty) {
+        if (!validator.isAlphaNumber(code))
+            throw new IllegalArgumentException("รหัสภาควิชาต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
+
+        if (!validator.isThai(name))
+            throw new IllegalArgumentException("ชื่อภาควิชาต้องเป็นภาษาไทยเท่านั้น");
+
+        if (faculty == null)
+            throw  new IllegalArgumentException("กรุณาเลือกคณะที่สังกัด");
+
+        if (findByCode(code) != null)
+            throw  new IllegalArgumentException("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+
+        if (findByName(name) != null)
+            throw new IllegalArgumentException("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+
+
+        departments.add(
+                new Department(
+                        code,
+                        name,
+                        faculty.getCode()
+                )
+        );
         save();
     }
 
-    public Department findDepartmentByCode(String departmentCode) {
-        for (Department department : departments) {
-            if (department.isCode(departmentCode))
-                return department;
-        }
+    public void updateDepartmentByCode(String code, String name, Faculty faculty, String oldCode) {
+        if (!validator.isAlphaNumber(code))
+            throw new IllegalArgumentException("รหัสภาควิชาต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
 
-        return null;
+        if (!validator.isThai(name))
+            throw new IllegalArgumentException("ชื่อภาควิชาต้องเป็นภาษาไทยเท่านั้น");
+
+        if (faculty == null)
+            throw  new IllegalArgumentException("กรุณาเลือกคณะที่สังกัด");
+
+        Department department = findByCode(oldCode);
+
+        if (!department.isCode(code) && findByCode(code) != null)
+                throw new IllegalArgumentException("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+
+        if (!department.isName(name) && findByName(name) != null)
+                throw new IllegalArgumentException("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
+
+        department.setCode(code);
+        department.setName(name);
+        department.setFacultyCode(faculty.getCode());
+        save();
     }
-
-    public Department findDepartmentByName(String departmentName) {
-        for (Department department : departments) {
-            if (department.isName(departmentName))
-                return department;
-        }
-
-        return null;
-    }
-
-    public void setDepartmentByCode(Department newDepartment, String DepartmentCode) {
-        Department department = findDepartmentByCode(DepartmentCode);
-
-        if (department == null)
-            return;
-
-        department.setCode(newDepartment.getCode());
-        department.setName(newDepartment.getName());
-        department.setFacultyCode(newDepartment.getFacultyCode());
-    }
-
-    public void setNewFacultyByFacultyCode(String newFacultyCode, String facultyCode) {
-        for (Department department : departments)
-            if (department.isFacultyCode(facultyCode))
-                department.setFacultyCode(newFacultyCode);
-    }
-
 }

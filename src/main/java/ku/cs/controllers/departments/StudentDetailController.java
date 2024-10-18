@@ -1,77 +1,88 @@
 package ku.cs.controllers.departments;
 
+import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
+import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Personnel;
+import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.FXRouter;
+import ku.cs.services.Utils;
+import ku.cs.services.converters.AdvisorNameConverter;
+import ku.cs.services.filters.users.FilterUserByDepartment;
+import ku.cs.services.filters.users.FilterUserByRole;
 
+import java.util.List;
 
 public class StudentDetailController {
-    @FXML TextField StudentFirstName;
-    @FXML  TextField StudentLastName;
-    @FXML  TextField StudentEmail;
-    @FXML  TextField StudentId;
+    @FXML private ImageView ProfileImageView;
+    @FXML private Label StudentIDLabel;
+    @FXML private Label StudentNameLabel;
+    @FXML private Label LastLoginLabel;
 
-    @FXML Label FirstNameErrorLabel;
-    @FXML Label LastNameErrorLabel;
-    @FXML Label EmailErrorLabel;
-    @FXML Label StudentIdErrorLabel;
+    @FXML TextField StudentFirstName;
+    @FXML TextField StudentLastName;
+    @FXML TextField StudentUsername;
+    @FXML TextField StudentEmail;
+    @FXML TextField StudentId;
+    @FXML ComboBox<Advisor> AdvisorComboBox;
+
 
     private UserList userList;
     private Student student;
+    private AdvisorList advisorList;
 
     @FXML
     public void initialize(){
         userList = new UserList();
+        advisorList = new AdvisorList();
 
-        String studentEmail = (String) FXRouter.getData();
-        student = (Student)userList.findByEmail(studentEmail);
+        String studentId = (String) FXRouter.getData();
+        student = (Student)userList.findByStudentId(studentId);
 
-        showStudent(student);
-
-        clearErrorLabel();
+        setStudentData();
+        setAdvisorComboBox();
     }
 
-    private void clearErrorLabel(){
-        FirstNameErrorLabel.setText("");
-        LastNameErrorLabel.setText("");
-        EmailErrorLabel.setText("");
-        StudentIdErrorLabel.setText("");
-    }
+    private void setStudentData() {
+        Utils.setImageView(ProfileImageView,
+                student.getProfileImage(),
+                128,
+                128,
+                10
+        );
+        StudentIDLabel.setText("#" + student.getStudentId());
+        StudentNameLabel.setText(student.getFullName());
+        LastLoginLabel.setText(Utils.getDateTimeFormatter(student.getLastLogin()));
 
-    private boolean validate(String firstName, String lastName, String email, String id){
-        boolean check = false;
-
-        if(firstName.isEmpty()){
-            FirstNameErrorLabel.setText("First name is empty");
-            check = true;
-        }
-
-        if(lastName.isEmpty()){
-            LastNameErrorLabel.setText("Last name is empty");
-            check = true;
-        }
-
-        if(email.isEmpty()){
-            EmailErrorLabel.setText("Email is empty");
-            check = true;
-        }
-
-        if(id.isEmpty()){
-            StudentIdErrorLabel.setText("Student id is empty");
-            check = true;
-        }
-
-        return check;
-    }
-
-    private void showStudent(Student student) {
         StudentFirstName.setText(student.getFirstName());
         StudentLastName.setText(student.getLastName());
+        StudentUsername.setText(student.getUsername());
         StudentEmail.setText(student.getEmail());
         StudentId.setText(student.getStudentId());
+    }
+
+    private void setAdvisorComboBox(){
+        AdvisorComboBox.getItems().clear();
+        AdvisorComboBox.getItems().add(null);
+
+        List<Object> advisors = userList.getUsers(
+                new FilterUserByRole(UserRole.ADVISOR),
+                new FilterUserByDepartment(student.getDepartment())
+        );
+
+        for(Object obj : advisors){
+            AdvisorComboBox.getItems().add((Advisor) obj);
+        }
+
+        AdvisorComboBox.setConverter(new AdvisorNameConverter());
+        AdvisorComboBox.getSelectionModel().select(student.getAdvisor());
     }
 
     @FXML
@@ -83,20 +94,23 @@ public class StudentDetailController {
     private void onClickSave() throws Exception{
         String firstName = StudentFirstName.getText();
         String lastName = StudentLastName.getText();
-        String email = StudentEmail.getText();
+        String email = StudentEmail.getText().toLowerCase();
         String id = StudentId.getText();
+        Advisor advisor = AdvisorComboBox.getSelectionModel().getSelectedItem();
 
-        clearErrorLabel();
-
-        if(!validate(firstName, lastName, email, id)){
-            student.setFirstName(firstName);
-            student.setLastName(lastName);
-            student.setEmail(email);
-            student.setStudentId(id);
-
-            userList.saveAll();
+        try {
+            userList.updateStudentByStudentId(
+                    firstName,
+                    lastName,
+                    email,
+                    id,
+                    advisor,
+                    student.getStudentId()
+            );
 
             FXRouter.goTo("department/student-list");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
     }
 }

@@ -1,0 +1,17 @@
+.text-area {
+    -fx-font-family: "Noto Sans Thai Regular";
+    -fx-background-color: transparent;
+    -fx-border-color: -fx-primary-border-color;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-font-size: 16px;
+}
+
+.text-area:focused {
+    -fx-border-color: #cfd0d1;
+    -fx-focus-color: transparent;
+}
+
+.text-area .content {
+    -fx-background-color: #fff;
+}

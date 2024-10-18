@@ -13,8 +13,12 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
-import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
+import ku.cs.services.Validator;
+import ku.cs.services.filters.faculties.FilterDepartmentByFaculty;
+import ku.cs.services.filters.faculties.FilterFacultyByName;
+
+import java.util.List;
 
 public class FacultyListController {
     @FXML TextField SearchTextField;
@@ -27,14 +31,13 @@ public class FacultyListController {
     @FXML TextField FacultyCodeTextField;
     @FXML TextField FacultyNameTextField;
 
-    private UserList userList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Faculty selectedFaculty;
+    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
-        userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
@@ -51,23 +54,23 @@ public class FacultyListController {
         FacultyCodesColumn.setCellValueFactory(new PropertyValueFactory<>("code"));
         FacultyNamesColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         DepartmentAmountsColumn.setCellValueFactory(data -> {
-            int count = 0;
-
-            for (Department department : departmentList.getDepartments()) {
-                if (department.isFacultyCode(data.getValue().getCode()))
-                        ++count;
-            }
-
-            return new SimpleIntegerProperty(count).asObject();
+            return new SimpleIntegerProperty(
+                    departmentList
+                            .getDepartments(
+                                    new FilterDepartmentByFaculty(data.getValue())
+                            )
+                            .size()
+            ).asObject();
         });
         Table.getItems().clear();
 
         String keyword = SearchTextField.getText().trim();
+        List<Faculty> faculties = facultyList.getFaculties(
+                new FilterFacultyByName(keyword, true)
+        );
 
-        for (Faculty faculty : facultyList.getFaculties())  {
-            if (faculty.isFacultyNameContains(keyword))
-                Table.getItems().add(faculty);
-        }
+        for (Faculty faculty : faculties)
+            Table.getItems().add(faculty);
     }
 
     private void reloadFacultyList() {
@@ -112,55 +115,26 @@ public class FacultyListController {
 
     @FXML
     private void onClickUpdateButton() {
+        String code = FacultyCodeTextField.getText().trim().toUpperCase();
+        String name = FacultyNameTextField.getText().trim();
+
         if (selectedFaculty == null) {
             FXAlert.showWarning("โปรดเลือกคณะก่อนดำเนินการอื่น ๆ");
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String code = FacultyCodeTextField.getText().trim().toUpperCase();
-        String name = FacultyNameTextField.getText().trim();
-
-        if (code.isEmpty() || name.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            facultyList.updateFacultyByCode(code, name, selectedFaculty.getCode());
+            
+            reloadFacultyList();
+            setTableViewData();
+            clearSelectedFacultyInfo();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        boolean isCodeChanged = !selectedFaculty.getCode().equals(code);
-        boolean isNameChanged = !selectedFaculty.getName().equals(name);
-
-        if (isCodeChanged) {
-            boolean isFacultyCodeExist = facultyList.findFacultyByCode(code) != null;
-
-            if (isFacultyCodeExist) {
-                FXAlert.showWarning("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-        }
-
-        if (isNameChanged) {
-            boolean isFacultyNameExist = facultyList.findFacultyByName(name) != null;
-
-            if (isFacultyNameExist) {
-                FXAlert.showWarning("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-        }
-
-        facultyList.setFacultyByCode(
-                new Faculty(code, name),
-                selectedFaculty.getCode()
-        );
-        facultyList.save();
-        userList.saveAll();
-
-        reloadFacultyList();
-        setTableViewData();
-        clearSelectedFacultyInfo();
     }
 
     @FXML

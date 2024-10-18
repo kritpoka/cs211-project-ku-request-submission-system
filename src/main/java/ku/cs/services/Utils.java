@@ -4,12 +4,17 @@ import at.favre.lib.crypto.bcrypt.BCrypt;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.FileChooser;
+import ku.cs.models.requests.enums.RequestApprovalLevel;
+import ku.cs.models.requests.enums.RequestStatus;
+import ku.cs.models.requests.enums.RequestStatusDetail;
+import ku.cs.models.requests.enums.RequestType;
+import ku.cs.models.requests.types.LateRegistration;
 import ku.cs.models.users.enums.ApproverRole;
 import ku.cs.models.users.enums.UserRole;
 import org.apache.commons.lang3.RandomStringUtils;
 
 import java.io.File;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
@@ -38,7 +43,7 @@ public class Utils {
 
         imageView.setClip(clip);
         imageView.setPreserveRatio(true);
-        imageView.setImage(new Image(file.toURI().toString()));
+        imageView.setImage(new Image(file.toURI().toString(), height * 2, width * 2, false, false));
     }
 
     public static String getRoleLabel(UserRole userRole) {
@@ -58,14 +63,54 @@ public class Utils {
         return RandomStringUtils.random(length, characters);
     }
 
-    public static String getApproveRoleLabel(ApproverRole role) {
+    public static String getApproveRoleLabel(ApproverRole role, String suffix) {
         return switch (role) {
-            case DEAN -> "คณะบดี";
-            case DEPUTY_DEAN -> "รองคณะบดี";
-            case ACTING_DEAN -> "รักษาการแทนคณะบดี";
-            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา";
-            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา";
-            case ACTING_DEPARTMENT_HEAD -> "รักษาการแทนหัวหน้าภาควิชา";
+            case DEAN -> "คณะบดี" + suffix;
+            case DEPUTY_DEAN -> "รองคณะบดี" + suffix;
+            case ACTING_DEAN -> "รักษาการแทนคณะบดี" + suffix;
+            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา" + suffix;
+            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา" + suffix;
+            case ACTING_DEPARTMENT_HEAD -> "รักษาการแทนหัวหน้าภาควิชา" + suffix;
+        };
+    }
+
+    public static void goToMainPageOfRole(UserRole role) throws IOException {
+        switch (role) {
+            case STUDENT -> FXRouter.goTo("student/request-list");
+            case ADVISOR -> FXRouter.goTo("advisor/request-list");
+            case FACULTY_STAFF -> FXRouter.goTo("faculty/request-list");
+            case DEPARTMENT_STAFF -> FXRouter.goTo("department/request-list");
+            case ADMIN -> FXRouter.goTo("admin/dashboard");
+        }
+    }
+
+    public static String getRequestStatusLabel(RequestStatus status) {
+        return switch (status) {
+            case NEW_REQUEST -> "ใบคำร้องใหม่";
+            case ADVISOR_ACCEPTED -> "อนุมัติโดยอาจารย์ที่ปรึกษา";
+            case ADVISOR_REJECTED -> "ปฏิเสธโดยอาจารย์ที่ปรึกษา";
+            case DEPARTMENT_HEAD_ACCEPT -> "อนุมัติโดยหัวหน้าภาควิชา";
+            case DEPARTMENT_HEAD_REJECTED -> "ปฏิเสธโดยหัวหน้าภาควิชา";
+            case DEAN_ACCEPTED -> "อนุมัติโดยคณบดี";
+            case DEAN_REJECTED -> "ปฏิเสธโดยคณบดี";
+        };
+    }
+
+    public static String getRequestStatusDetailLabel(RequestStatusDetail statusDetail) {
+        return switch (statusDetail) {
+            case PENDING_TO_ADVISOR -> "คำร้องส่งต่อให้อาจารย์ที่ปรึกษา";
+            case PENDING_TO_DEPARTMENT_HEAD -> "คำร้องส่งต่อให้หัวหน้าภาควิชา";
+            case PENDING_TO_DEAN -> "คำร้องส่งต่อให้คณบดี";
+            case DONE -> "คำร้องดำเนินการครบถ้วน";
+            case REJECTED -> "คำร้องถูกปฏิเสธ";
+        };
+    }
+
+    public static String getRequestTypeLabel(RequestType type) {
+        return switch (type) {
+            case LATE_REGISTRATION -> "ลงทะเบียนเรียนล่าช้า";
+            case LEAVE_OF_ABSENCE -> "ขอลาพักการศึกษา";
+            case OVER_CREDIT_REGISTRATION -> "ลงทะเบียนเกินหน่วยกิต";
         };
     }
 }

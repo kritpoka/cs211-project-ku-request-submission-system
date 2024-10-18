@@ -45,15 +45,8 @@ public class Approver {
     }
 
     public String getRoleLabel() {
-        return switch (this.getRole()) {
-            case DEAN -> "คณบดีคณะ" + faculty.getName();
-            case DEPUTY_DEAN -> "รองคณบดีคณะ" + faculty.getName();
-            case ACTING_DEAN -> "รักษาการณ์แทนคณบดี" + faculty.getName();
-            case DEPARTMENT_HEAD -> "หัวหน้าภาควิชา" + department.getName();
-            case DEPUTY_DEPARTMENT_HEAD -> "รองหัวหน้าภาควิชา" + department.getName();
-            case ACTING_DEPARTMENT_HEAD -> "รักษาการณ์แทนหัวหน้าภาควิชา" + department.getName();
-            default -> "ไม่สามารถระบุได้";
-        };
+        String suffix = this.getRole().toString().contains("DEAN") ? faculty.getName() : department.getName();
+        return Utils.getApproveRoleLabel(this.getRole(), suffix);
     }
 
     public Faculty getFaculty() {
@@ -80,9 +73,6 @@ public class Approver {
         return this.id.equals(id);
     }
 
-    public boolean isFullNameContain(String fullName){
-        return this.fullName.contains(fullName);
-    }
     public boolean isFirstName(String firstName) {
         return this.firstName.equals(firstName);
     }
@@ -93,5 +83,20 @@ public class Approver {
 
     public boolean isFullNameContains(String fullName) {
         return this.firstName.contains(fullName) || this.lastName.contains(fullName);
+    }
+
+    public boolean isFullName(String fullName) {
+        return this.fullName.equals(fullName);
+    }
+
+    public boolean isFaculty(Faculty faculty) {
+        return this.faculty.equals(faculty);
+    }
+
+    public boolean isDepartment(Department department) {
+        if (this.department == null)
+            return false;
+
+        return this.department.equals(department);
     }
 }

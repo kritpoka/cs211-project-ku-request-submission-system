@@ -75,8 +75,7 @@ public class UploadUserProfileController {
                     120
             );
 
-            user.setProfileImage(filePath);
-            userList.saveAll();
+            userList.changeProfileImage(filePath, user.getUsername());
         } catch (IOException e) {
             FXAlert.showException(e, "เกิดข้อผิดพลาดเกี่ยวกับเปิดไฟล์", "");
         }

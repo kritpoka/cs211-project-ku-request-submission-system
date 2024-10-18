@@ -9,6 +9,7 @@ import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
 import ku.cs.services.Modal;
+import ku.cs.services.Validator;
 import ku.cs.services.converters.FacultyConverter;
 
 public class AddDepartmentController {
@@ -43,33 +44,18 @@ public class AddDepartmentController {
 
     @FXML
     private void onClickConfirm() {
-        String code = DepartmentCodeTextField.getText().trim();
+        String code = DepartmentCodeTextField.getText().trim().toUpperCase();
         String name = DepartmentNameTextField.getText().trim();
         Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
 
-        if (code.isEmpty() || name.isEmpty() || faculty == null) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            departmentList.addNewDepartment(code, name, faculty);
+
+            Modal.close();
+            clearAllTextFields();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        boolean isDepartmentCodeExist = departmentList.findDepartmentByCode(code) != null;
-
-        if (isDepartmentCodeExist) {
-            FXAlert.showWarning("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
-            return;
-        }
-
-        boolean isDepartmentNameExist = departmentList.findDepartmentByName(name) != null;
-
-        if (isDepartmentNameExist) {
-            FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
-            return;
-        }
-
-        departmentList.addNewDepartment(new Department(code, name, faculty.getCode()));
-
-        Modal.close();
-        clearAllTextFields();
     }
 
     @FXML

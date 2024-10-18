@@ -41,8 +41,8 @@ public class AdvisorDatasource extends Datasource<Advisor> {
                 Boolean status = Boolean.parseBoolean(data[7].trim());
 
                 String advisorCode = data[8].trim();
-                Faculty faculty = facultyList.findFacultyByCode(data[9].trim());
-                Department department = departmentList.findDepartmentByCode(data[10].trim());
+                Faculty faculty = facultyList.findByCode(data[9].trim());
+                Department department = departmentList.findByCode(data[10].trim());
 
                 advisors.add(
                         new Advisor(

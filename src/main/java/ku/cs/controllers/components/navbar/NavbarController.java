@@ -14,6 +14,7 @@ import ku.cs.models.users.*;
 import ku.cs.models.users.roles.*;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
+import ku.cs.services.Utils;
 
 import java.io.File;
 import java.io.IOException;
@@ -25,11 +26,12 @@ public class NavbarController {
     @FXML private Label roleLabel;
     @FXML private Pane menuItemPane;
     @FXML private BorderPane accountSettingMenu;
+    @FXML private BorderPane aboutUsMenu;
 
-    Object user;
+    User user;
 
     public void initialize() throws IOException {
-        user = new UserList().findByUsername(Credential.getUsername());
+        user = (User)new UserList().findByUsername(Credential.getUsername());
 
         setAccountInfo();
         setMenuList();
@@ -47,9 +49,20 @@ public class NavbarController {
         FXRouter.goTo("login");
     }
 
+    @FXML
+    private void onClickAboutUs() throws IOException {
+        FXRouter.goTo("about-us");
+    }
+
     private void setAccountInfo() {
-        setProfileImage();
-        nameLabel.setText(((User)user).getFullName());
+        Utils.setImageView(userProfileImage,
+                user.getProfileImage(),
+                40,
+                40,
+                120
+        );
+
+        nameLabel.setText(user.getFullName());
 
         switch (user) {
             case Student ignore:
@@ -75,18 +88,6 @@ public class NavbarController {
             default:
                 throw new RuntimeException("Not found the role");
         }
-    }
-
-    private void setProfileImage() {
-        File file = new File(((User)user).getProfileImage());
-        Image image = new Image(file.toURI().toString());
-        Rectangle clip = new Rectangle(userProfileImage.getFitHeight(), userProfileImage.getFitWidth());
-
-        clip.setArcHeight(50);
-        clip.setArcWidth(50);
-
-        userProfileImage.setClip(clip);
-        userProfileImage.setImage(image);
     }
 
     private void setMenuList() throws IOException {
@@ -125,9 +126,12 @@ public class NavbarController {
     private void setNavbarActive() {
         String routeLabel = FXRouter.getCurrentRouteLabel();
 
-        if (routeLabel.equals("account-setting")) {
+        if (routeLabel.equals("account-setting"))
             accountSettingMenu.getStyleClass().add("active");
-        } else {
+        else if (routeLabel.equals("about-us"))
+            aboutUsMenu.getStyleClass().add("active");
+        else
+        {
             Node navbarItem = menuItemPane.lookup("#" + routeLabel);
 
             if (navbarItem == null)

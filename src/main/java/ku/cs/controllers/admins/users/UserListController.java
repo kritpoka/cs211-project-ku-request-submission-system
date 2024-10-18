@@ -14,10 +14,15 @@ import javafx.scene.image.ImageView;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.roles.*;
 import ku.cs.models.users.enums.UserRole;
+import ku.cs.services.Credential;
 import ku.cs.services.Utils;
 import ku.cs.services.comparators.UserLastLoginComparator;
+import ku.cs.services.filters.users.FilterUserByExceptUsername;
+import ku.cs.services.filters.users.FilterUserByRole;
+import ku.cs.services.filters.users.FilterUserByUsername;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class UserListController {
@@ -94,18 +99,18 @@ public class UserListController {
             return new SimpleStringProperty(data.getValue().getRoleLabel());
         });
 
-        Table.getItems().clear();
-
-        String keyword = SearchTextField.getText().trim();
-
         userList.sort(new UserLastLoginComparator());
 
-        for (Object obj : userList.getUsers())  {
-            User user = (User)obj;
+        String keyword = SearchTextField.getText().trim();
+        List<Object> users = userList.getUsers(
+                new FilterUserByRole(selectUserRoleFilter),
+                new FilterUserByUsername(keyword, true),
+                new FilterUserByExceptUsername(Credential.getUsername())
+        );
 
-            if (user.isRole(selectUserRoleFilter) && user.isUsernameContains(keyword))
-                Table.getItems().add(user);
-        }
+        Table.getItems().clear();
+        for (Object obj : users)
+            Table.getItems().add((User) obj);
     }
 
     private void reloadUserList() {
@@ -191,17 +196,24 @@ public class UserListController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        boolean isSuspended = SuspendComboBox.getSelectionModel().getSelectedItem().equals("ระงับ");
+        boolean status = !SuspendComboBox
+                .getSelectionModel()
+                .getSelectedItem()
+                .equals("ระงับ");
 
-        userList.banUserByUsername(selectedUser.getUsername(), !isSuspended);
-        userList.saveAll();
+        try {
+            userList.updateUserStatusByUsername(
+                    status,
+                    selectedUser.getUsername()
+            );
 
-        reloadUserList();
-        setTableViewData();
+            reloadUserList();
+            setTableViewData();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
+        }
     }
 }

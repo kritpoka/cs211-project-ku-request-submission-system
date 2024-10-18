@@ -7,6 +7,11 @@
     -fx-font-size: 16px;
 }
 
+.combo-box:disabled {
+    -fx-border-color: -fx-primary-border-color;
+    -fx-opacity: 1;
+}
+
 .combo-box-popup .list-view {
     -fx-padding: 10px;
     -fx-background-color: white, white;

@@ -89,15 +89,23 @@
                                        <children>
                                           <VBox layoutX="15.0" layoutY="8.0">
                                              <children>
-                                                <Label styleClass="font-semibold" text="Approver Management">
+                                                <Label text="Approver Management">
                                                    <font>
                                                       <Font size="16.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-semibold" />
+                                                      <String fx:value="text-md" />
+                                                   </styleClass>
                                                 </Label>
-                                                <Label styleClass="font-regular" text="แก้ไขผู้อนุมัติ">
+                                                <Label text="แก้ไขผู้อนุมัติ">
                                                    <font>
                                                       <Font size="14.0" />
                                                    </font>
+                                                   <styleClass>
+                                                      <String fx:value="font-regular" />
+                                                      <String fx:value="text-sm" />
+                                                   </styleClass>
                                                 </Label>
                                              </children>
                                           </VBox>
@@ -109,10 +117,14 @@
                                              <children>
                                                 <VBox spacing="5.0">
                                                    <children>
-                                                      <Label styleClass="font-medium" text="Firstname">
+                                                      <Label text="Firstname">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
+                                                         <styleClass>
+                                                            <String fx:value="font-medium" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
                                                       </Label>
                                                       <Pane>
                                                          <children>
@@ -124,10 +136,14 @@
                                                 </VBox>
                                                 <VBox spacing="5.0">
                                                    <children>
-                                                      <Label styleClass="font-medium" text="Lastname">
+                                                      <Label text="Lastname">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
+                                                         <styleClass>
+                                                            <String fx:value="font-medium" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
                                                       </Label>
                                                       <Pane>
                                                          <children>
@@ -139,15 +155,19 @@
                                                 </VBox>
                                                 <VBox spacing="5.0">
                                                    <children>
-                                                      <Label styleClass="font-medium" text="Position">
+                                                      <Label text="Position">
                                                          <font>
                                                             <Font size="16.0" />
                                                          </font>
+                                                         <styleClass>
+                                                            <String fx:value="font-medium" />
+                                                            <String fx:value="text-md" />
+                                                         </styleClass>
                                                       </Label>
                                                       <ComboBox fx:id="RoleComboBox" prefHeight="40.0" prefWidth="320.0" promptText="ตำแหน่ง" />
                                                    </children>
                                                 </VBox>
-                                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickAddButton" prefHeight="45.0" styleClass="bg-primary" text="เพิ่มข้อมูล" textFill="WHITE">
+                                                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickAddButton" prefHeight="45.0" styleClass="bg-primary" text="บันทึกข้อมูล" textFill="WHITE">
                                                    <graphic>
                                                       <FontIcon iconColor="WHITE" iconLiteral="remixmz-save-3-line" iconSize="20" />
                                                    </graphic>

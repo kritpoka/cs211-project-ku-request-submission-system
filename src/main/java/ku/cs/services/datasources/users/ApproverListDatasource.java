@@ -37,8 +37,12 @@ public class ApproverListDatasource extends Datasource<Approver> {
                 String firstName = data[1].trim();
                 String lastName = data[2].trim();
                 ApproverRole approverRole = ApproverRole.values()[Integer.parseInt(data[3].trim())];
-                Faculty faculty = facultyList.findFacultyByCode(data[4].trim());
-                Department department = departmentList.findDepartmentByCode(data[5].trim());
+                Faculty faculty = facultyList.findByCode(data[4].trim());
+
+                Department department = null;
+
+                if (data.length > 5)
+                    department = departmentList.findByCode(data[5].trim());
 
                 approvers.add(new Approver(id, firstName, lastName, approverRole, faculty, department));
             }
@@ -60,7 +64,7 @@ public class ApproverListDatasource extends Datasource<Approver> {
                                 approver.getLastName(),
                                 String.valueOf(approver.getRole().ordinal()),
                                 approver.getFaculty().getCode(),
-                                approver.getDepartment() == null ? "null" : approver.getDepartment().getCode()
+                                approver.getDepartment() == null ? "" : approver.getDepartment().getCode()
                         )
                 );
                 buffer.append("\n");

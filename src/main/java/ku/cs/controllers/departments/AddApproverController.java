@@ -7,7 +7,7 @@ import javafx.scene.control.TextField;
 import ku.cs.models.users.ApproverList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.ApproverRole;
-import ku.cs.models.users.interfaces.Staff;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Approver;
 import ku.cs.services.Credential;
 import ku.cs.services.Modal;
@@ -22,14 +22,14 @@ public class AddApproverController {
 
     private Approver approver;
     private ApproverList approverList;
-    private Staff user;
+    private Personnel user;
     private UserList userList;
 
     @FXML
     public void initialize() {
         approverList = new ApproverList();
         userList = new UserList();
-        user = (Staff)userList.findByUsername(Credential.getUsername());
+        user = (Personnel)userList.findByUsername(Credential.getUsername());
 
         setPositionListComboBox();
     }
@@ -42,35 +42,20 @@ public class AddApproverController {
 
     @FXML
     public void onClickConfirm(){
-        String firstname = ApproverFirstname.getText().trim();
-        String lastname = ApproverLastname.getText().trim();
-        ApproverRole position = PositionListComboBox.getSelectionModel().getSelectedItem();
+        try {
+            approverList.addNewApprover(
+                    ApproverFirstname.getText().trim(),
+                    ApproverLastname.getText().trim(),
+                    PositionListComboBox.getSelectionModel().getSelectedItem(),
+                    user.getFaculty(),
+                    user.getDepartment()
+            );
 
-        if(firstname.isEmpty() || lastname.isEmpty()){
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+            Modal.close();
+            clearAllTextFields();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        boolean isFullnameExist = approverList.findApproverByFullName(firstname + " " + lastname) != null;
-
-        if(isFullnameExist){
-            FXAlert.showWarning("ผู้อนุมัติมีอยู่ในระบบแล้ว");
-            return;
-        }
-
-        approverList.addNewApprover(
-                new Approver(
-                        UUID.randomUUID().toString(),
-                        firstname,
-                        lastname,
-                        position,
-                        user.getFaculty(),
-                        user.getDepartment()
-                )
-        );
-
-        Modal.close();
-        clearAllTextFields();
     }
 
     private void setPositionListComboBox(){

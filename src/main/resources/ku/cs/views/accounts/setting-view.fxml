@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -16,20 +18,33 @@
          <center>
             <ScrollPane BorderPane.alignment="CENTER">
               <content>
-                <AnchorPane minHeight="-Infinity" minWidth="-Infinity" prefHeight="765.0" prefWidth="1077.0">
+                <AnchorPane minHeight="768.0" minWidth="-Infinity" prefWidth="1077.0">
                      <children>
-                        <VBox layoutX="155.0" layoutY="50.0" spacing="20.0">
+                        <VBox layoutX="50.0" layoutY="50.0" spacing="20.0">
                            <children>
-                              <Label styleClass="font-semibold" text="ตั้งค่าบัญชี">
+                              <Label text="ตั้งค่าข้อมูลส่วนตัว">
                                  <font>
                                     <Font size="26.0" />
                                  </font>
+                                 <styleClass>
+                                    <String fx:value="font-semibold" />
+                                    <String fx:value="text-4xl" />
+                                 </styleClass>
                               </Label>
                               <fx:include source="../../components/settings/upload-user-profile-view.fxml" />
                               <fx:include source="../../components/settings/change-password-view.fxml" />
                            </children>
+                           <padding>
+                              <Insets bottom="30.0" />
+                           </padding>
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
                         </VBox>
                      </children>
+                     <padding>
+                        <Insets bottom="50.0" />
+                     </padding>
                   </AnchorPane>
               </content>
             </ScrollPane>

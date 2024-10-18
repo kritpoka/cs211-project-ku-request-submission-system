@@ -1,12 +1,17 @@
 package ku.cs.models.faculties;
 
+import ku.cs.services.Validator;
 import ku.cs.services.datasources.faculties.FacultyListDatasource;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Predicate;
+import java.util.stream.Stream;
 
 public class FacultyList {
     private ArrayList<Faculty> faculties;
     private FacultyListDatasource datasource;
+    private Validator validator = new Validator();
 
     public FacultyList() {
         datasource = new FacultyListDatasource(
@@ -20,40 +25,83 @@ public class FacultyList {
         datasource.write(faculties);
     }
 
-    public void addNewFaculty(Faculty faculty) {
-        faculties.add(faculty);
+    @SafeVarargs
+    private Faculty findOne(Predicate<Faculty>... predicates) {
+        Predicate<Faculty> filters = Stream
+                .of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return faculties
+                .stream()
+                .filter(filters)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public Faculty findByCode(String code) {
+        return findOne(faculties -> faculties.isCode(code));
+    }
+
+    public Faculty findByName(String name) {
+        return findOne(faculties -> faculties.isName(name));
+    }
+
+    @SafeVarargs
+    public final List<Faculty> getFaculties(Predicate<Faculty>... predicates) {
+        Predicate<Faculty> allPredicate = Stream.of(predicates)
+                .reduce(Predicate::and)
+                .orElse(x -> true);
+
+        return faculties.stream().filter(allPredicate).toList();
+    }
+
+    public void addNewFaculty(String code, String name) {
+        if (code.isEmpty())
+            throw new IllegalArgumentException("รหัสคณะต้องไม่ว่างเปล่า");
+
+        if (name.isEmpty())
+            throw new IllegalArgumentException("ชื่อคณะต้องไม่ว่างเปล่า");
+
+        if (!validator.isAlphaNumber(code))
+            throw new IllegalArgumentException("รหัสคณะต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
+
+        if (!validator.isThai(name))
+            throw new IllegalArgumentException("ชื่อคณะต้องเป็นภาษาไทยเท่านั้น");
+
+        if (findByCode(code) != null)
+            throw  new IllegalArgumentException("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
+
+        if (findByName(name) != null)
+            throw new IllegalArgumentException("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
+
+        faculties.add(new Faculty(code, name));
         save();
     }
 
-    public Faculty findFacultyByCode(String facultyCode) {
-        for (Faculty faculty : faculties) {
-            if (faculty.isCode(facultyCode))
-                return faculty;
-        }
+    public void updateFacultyByCode(String code, String name, String oldCode) {
+        if (code.isEmpty() || oldCode.isEmpty())
+            throw new IllegalArgumentException("รหัสคณะต้องไม่ว่างเปล่า");
 
-        return null;
-    }
+        if (name.isEmpty())
+            throw new IllegalArgumentException("ชื่อคณะต้องไม่ว่างเปล่า");
 
-    public Faculty findFacultyByName(String facultyName) {
-        for (Faculty faculty : faculties) {
-            if (faculty.isName(facultyName))
-                return faculty;
-        }
+        if (!validator.isAlphaNumber(code))
+            throw new IllegalArgumentException("รหัสคณะต้องเป็นภาษาอังกฤษและตัวเลขเท่านั้น");
 
-        return null;
-    }
+        if (!validator.isThai(name))
+            throw new IllegalArgumentException("ชื่อคณะต้องเป็นภาษาไทยเท่านั้น");
 
-    public ArrayList<Faculty> getFaculties() {
-        return faculties;
-    }
+        Faculty faculty = findByCode(oldCode);
 
-    public void setFacultyByCode(Faculty data, String facultyCode) {
-        Faculty faculty = findFacultyByCode(facultyCode);
+        if (!faculty.isCode(code) && findByCode(code) != null)
+            throw new IllegalArgumentException("รหัสคณะนี้มีอยู่ในระบบอยู่แล้ว");
 
-        if (faculty == null)
-            return;
+        if (!faculty.isName(name) && findByName(name) != null)
+            throw new IllegalArgumentException("ชื่อคณะนี้มีอยู่ในระบบอยู่แล้ว");
 
-        faculty.setCode(data.getCode());
-        faculty.setName(data.getName());
+        faculty.setCode(code);
+        faculty.setName(name);
+        save();
     }
 }

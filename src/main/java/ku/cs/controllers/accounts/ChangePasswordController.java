@@ -34,26 +34,16 @@ public class ChangePasswordController {
         String newPassword = NewPasswordTextField.getText().trim();
         String confirmPassword = ConfirmPasswordTextField.getText().trim();
 
-        if (oldPassword.isEmpty() || newPassword.isEmpty() || confirmPassword.isEmpty()) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try {
+            if (!newPassword.equals(confirmPassword))
+                throw new IllegalArgumentException("การยืนยันรหัสผ่านไม่ถูกต้อง");
+
+            userList.changePassword(oldPassword, newPassword, user.getUsername());
+
+            clearInputTextFiles();
+            FXAlert.showInfo("เปลี่ยรหัสผ่านสำเร็จแล้ว");
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        if (!newPassword.equals(confirmPassword)) {
-            FXAlert.showWarning("การยืนยันรหัสผ่านไม่ถูกต้อง");
-            return;
-        }
-
-        if (!user.comparePassword(oldPassword)) {
-            FXAlert.showError("รหัสผ่านเก่าไม่ถูกต้อง");
-            return;
-        }
-
-        user.setPassword(newPassword);
-        userList.saveAll();
-
-        clearInputTextFiles();
-        FXAlert.showInfo("เปลี่ยรหัสผ่านสำเร็จแล้ว");
-
     }
 }

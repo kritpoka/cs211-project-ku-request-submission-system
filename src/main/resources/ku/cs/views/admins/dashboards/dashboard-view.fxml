@@ -1,17 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.dasboards.DashboardController">
+<AnchorPane prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.dashboards.DashboardController">
    <children>
       <BorderPane prefHeight="768.0" prefWidth="1366.0">
          <left>
             <fx:include source="../../../components/navbar/navbar.fxml" />
          </left>
          <center>
-            <Pane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+            <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefWidth="1077.0">
+                     <children>
+                        <VBox layoutX="50.0" layoutY="50.0" spacing="30.0">
+                           <children>
+                              <fx:include source="../../../components/dashboards/stats-view.fxml" />
+                              <HBox spacing="50.0">
+                                 <children>
+                                    <fx:include source="../../../components/dashboards/request-count-list-view.fxml" />
+                                    <fx:include source="../../../components/dashboards/accepted-request-count-list-view.fxml" />
+                                 </children>
+                              </HBox>
+                              <HBox spacing="50.0">
+                                 <children>
+                                    <fx:include source="../../../components/dashboards/user-count-list-view.fxml" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="50.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </ScrollPane>
          </center>
       </BorderPane>
    </children>

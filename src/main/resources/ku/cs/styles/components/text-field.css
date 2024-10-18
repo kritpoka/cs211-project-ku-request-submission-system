@@ -8,6 +8,10 @@
     -fx-padding: 0 0 0 45px;
 }
 
-.text-field:focused {
-    -fx-border-color: #cfd0d1;
+.text-field:disabled {
+    -fx-border-color: -fx-primary-border-color;
+    -fx-background-color: rgba(217, 218, 219, 0.2);
+    -fx-text-fill: -fx-primary-color;
+    -fx-background-radius: 8px;
+    -fx-opacity: 1;
 }

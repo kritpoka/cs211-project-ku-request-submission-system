@@ -33,8 +33,12 @@ public class Faculty {
         return this.name.equals(name);
     }
 
-    public boolean isFacultyNameContains(String name) {
-        return this.name.contains(name);
+    @Override
+    public boolean equals(Object o) {
+        if (!(o instanceof Faculty other))
+            return false;
+
+        return this.code.equals(other.getCode());
     }
 
     @Override

@@ -14,12 +14,14 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.users.ApproverList;
 import ku.cs.models.users.UserList;
 import ku.cs.models.users.enums.ApproverRole;
-import ku.cs.models.users.interfaces.Staff;
+import ku.cs.models.users.interfaces.Personnel;
 import ku.cs.models.users.roles.Approver;
-import ku.cs.models.users.roles.User;
 import ku.cs.services.Credential;
 import ku.cs.services.Modal;
 import ku.cs.services.converters.ApproverRoleConverter;
+import ku.cs.services.filters.users.FilterApproverByFullName;
+
+import java.util.List;
 
 public class ApproverListController {
     @FXML private TextField SearchTextField;
@@ -35,13 +37,13 @@ public class ApproverListController {
     private Approver selectedApprover;
     private ApproverList approverList;
     private UserList userList;
-    private Staff user;
+    private Personnel user;
 
     @FXML
     void initialize() {
         approverList = new ApproverList();
         userList = new UserList();
-        user = (Staff) userList.findByUsername(Credential.getUsername());
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
 
         setPositionListComboBox();
         setTableView();
@@ -71,10 +73,13 @@ public class ApproverListController {
         Table.getItems().clear();
 
         String keyword = SearchTextField.getText();
+        List<Approver> approvers = approverList.getApproversByDepartment(
+                user.getDepartment(),
+                new FilterApproverByFullName(keyword, true)
+        );
 
-        for(Approver obj : approverList.getApprovers()){
-            if(obj.isFullNameContain(keyword))
-                Table.getItems().add(obj);
+        for(Approver approver : approvers) {
+            Table.getItems().add(approver);
         }
     }
 
@@ -143,40 +148,23 @@ public class ApproverListController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if(!isConfirm){return;}
-
-        String firstName = FirstnameTextField.getText();
-        String lastName = LastnameTextField.getText();
-        ApproverRole role = RoleComboBox.getSelectionModel().getSelectedItem();
-
-        if(firstName.isEmpty() || lastName.isEmpty()){
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
+        if(!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
+
+        try {
+            approverList.updateApproverById(
+                    FirstnameTextField.getText(),
+                    LastnameTextField.getText(),
+                    RoleComboBox.getSelectionModel().getSelectedItem(),
+                    selectedApprover.getId()
+            );
+
+            reloadApproverList();
+            setTableView();
+            clearSelectedApprover();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        String fullName = firstName + " " + lastName;
-
-        boolean isFullNameChanged = !selectedApprover.getFullName().equals(fullName);
-
-        if(isFullNameChanged){
-            boolean isFullNameExist = approverList.findApproverByFullName(fullName) != null;
-            if(isFullNameExist){
-                FXAlert.showWarning("ชื่อผู้อนุมัติมีอยู่ในระบบแล้ว");
-                return;
-            }
-        }
-
-        selectedApprover.setFirstName(firstName);
-        selectedApprover.setLastName(lastName);
-        selectedApprover.setRole(role);
-
-        approverList.save();
-
-        reloadApproverList();
-        setTableView();
-        clearSelectedApprover();
     }
 
 }

@@ -12,6 +12,7 @@
 }
 
 .nav-item:hover, .active {
+    -fx-cursor: hand;
     -fx-font-size: 16px;
     -fx-background-color: #f7f7f7;
     -fx-background-radius: 5px;
@@ -31,4 +32,19 @@
 
 .active FontIcon {
     -fx-fill: #373737;
+}
+
+.nav-logout Label{
+    -fx-text-fill: #f13e3e;
+}
+
+.nav-logout FontIcon{
+    -fx-fill: #f13e3e;
+}
+
+.nav-logout:hover{
+    -fx-cursor: hand;
+    -fx-font-size: 16px;
+    -fx-background-color: #f7f7f7;
+    -fx-background-radius: 5px;
 }

@@ -21,7 +21,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="768.0" prefWidth="1366.0" stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.auth.RegisterController">
    <children>
-      <VBox alignment="CENTER" layoutX="780.0" layoutY="54.0" spacing="10.0">
+      <VBox alignment="CENTER" layoutX="850.0" layoutY="73.0">
          <children>
             <Label styleClass="font-bold" text="SIGN UP">
                <font>
@@ -53,141 +53,150 @@
                   <Insets />
                </VBox.margin>
             </GridPane>
-            <HBox spacing="10.0">
+            <VBox alignment="CENTER" spacing="15.0">
                <children>
-                  <VBox spacing="10.0">
+                  <HBox spacing="15.0">
                      <children>
-                        <HBox spacing="10.0">
+                        <VBox spacing="5.0">
                            <children>
-                              <Label styleClass="font-medium" text="Firstname" />
-                              <Label fx:id="FirstNameErrorLabel" styleClass="text-danger" text="FirstNameErrorLabel" />
+                              <Label text="Firstname">
+                                 <styleClass>
+                                    <String fx:value="font-semibold" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
+                                    <TextField fx:id="FirstName" prefHeight="45.0" prefWidth="220.0" promptText="ชื่อจริง" />
+                                 </children>
+                              </Pane>
                            </children>
-                        </HBox>
-                        <Pane>
+                        </VBox>
+                        <VBox spacing="5.0">
                            <children>
-                              <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="FirstName" prefHeight="40.0" promptText="ชื่อจริง" />
+                              <Label text="Lastname">
+                                 <styleClass>
+                                    <String fx:value="font-semibold" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
+                                    <TextField fx:id="LastName" prefHeight="45.0" prefWidth="220.0" promptText="นามสกุล" />
+                                 </children>
+                              </Pane>
                            </children>
-                        </Pane>
-                     </children>
-                  </VBox>
-                  <VBox spacing="10.0">
-                     <children>
-                        <HBox spacing="10.0">
-                           <children>
-                              <Label styleClass="font-medium" text="Lastname" />
-                              <Label fx:id="LastNameErrorLabel" styleClass="text-danger" text="LastNameErrorLabel" />
-                           </children>
-                        </HBox>
-                        <Pane>
-                           <children>
-                              <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <TextField fx:id="LastName" prefHeight="40.0" promptText="นามสกุล" />
-                           </children>
-                        </Pane>
-                     </children>
-                  </VBox>
-               </children>
-            </HBox>
-            <VBox spacing="10.0">
-               <children>
-                  <HBox spacing="10.0">
-                     <children>
-                        <Label styleClass="font-medium" text="Student ID" />
-                        <Label fx:id="StudentIdErrorLabel" styleClass="text-danger" text="StudentIdErrorLabel" />
+                        </VBox>
                      </children>
                   </HBox>
-                  <Pane>
+                  <VBox spacing="5.0">
                      <children>
-                        <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="Id" prefHeight="40.0" prefWidth="462.0" promptText="รหัสนิสิต" />
-                     </children>
-                  </Pane>
-               </children>
-            </VBox>
-            <VBox spacing="10.0">
-               <children>
-                  <HBox spacing="10.0">
-                     <children>
-                        <Label styleClass="font-medium" text="Email" />
-                        <Label fx:id="EmailErrorLabel" styleClass="text-danger" text="EmailErrorLabel" />
-                     </children>
-                  </HBox>
-                  <Pane>
-                     <children>
-                        <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="Email" prefHeight="40.0" prefWidth="462.0" promptText="อีเมล" />
-                     </children>
-                  </Pane>
-               </children>
-            </VBox>
-            <VBox spacing="10.0">
-               <children>
-                  <HBox spacing="10.0">
-                     <children>
-                        <Label styleClass="font-medium" text="Username" />
-                        <Label fx:id="UsernameErrorLabel" styleClass="text-danger" text="UsernameErrorLabel" />
-                     </children>
-                  </HBox>
-                  <Pane>
-                     <children>
-                        <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                        <TextField fx:id="Username" prefHeight="40.0" prefWidth="462.0" promptText="ชื่อบัญชีผู้ใ้ช้" />
-                     </children>
-                  </Pane>
-               </children>
-            </VBox>
-            <HBox spacing="10.0">
-               <children>
-                  <VBox spacing="10.0">
-                     <children>
-                        <HBox spacing="10.0">
-                           <children>
-                              <Label styleClass="font-medium" text="Password" />
-                              <Label fx:id="PasswordErrorLabel" styleClass="text-danger" text="PasswordErrorLabel" />
-                           </children>
-                        </HBox>
+                        <Label text="Student ID">
+                           <styleClass>
+                              <String fx:value="font-semibold" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
                         <Pane>
                            <children>
-                              <FontIcon iconLiteral="remixal-lock-password-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <PasswordField fx:id="Password" prefHeight="40.0" promptText="รหัสผ่าน" />
+                              <FontIcon iconLiteral="remixal-bank-card-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
+                              <TextField fx:id="Id" prefHeight="45.0" prefWidth="455.0" promptText="รหัสนิสิต" />
                            </children>
                         </Pane>
                      </children>
                   </VBox>
-                  <VBox spacing="10.0">
+                  <VBox spacing="5.0">
                      <children>
-                        <Label styleClass="font-medium" />
+                        <Label text="Email">
+                           <styleClass>
+                              <String fx:value="font-semibold" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
                         <Pane>
                            <children>
-                              <FontIcon iconLiteral="remixal-lock-password-line" iconSize="18" layoutX="15.0" layoutY="30.0" />
-                              <PasswordField fx:id="PasswordConfirm" prefHeight="40.0" promptText="ยืนยันรหัสผ่าน" />
+                              <FontIcon iconLiteral="remixmz-mail-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
+                              <TextField fx:id="Email" prefHeight="45.0" prefWidth="455.0" promptText="อีเมล" />
                            </children>
                         </Pane>
                      </children>
                   </VBox>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="Username">
+                           <styleClass>
+                              <String fx:value="font-semibold" />
+                              <String fx:value="text-md" />
+                           </styleClass>
+                        </Label>
+                        <Pane>
+                           <children>
+                              <FontIcon iconLiteral="remixmz-user-3-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
+                              <TextField fx:id="Username" prefHeight="45.0" prefWidth="455.0" promptText="ชื่อบัญชีผู้ใช้" />
+                           </children>
+                        </Pane>
+                     </children>
+                  </VBox>
+                  <HBox spacing="15.0">
+                     <children>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Password">
+                                 <styleClass>
+                                    <String fx:value="font-semibold" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <FontIcon iconLiteral="remixal-lock-password-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
+                                    <PasswordField fx:id="Password" maxWidth="220.0" prefHeight="45.0" promptText="รหัสผ่าน" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0">
+                           <children>
+                              <Label text="Confirm Password">
+                                 <styleClass>
+                                    <String fx:value="font-semibold" />
+                                    <String fx:value="text-md" />
+                                 </styleClass>
+                              </Label>
+                              <Pane>
+                                 <children>
+                                    <FontIcon iconLiteral="remixal-lock-password-line" iconSize="18" layoutX="15.0" layoutY="32.0" />
+                                    <PasswordField fx:id="PasswordConfirm" maxWidth="220.0" prefHeight="45.0" promptText="ยืนยันรหัสผ่าน" />
+                                 </children>
+                              </Pane>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <Button fx:id="RegisterButton" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#onClickRegister" prefHeight="45.0" text="ลงทะเบียน" textFill="WHITE">
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                     <styleClass>
+                        <String fx:value="font-semibold" />
+                        <String fx:value="bg-primary" />
+                     </styleClass>
+                  </Button>
+                  <Button fx:id="RegisterButton1" mnemonicParsing="false" onAction="#onClickBack" prefHeight="40.0" text="ย้อนกลับ" underline="true">
+                     <styleClass>
+                        <String fx:value="font-semibold" />
+                        <String fx:value="button-transparent" />
+                     </styleClass>
+                  </Button>
                </children>
-            </HBox>
-            <Button fx:id="RegisterButton" mnemonicParsing="false" onAction="#onClickRegister" prefHeight="52.0" prefWidth="462.0" text="สมัครสมาชิก" textFill="WHITE">
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-               <styleClass>
-                  <String fx:value="font-semibold" />
-                  <String fx:value="bg-primary" />
-               </styleClass>
-            </Button>
-            <Button fx:id="RegisterButton1" mnemonicParsing="false" onAction="#onClickBack" prefHeight="52.0" prefWidth="462.0" text="ย้อนกลับ" underline="true">
-               <styleClass>
-                  <String fx:value="font-semibold" />
-                  <String fx:value="button-transparent" />
-               </styleClass>
-            </Button>
+            </VBox>
          </children>
       </VBox>
-      <ImageView fitHeight="674.0" fitWidth="546.0" layoutX="124.0" layoutY="47.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="627.0" fitWidth="700.0" layoutX="79.0" layoutY="73.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../images/register-banner.png" />
+            <Image url="@../../../../images/auth/register-banner.png" />
          </image>
       </ImageView>
    </children>

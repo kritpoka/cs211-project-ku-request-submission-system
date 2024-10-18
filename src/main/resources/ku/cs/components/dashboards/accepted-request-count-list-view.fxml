@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import org.kordamp.ikonli.javafx.FontIcon?>
+
+<AnchorPane stylesheets="@../../styles/root.css" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ku.cs.controllers.admins.dashboards.AcceptedRequestCountListController">
+   <children>
+      <VBox prefHeight="400.0" prefWidth="455.0" spacing="15.0">
+         <children>
+            <HBox>
+               <children>
+                  <VBox spacing="5.0">
+                     <children>
+                        <Label text="คำร้องที่อนุมัติแล้ว">
+                           <font>
+                              <Font size="20.0" />
+                           </font>
+                           <styleClass>
+                              <String fx:value="font-semibold" />
+                              <String fx:value="text-xl" />
+                           </styleClass>
+                        </Label>
+                        <HBox alignment="CENTER_LEFT" spacing="5.0" style="-fx-font-size: 14;">
+                           <children>
+                              <Label text="ทั้งหมด">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-sm" />
+                                 </styleClass>
+                              </Label>
+                              <Label fx:id="CountLabel" text="0">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-semibold" />
+                                    <String fx:value="badge-blue" />
+                                 </styleClass>
+                              </Label>
+                              <Label text="รายการ">
+                                 <font>
+                                    <Font size="14.0" />
+                                 </font>
+                                 <styleClass>
+                                    <String fx:value="font-medium" />
+                                    <String fx:value="text-sm" />
+                                 </styleClass>
+                              </Label>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <HBox alignment="CENTER_RIGHT" prefHeight="62.0" prefWidth="289.0">
+                     <children>
+                        <MenuButton fx:id="FiltersMenuButton" mnemonicParsing="false" prefHeight="40.0" styleClass="font-medium" text="คณะ" textFill="WHITE" />
+                     </children>
+                  </HBox>
+               </children>
+            </HBox>
+            <TableView fx:id="Table" focusTraversable="false" prefWidth="533.0" stylesheets="@../../styles/components/table.css">
+               <columns>
+                  <TableColumn fx:id="ListNameColumn" minWidth="270.0" prefWidth="-1.0" resizable="false">
+                     <graphic>
+                        <Label styleClass="font-medium" text="รายการ">
+                           <graphic>
+                              <FontIcon iconLiteral="remixal-file-list-2-line" iconSize="18" />
+                           </graphic>
+                        </Label>
+                     </graphic>
+                  </TableColumn>
+                  <TableColumn fx:id="CountColumn" minWidth="180.0" prefWidth="-1.0" resizable="false">
+                     <graphic>
+                        <Label styleClass="font-medium" text="จำนวน">
+                           <graphic>
+                              <FontIcon iconLiteral="remixmz-stack-line" iconSize="18" />
+                           </graphic>
+                        </Label>
+                     </graphic>
+                  </TableColumn>
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

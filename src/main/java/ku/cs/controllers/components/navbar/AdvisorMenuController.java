@@ -8,7 +8,7 @@ import java.io.IOException;
 public class AdvisorMenuController {
     @FXML
     private void onClickRequestFormList() throws IOException {
-        FXRouter.goTo("advisor/request-approve-list");
+        FXRouter.goTo("advisor/request-list");
     }
 
     @FXML

@@ -2,26 +2,32 @@ package ku.cs.controllers.departments;
 
 import com.dustinredmond.fxalert.FXAlert;
 import javafx.fxml.FXML;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import ku.cs.models.users.AdvisorList;
 import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.DepartmentStaff;
 import ku.cs.models.users.roles.Student;
 import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
+import ku.cs.services.converters.AdvisorNameConverter;
+import ku.cs.services.filters.users.FilterUserByDepartment;
+import ku.cs.services.filters.users.FilterUserByRole;
+
+import java.util.List;
+import java.util.Objects;
 
 public class StudentAddController {
     @FXML private TextField StudentFirstName;
     @FXML private TextField StudentLastName;
     @FXML private TextField StudentEmail;
     @FXML private TextField StudentId;
-
-    @FXML private Label FirstnameErrorLabel;
-    @FXML private Label LastnameErrorLabel;
-    @FXML private Label EmailErrorLabel;
-    @FXML private Label StudentIdErrorLabel;
+    @FXML private ComboBox<Advisor> AdvisorComboBox;
 
     private UserList userList;
     private StudentList studentList;
@@ -33,7 +39,8 @@ public class StudentAddController {
         userList = new UserList();
         studentList = new StudentList();
         user = (DepartmentStaff) userList.findByUsername(Credential.getUsername());
-        clearErrorLabel();
+
+        setAdvisorComboBox();
     }
 
     @FXML
@@ -41,72 +48,45 @@ public class StudentAddController {
         Modal.close();
     }
 
-    private boolean validate(String firstname, String lastname, String email, String id){
-        boolean check = false;
+    @FXML
+    private void setAdvisorComboBox(){
+        AdvisorComboBox.getItems().clear();
+        AdvisorComboBox.getItems().add(null);
 
-        if(firstname.isEmpty()){
-            FirstnameErrorLabel.setText("First Name is require");
-            check = true;
+        List<Object> advisors = userList.getUsers(
+                new FilterUserByRole(UserRole.ADVISOR),
+                new FilterUserByDepartment(user.getDepartment()
+        ));
+
+        for(Object advisor : advisors){
+            AdvisorComboBox.getItems().add((Advisor) advisor);
         }
 
-        if(lastname.isEmpty()){
-            LastnameErrorLabel.setText("Last Name is require");
-            check = true;
-        }
-
-        if(email.isEmpty()){
-            EmailErrorLabel.setText("Email is require");
-            check = true;
-        }
-
-        if(id.isEmpty()){
-            StudentIdErrorLabel.setText("Student id is require");
-            check = true;
-        }
-
-        return check;
-    }
-
-    private void clearErrorLabel(){
-        FirstnameErrorLabel.setText("");
-        LastnameErrorLabel.setText("");
-        EmailErrorLabel.setText("");
-        StudentIdErrorLabel.setText("");
+        AdvisorComboBox.setConverter(new AdvisorNameConverter());
+        AdvisorComboBox.getSelectionModel().selectFirst();
     }
 
     @FXML
     private void onClickSave() throws Exception{
         String firstName = StudentFirstName.getText();
         String lastName = StudentLastName.getText();
-        String email = StudentEmail.getText();
-        String id = StudentId.getText();
+        String email = StudentEmail.getText().toLowerCase();
+        String studentId = StudentId.getText();
+        Advisor advisor = AdvisorComboBox.getSelectionModel().getSelectedItem();
 
-        clearErrorLabel();
-
-        if(!validate(firstName, lastName, email, id)){
-            for(Student obj : studentList.getStudents()){
-                if(obj.getStudentId().equals(id)){
-                    FXAlert.showWarning("Student with id " + id + " already exists");
-                    return;
-                }
-            }
-            studentList.addNewStudent(new Student(
-                    null,
-                    null,
+        try {
+            studentList.addNewStudent(
                     email,
                     firstName,
                     lastName,
-                    null,
-                    0L,
-                    true,
-                    id,
+                    studentId,
                     user.getFaculty(),
                     user.getDepartment(),
-                    null
-            ));
-
+                    advisor
+            );
             Modal.close();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
     }
-
 }

@@ -11,9 +11,12 @@ import ku.cs.models.faculties.Department;
 import ku.cs.models.faculties.DepartmentList;
 import ku.cs.models.faculties.Faculty;
 import ku.cs.models.faculties.FacultyList;
-import ku.cs.models.users.UserList;
 import ku.cs.services.Modal;
+import ku.cs.services.Validator;
 import ku.cs.services.converters.FacultyConverter;
+import ku.cs.services.filters.faculties.FilterDepartmentByName;
+
+import java.util.List;
 
 public class DepartmentsListController {
     @FXML TextField SearchTextField;
@@ -26,15 +29,13 @@ public class DepartmentsListController {
     @FXML TextField DepartmentNameTextField;
     @FXML ComboBox<Faculty> FacultyListComboBox;
 
-    private UserList userList;
     private FacultyList facultyList;
     private DepartmentList departmentList;
     private Department selectedDepartment;
-
+    private Validator validator = new Validator();
 
     @FXML
     public void initialize() {
-        userList = new UserList();
         facultyList = new FacultyList();
         departmentList = new DepartmentList();
 
@@ -52,7 +53,7 @@ public class DepartmentsListController {
         DepartmentsCodeColumn.setCellValueFactory(new PropertyValueFactory<>("code"));
         DepartmentNamesColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
         UnderFacultiesColumn.setCellValueFactory(data -> {
-            Faculty faculty = facultyList.findFacultyByCode(data.getValue().getFacultyCode());
+            Faculty faculty = facultyList.findByCode(data.getValue().getFacultyCode());
 
             if (faculty == null) {
                 return new SimpleStringProperty("-");
@@ -61,10 +62,13 @@ public class DepartmentsListController {
             return new SimpleStringProperty(faculty.getName());
         });
 
-        Table.getItems().clear();
+        String keyword = SearchTextField.getText();
+        List<Department> departments = departmentList.getDepartments(
+                new FilterDepartmentByName(keyword, true)
+        );
 
-        for (Department department : departmentList.getDepartments())  {
-            if (department.isDepartmentNameContains(SearchTextField.getText()))
+        Table.getItems().clear();
+        for (Department department : departments)  {
                 Table.getItems().add(department);
         }
     }
@@ -89,13 +93,15 @@ public class DepartmentsListController {
     }
 
     private void setFacultiesComboBox() {
+        FacultyListComboBox.setConverter(new FacultyConverter());
+
         for (Faculty faculty : facultyList.getFaculties()) {
             FacultyListComboBox.getItems().add(faculty);
         }
     }
 
     private void setSelectedDepartmentInfo() {
-        Faculty faculty = facultyList.findFacultyByCode(selectedDepartment.getFacultyCode());
+        Faculty faculty = facultyList.findByCode(selectedDepartment.getFacultyCode());
 
         FacultyListComboBox.setConverter(new FacultyConverter());
         FacultyListComboBox.getSelectionModel().select(faculty);
@@ -127,54 +133,25 @@ public class DepartmentsListController {
             return;
         }
 
-        boolean isConfirm = FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?");
-
-        if (!isConfirm)
+        if (!FXAlert.showConfirmed("คุณแน่ใจแล้วใช่หรือไม่ที่จะดำเนินการสิ่งนี้ ?"))
             return;
 
-        String code = DepartmentCodeTextField.getText();
-        String name = DepartmentNameTextField.getText();
-        Faculty faculty = FacultyListComboBox.getSelectionModel().getSelectedItem();
 
-        if (code.isEmpty() || name.isEmpty() || faculty == null) {
-            FXAlert.showWarning("กรอกข้อมูลไม่ครบถ้วน");
-            return;
+        try
+        {
+            departmentList.updateDepartmentByCode(
+                    DepartmentCodeTextField.getText().trim(),
+                    DepartmentNameTextField.getText().trim(),
+                    FacultyListComboBox.getSelectionModel().getSelectedItem(),
+                    selectedDepartment.getCode()
+            );
+
+            reloadDepartmentList();
+            setTableViewData();
+            clearSelectedDepartmentInfo();
+        } catch (IllegalArgumentException e) {
+            FXAlert.showWarning(e.getMessage());
         }
-
-        boolean isCodeChanged = !selectedDepartment.getCode().equals(code);
-        boolean isNameChanged = !selectedDepartment.getName().equals(name);
-
-        if (isCodeChanged) {
-            boolean isDepartmentCodeExist = departmentList.findDepartmentByCode(code) != null;
-
-            if (isDepartmentCodeExist) {
-                FXAlert.showWarning("รหัสภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-        }
-
-        if (isNameChanged) {
-            boolean isDepartmentNameExist = departmentList.findDepartmentByName(name) != null;
-
-            if (isDepartmentNameExist) {
-                FXAlert.showWarning("ชื่อภาควิชานี้มีอยู่ในระบบอยู่แล้ว");
-                return;
-            }
-        }
-
-        departmentList.setDepartmentByCode(
-                new Department(
-                        code,
-                        name,
-                        faculty.getCode()
-                ),
-                selectedDepartment.getCode()
-        );
-        departmentList.save();
-
-        reloadDepartmentList();
-        setTableViewData();
-        clearSelectedDepartmentInfo();
     }
 
     @FXML

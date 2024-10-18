@@ -1,29 +1,38 @@
 package ku.cs.controllers.departments;
 
 import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
-import ku.cs.models.faculties.FacultyList;
-import ku.cs.models.users.StudentList;
 import ku.cs.models.users.UserList;
+import ku.cs.models.users.enums.UserRole;
+import ku.cs.models.users.interfaces.Personnel;
+import ku.cs.models.users.roles.Advisor;
 import ku.cs.models.users.roles.Student;
+import ku.cs.services.Credential;
 import ku.cs.services.FXRouter;
 import ku.cs.services.Modal;
 import ku.cs.services.Utils;
-import ku.cs.services.datasources.users.StudentListDatasource;
+import ku.cs.services.filters.users.FilterStudentByAdvisor;
+import ku.cs.services.filters.users.FilterUserByDepartment;
+import ku.cs.services.filters.users.FilterUserByRole;
+import ku.cs.services.filters.users.FilterUserByStudentId;
 
 import java.io.IOException;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Predicate;
 
 public class StudentListController {
     private UserList userList;
-    private Student student;
+    private Personnel user;
 
     @FXML private TableColumn<Student, ImageView> ProfileImage;
 
@@ -37,24 +46,34 @@ public class StudentListController {
 
     @FXML private TableColumn<Student, String> email;
 
-    @FXML private TableColumn<Student, String> department;
-
     @FXML private TableColumn<Student, String> advisor;
+
+    @FXML private MenuButton FilterMenuButton;
+
+    private final Map<String, FilterStudentByAdvisor.Type> filters = new LinkedHashMap<>() {
+        {
+            put("ทั้งหมด", FilterStudentByAdvisor.Type.ALL);
+            put("ไม่มีอาจารย์ที่ปรึกษา", FilterStudentByAdvisor.Type.NO_ADVISOR);
+        }
+    };
+
+    private FilterStudentByAdvisor.Type selectedFilter = FilterStudentByAdvisor.Type.ALL;
 
     @FXML
     void initialize(){
         userList = new UserList();
+        user = (Personnel) userList.findByUsername(Credential.getUsername());
         setTableView();
 
         initTextFieldListener();
+        setFiltersMenuButton();
 
         studentListTableView.getSelectionModel().selectedItemProperty().addListener(new ChangeListener<Student>(){
             @Override
             public void changed(ObservableValue observable, Student oldValue, Student newValue) {
                 if (newValue != null) {
                     try {
-                        // FXRouter.goTo สามารถส่งข้อมูลไปยังหน้าที่ต้องการได้ โดยกำหนดเป็น parameter ที่สอง
-                        FXRouter.goTo("department/student-detail", newValue.getEmail());
+                        FXRouter.goTo("department/student-detail", newValue.getStudentId());
                     } catch (IOException e) {
                         throw new RuntimeException(e);
                     }
@@ -79,19 +98,22 @@ public class StudentListController {
         studentId.setCellValueFactory(new PropertyValueFactory<Student, String>("studentId"));
         name.setCellValueFactory(new PropertyValueFactory<Student, String>("fullName"));
         email.setCellValueFactory(new PropertyValueFactory<Student, String>("email"));
-        department.setCellValueFactory(new PropertyValueFactory<Student, String>("department"));
-//        advisor.setCellValueFactory(new PropertyValueFactory<Student, String>("advisor"));
-
-        studentListTableView.getItems().clear();
+        advisor.setCellValueFactory(cellData -> {
+            Advisor advisor = cellData.getValue().getAdvisor();
+            return new SimpleStringProperty(advisor == null ? "ไม่ระบุ" : advisor.getFullName());
+        });
 
         String keyword = SearchTextField.getText();
+        List<Object> users = userList.getUsers(
+                new FilterUserByRole(UserRole.STUDENT),
+                new FilterUserByDepartment(user.getDepartment()),
+                new FilterUserByStudentId(keyword, true),
+                new FilterStudentByAdvisor(selectedFilter)
+        );
 
-        for (Object obj : userList.getUsers())
-            if (obj instanceof Student){
-                student = (Student) obj;
-                if(student.isIdContain(keyword))
-                    studentListTableView.getItems().add((Student) obj);
-            }
+        studentListTableView.getItems().clear();
+        for (Object obj : users)
+            studentListTableView.getItems().add((Student) obj);
     }
 
     private void reloadUserList() {
@@ -108,9 +130,31 @@ public class StudentListController {
         });
     }
 
+    private void setFiltersMenuButton() {
+        EventHandler<ActionEvent> event = new EventHandler<ActionEvent>() {
+            public void handle(ActionEvent e) {
+                String status = ((MenuItem)e.getSource()).getText();
+
+                FilterMenuButton.setText(status);
+                selectedFilter = filters.get(status);
+
+                setTableView();
+            }
+        };
+
+        for (Map.Entry<String, FilterStudentByAdvisor.Type> entry : filters.entrySet()) {
+            MenuItem item = new MenuItem();
+
+            item.setText(entry.getKey());
+            item.setOnAction(event);
+
+            filters.put(entry.getKey(), entry.getValue());
+            FilterMenuButton.getItems().add(item);
+        }
+    }
+
     @FXML
     private void onClickAddStudent() throws IOException {
-//        FXRouter.goTo("department/student-add");
         Modal.create("/ku/cs/views/departments/student-add-view.fxml");
         Modal.getStage().setOnHiding(e -> {
             reloadUserList();
