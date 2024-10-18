@@ -15,6 +15,7 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import ku.cs.services.Utils;
 
+import java.io.File;
 import java.io.IOException;
 
 public class LoginController {
@@ -88,7 +89,18 @@ public class LoginController {
     }
 
     @FXML
-    private void onClickDocument() {
+    private void onClickDocument() throws IOException {
+        String path = "data/Manual.pdf";
+        File file = new File(path);
 
+        if (!file.exists())
+            return;
+
+        if (System.getProperty("os.name").toLowerCase().contains("win"))
+            new ProcessBuilder("cmd", "/c", "start", path).start();
+        else if (System.getProperty("os.name").toLowerCase().contains("mac"))
+            new ProcessBuilder("open", path).start();
+        else
+            new ProcessBuilder("xdg-open", path).start();
     }
 }
