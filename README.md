@@ -111,7 +111,7 @@ x# CS211 Project ภาคต้น 2567
 ## วิธีการติดตั้งและรันโปรแกรม
 ### คู่มือการใช้งานโปรแกรม
 ```
-data/Manual.pdf
+releases/data/Manual.pdf
 ```
 ### วิธีรันโปรแกรม
 1. ไปที่ Directory "releases"
@@ -119,19 +119,19 @@ data/Manual.pdf
 
 ### MacOS (Arm64)
 ```shell
-java -jar ku-request-submission-system-4.0.1-shaded-mac-arm64.jar 
+java -jar ku-request-submission-system-4.0.2-shaded-mac-arm64.jar 
 ```
 
 ### Windows (x86)
 ```shell
-java -jar ku-request-submission-system-4.0.1-shaded-windows-x86.jar 
+java -jar ku-request-submission-system-4.0.2-shaded-windows-x86.jar 
 ```
 
 ## ตัวอย่างข้อมูลผู้ใช้ระบบ (username, password) 
 |   Username    | Password |     บทบาท      |
 |:-------------:|:--------:|:--------------:|
 |     admin     |  123456  |  ผู้ดูแลระบบ   |
-| cherrylobster |  123456  | เจ้าหน้าที่คณะ |
+| rindlimes |  123456  | เจ้าหน้าที่คณะ |
 |  dtest01   | 123456 | เจ้าหน้าที่ภาควิชา |
 |    atest01    | 123456 | อาจารย์ที่ปรึกษา |
 |   chutima.w   | 123456 | นิสิต |
