@@ -94,6 +94,9 @@ public class Approver {
     }
 
     public boolean isDepartment(Department department) {
+        if (this.department == null)
+            return false;
+
         return this.department.equals(department);
     }
 }
