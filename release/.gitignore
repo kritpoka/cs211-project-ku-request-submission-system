@@ -1,5 +1,3 @@
 *
-!data/
-!images/
 !*.jar
 !.gitignore
